@@ -11,11 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('attributes', function (Blueprint $table) {
-            $table->id();
-            $table->string("title");
-            $table->string("category_id");
-            $table->timestamps();
+        Schema::table('product_feature_values', function (Blueprint $table) {
+            $table->unsignedInteger('count')
+                ->default(0)
+                ->after('special_price');
         });
     }
 
@@ -24,6 +23,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('attributes');
+        Schema::table('product_feature_values', function (Blueprint $table) {
+            $table->dropColumn('count');
+        });
     }
 };

@@ -548,15 +548,17 @@ class UserController extends Controller
 
         $categories = category::has('products')->get();
         $category_products=[];
-        foreach ($categories[0]->products as $product) {
-            foreach($product->medias as $media){
-                if($media->is_main!=1){
-                    $product->is_main_image=$media->path;
-                }else{
-                    $product->is_main_image=$media->path;
+        if(isset($categories[0]->products)){
+            foreach ($categories[0]->products as $product) {
+                foreach($product->medias as $media){
+                    if($media->is_main!=1){
+                        $product->is_main_image=$media->path;
+                    }else{
+                        $product->is_main_image=$media->path;
+                    }
                 }
+                $category_products[]=$product;
             }
-            $category_products[]=$product;
         }
         $products=product::all();
         foreach ($products as $product) {
@@ -1288,12 +1290,6 @@ public function recursiveCategory2($categories)
             }
         }
 
-
-
-
-
-
-        
         return view('contactUs',[
             'user'=>$user,
             'logo'=>$logo ,
@@ -1312,6 +1308,58 @@ public function recursiveCategory2($categories)
             'brands'=>$brands,
         ]);
     }
+
+
+
+
+    public function check(Request $request)
+    {
+        if ($request->code) {
+            $validated = $request->validate([
+                'phoneNumber' => ['required'],
+                'code' => ['required'],
+            ], [
+                'phoneNumber.required' => 'وارد کردن شماره تلفن الزامی میباشد',
+                'code.required' => 'وارد کردن کد یکبارمصرف الزامی میباشد',
+            ]);
+        }
+        if ($request->password) {
+            $validated = $request->validate([
+                'phoneNumber' => ['required'],
+                'password' => ['required'],
+            ], [
+                'phoneNumber.required' => 'وارد کردن شماره تلفن الزامی میباشد',
+                'password.required' => 'وارد کردن گذرواژه الزامی میباشد',
+            ]);
+        }
+
+        $user = User::where('phoneNumber', $request->phoneNumber)->whereNotNull('password')->first();
+
+        if ($user) {
+            if (isset($request->password)) {
+                $checkHash = Hash::check($request->password, $user->password);
+                if ($checkHash) {
+                    $user->role;
+                    Auth::login($user);
+                    return to_route('home');
+                }
+            }
+            if (isset($request->code)) {
+                $phoneCode = phone_code::where('phoneNumber', $request->phoneNumber)->first();
+                if ($phoneCode) {
+                    if ($phoneCode->code == $request->code) {
+                        $user->role;
+                        Auth::login($user);
+                        return to_route('home');
+                    }
+                }
+            }
+            return to_route('login')->with('error', 'لطفا اطلاعات خود را مجددا بررسی کنید');
+        }
+        return to_route('signup');
+    }
+
+
 
 }
 

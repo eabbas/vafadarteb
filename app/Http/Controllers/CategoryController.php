@@ -63,20 +63,22 @@ class CategoryController extends Controller
             'parent_id'=>$parent_id,
         ]);
         
-        if(isset($request['attributes'])){
-            foreach ($request['attributes'] as $attribute) {
-                $permision=true;
-                if($attribute==null){
-                    $permision=false;
-                }
-                if($permision){
-                    $attribute=attribute::create([
-                        "title"=>$attribute,
-                        "category_id"=>$created_category->id,
-                    ]);
-                }
-            }
-        }
+        // if(isset($request['attributes'])){
+        //     foreach ($request['attributes'] as $attribute) {
+        //         $permision=true;
+        //         if($attribute==null){
+        //             $permision=false;
+        //         }
+        //         if($permision){
+        //             $attribute=attribute::create([
+        //                 "title"=>$attribute,
+        //                 "category_id"=>$created_category->id,
+        //             ]);
+        //         }
+        //     }
+        // }
+        $this->syncAttributes($created_category, $request['attributes'] ?? []);
+
         if(isset($request->image_path)){
             $fullName=Str::uuid().$request->image_path->getClientOriginalName();
             $format=$request->image_path->getClientOriginalExtension();
@@ -612,6 +614,45 @@ class CategoryController extends Controller
                 'files' => $uploadedFiles,
             ],
         ]);
+    }
+
+
+
+    private function syncAttributes(Category $category, array $items): void
+    {
+        // پاک‌سازی مقادیر ورودی
+        $rows = collect($items)
+            ->map(fn($item) => trim((string) $item))
+            ->filter(fn($item) => $item !== '')
+            ->unique()
+            ->values();
+
+        // ذخیره ویژگی‌های جدید یا به‌روزرسانی ویژگی‌های موجود
+        $keep = [];
+
+        foreach ($rows as $key) {
+
+            $attr = $category->attributes()->updateOrCreate(
+                ['key' => $key]
+            );
+
+            $keep[] = $attr->id;
+        }
+
+        // پیدا کردن ویژگی‌هایی که از لیست حذف شده‌اند
+        $removedIds = $category->attributes()
+            ->whereNotIn('id', $keep)
+            ->pluck('id');
+
+        // حذف ویژگی‌های قدیمی و ارتباطات آن‌ها
+        if ($removedIds->isNotEmpty()) {
+
+            package_attribute::whereIn('attribute_id', $removedIds)->delete();
+
+            product_attributes::whereIn('attribute_id', $removedIds)->delete();
+
+            attribute::whereIn('id', $removedIds)->delete();
+        }
     }
 
 }

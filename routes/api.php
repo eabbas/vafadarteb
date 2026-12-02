@@ -31,3 +31,5 @@ Route::post('/uploadImage',[CategoryController::class,'uploadImage']);
 Route::post('/uploadImage',[BrandController::class,'uploadImage']);
 Route::post('/uploadImage',[ProductController::class,'uploadImage']);
 
+Route::get('/findProduct/{product}', [ProductController::class, 'findProduct']);
+Route::get('/product/edit/{product}', [ProductController::class, 'edit']);

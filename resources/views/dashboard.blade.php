@@ -10,12 +10,31 @@
     <link rel="stylesheet" href="{{asset('assets/css/style.css')}}">
     <link rel="stylesheet" href="{{asset('assets/css/jadit.css')}}">
     <script src="{{asset('assets/js/jadit.js')}}"></script>
+    <link rel="stylesheet" href="{{ asset('assets/css/MultiSelect.css') }}" type="text/css">
     <script>
-        let url="{{ url('/') }}/"
-        let api="{{ url('/api') }}/"
-        let storage="{{ asset('/storage') }}/"
-        let assets="{{ asset('/assets') }}/"
+        let url = "{{ url('/') }}/"
+        let api = "{{ url('api/') }}/"
+        let imgPath = "{{ asset('storage/') }}/"
+        let flag = "{{ Auth::check() }}"
+        let userId = null;
+        let user = null
+        let routeIsCart = "{{ Route::is('cart.list') }}"
+        let orderBasket = document.getElementById('orderBasket')
+        let localProducts = JSON.parse(localStorage.getItem('products'))
+        let localPacks = JSON.parse(localStorage.getItem('packs'))
+        if (flag) {
+            userId = "{{ Auth::id() }}"
+            user = "{{ Auth::user() }}"
+        }
     </script>
+     <style>
+        .ellipsis-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         /* ===== پالت رنگی مترونیک ===== */
@@ -994,6 +1013,7 @@
 
             <!-- ===== محتوای داشبورد ===== -->
             <div class="p-3 lg:p-8">
+                                <div class="fixed right-1/2 translate-x-1/2 text-center lg:text-start text-xs lg:text-sm lg:translate-x-0 top-4 z-110000 flex items-center gap-3 rounded-xl border border-[#e8dce1] bg-white px-5 py-4 font-bold text-[#ff005d] shadow-xl lg:right-8 lg:top-8 transition-all duration-300 invisible opacity-0" id="message"></div>
                 @yield('content')
             </div>
             

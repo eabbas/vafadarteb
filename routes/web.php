@@ -47,8 +47,10 @@ Route::group([
     'as'=>'user.',
     'controller'=>UserController::class,
 ],function(){
-    Route::get('/create','create')->middleware(authUser::class)->middleware(checkAccess::class . ':user_create')->name('create');
-    Route::post('/store','store')->name('store')->middleware(authUser::class);
+    Route::get('/create','create')->name('create');
+    // Route::get('/create','create')->middleware(authUser::class)->middleware(checkAccess::class . ':user_create')->name('create');
+    Route::post('/store','store')->name('store');
+    Route::post('/check','check')->name('check')->withoutMiddleware([authUser::class]);
     Route::post('/createUser','createUser')->middleware(authUser::class)->middleware(checkAccess::class . ':user_createUser')->name('createUser');
     Route::get('/list','list')->middleware(authUser::class)->middleware(checkAccess::class . ':user_list')->name('list');
     Route::get('/single/{user}','single')->middleware(authUser::class)->middleware(checkAccess::class . ':user_single')->name('single');
@@ -117,11 +119,13 @@ route::group([
     Route::post('/store','store')->middleware(authUser::class)->middleware(checkAccess::class . ':product_create')->name('store');
     Route::any('/searchProduct','searchProduct')->middleware(authUser::class)->name('searchProduct');
     Route::get('/list','list')->middleware(authUser::class)->middleware(checkAccess::class . ':product_list')->name('list');
-    Route::get('/single/product/{product}','single')->middleware(authUser::class)->middleware(checkAccess::class . ':product_single')->name('single');
+    Route::get('/single/product/{product}','single')->name('single');
     Route::get('/single/package/{package}','singlePackage')->middleware(authUser::class)->name('singlePackage');
     Route::get('/edit/{product}','edit')->middleware(authUser::class)->middleware(checkAccess::class . ':product_edit')->name('edit');
+    Route::post('/update','update')->middleware(authUser::class)->middleware(checkAccess::class . ':product_edit')->name('update');
     Route::post('/update/{product}','update')->middleware(authUser::class)->middleware(checkAccess::class . ':product_edit')->name('update');
     Route::get('/delete/{product}','delete')->middleware(authUser::class)->middleware(checkAccess::class . ':product_delete')->name('delete');
+    Route::post('/deleteAll','delete')->middleware(authUser::class)->middleware(checkAccess::class . ':product_delete')->name('delete');
     Route::get('category/attributes/{category}','categoryAttributes')->name('categoryAttributes');
     Route::get('/packages/{product}','packages')->name('packages');
     Route::get('/attributes/{product}','attributes')->name('attributes');

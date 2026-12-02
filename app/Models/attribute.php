@@ -20,10 +20,13 @@ use App\Models\role_user;
 use App\Models\User;
 class attribute extends Model
 {
-    protected $fillable=[
-    'title',
-    'category_id',
+    protected $fillable = [
+        'product_id',
+        'category_id',
+        'package_id',
+        'key',
     ];
+
     public function category(){
         return $this->belongsTo(category::class , 'category_id');
     }

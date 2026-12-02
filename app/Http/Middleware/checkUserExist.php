@@ -31,9 +31,9 @@ class checkUserExist
                     }
                 }
             }else{
-                if(Hash::check($request->password,$user->password)){
+                // if(Hash::check($request->password,$user->password)){
                     return $next($request);
-                }
+                // }
             }
         }
         return to_route('user.loginPage');

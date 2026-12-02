@@ -64,7 +64,9 @@
                             </svg>
                         </div>
                         <div class="w-full flex gap-2 justify-center items-center">
-                            <img src="{{asset('storage/'.$logo->logo_path)}}" alt="" class="max-w-20 max-h-20 min-h-10 min-w-10">
+                            @if($logo)
+                                <img src="{{asset('storage/'.$logo->logo_path)}}" alt="" class="max-w-20 max-h-20 min-h-10 min-w-10">
+                            @endif
                             <h3 class="sm:text-xl text-lg font-bold">وفادار طب</h3>
                         </div>
                         <div class="w-full flex flex-col items-center gap-3">
@@ -125,7 +127,9 @@
                 </div>
                 <div class="max-lg:w-1/3 flex items-center max-lg:justify-center lg:gap-10 ">
                     <a href="">
-                        <img src="{{asset('storage/'.$logo->logo_path)}}" alt="" class="max-w-20 sm:max-w-30 md:max-w-50 md:min-w-20 max-h-15">
+                        @if($logo)
+                            <img src="{{asset('storage/'.$logo->logo_path)}}" alt="" class="max-w-20 sm:max-w-30 md:max-w-50 md:min-w-20 max-h-15">
+                        @endif
                     </a>
                     <ul class="flex gap-7 xl:gap-9 max-lg:hidden h-full items-center max-xl:text-sm">
                         <li class="lable-1 group">
