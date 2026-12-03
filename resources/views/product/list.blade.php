@@ -43,7 +43,7 @@
     @endif
 
     <div class="w-full flex flex-col pb-6" dir="rtl">
-        <form action="" method="POST"
+        <form action="{{route('product.deleteAll')}}" method="POST"
             class="w-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
             @csrf
             {{-- سربرگ لیست --}}
@@ -121,11 +121,19 @@
 
                                 <td class="px-4 py-4">
                                     <a href="{{ route('product.single', $product->id) }}">
-                                        <div class="flex justify-center">
-                                            <img src="{{ asset('storage/' . ($product['mainImg'] ?? 'default.jpg')) }}"
-                                                alt="{{ $product->title }}" loading="lazy"
-                                                class="size-14 rounded-xl border border-slate-200 bg-slate-50 object-cover">
-                                        </div>
+                                        @if($product->image)
+                                            <div class="flex justify-center">
+                                                <img src="{{ asset('storage/' .$product->image) }}"
+                                                    alt="{{ $product->title }}" loading="lazy"
+                                                    class="size-14 rounded-xl border border-slate-200 bg-slate-50 object-cover">
+                                            </div>
+                                        @else
+                                            <div class="flex justify-center">
+                                                <img src="{{ asset('assets/img/defaultPicture.jpg') }}"
+                                                    alt="{{ $product->title }}" loading="lazy"
+                                                    class="size-14 rounded-xl border border-slate-200 bg-slate-50 object-cover">
+                                            </div>
+                                        @endif
                                     </a>
                                 </td>
 
@@ -1214,7 +1222,12 @@
                                     </div>
                                     <div class="pf-field"><label for="brand_id">برند</label>
                                         <select id="brand_id" name="brand_id">
-
+                                            @foreach ($brands as $brand)
+                                                <option value="{{ $brand->id }}"
+                                                    @if (old('brand') == $brand->id) selected @endif>
+                                                    {{ $brand->title }}
+                                                </option>
+                                            @endforeach
                                         </select>
                                         @error('brand')
                                             <span class="pf-error">{{ $message }}</span>

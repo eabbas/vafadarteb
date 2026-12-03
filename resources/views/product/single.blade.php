@@ -712,6 +712,9 @@ data-product-id="{{ $product->id }}"
     </div>
     <!-- /buy bar (mobile) -->
 <script>
+    localStorage.getItem('vafadarLocalStorageProducts')
+    Object.keys(localStorage)
+    console.log(localStorage)
     window.productId = @json((string) $product->id);
     window.productFeatureTree = @json($product->product_features ?? []);
 
@@ -756,7 +759,7 @@ data-product-id="{{ $product->id }}"
         // ---------- ابزارهای سبد خرید ----------
         function getCartProducts() {
             try {
-                const products = JSON.parse(localStorage.getItem('products') || '[]');
+                const products = JSON.parse(localStorage.getItem('vafadarLocalStorageProducts') || '[]');
                 return Array.isArray(products) ? products : [];
             } catch (error) {
                 return [];

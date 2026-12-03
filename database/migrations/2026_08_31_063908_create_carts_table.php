@@ -13,10 +13,11 @@ return new class extends Migration
     {
         Schema::create('carts', function (Blueprint $table) {
             $table->id();
-            $table->string('user_id');
-            $table->string('product_id');
-            $table->string('order_id')->nullable();
-            $table->string('quantity');
+            $table->integer('user_id')->nullable();
+            $table->integer('product_id')->nullable();
+            $table->integer('pack_id')->nullable();
+            $table->integer('quantity');
+            $table->integer('order_id')->nullable();
             $table->timestamps();
         });
     }

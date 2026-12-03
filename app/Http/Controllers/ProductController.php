@@ -322,11 +322,12 @@ class ProductController extends Controller
                 ? $mainMedia->media_path
                 : 'default.jpg';
         }
-
+        $brands = brand::all();
         return view('product.list', [
             'categories' => $categories,
             'products' => $products,
             'cartCount' => 0,
+            'brands' => $brands,
         ]);
     }
     // public function single(product $product){
