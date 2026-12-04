@@ -152,11 +152,10 @@ class OrdersController extends Controller
             'family' => ['required', 'string', 'max:191'],
             'phoneNumber' => ['required', 'string', 'max:30'],
             'cityId' => ['required', 'integer', 'exists:province_cities,id'],
-            'address' => ['required', 'string', 'max:2000'],
+            'location' => ['required', 'string', 'max:2000'],
             'receipt' => ['required', 'image', 'max:5120'],
             'postalCode' => ['nullable', 'string', 'max:30'],
             'email' => ['nullable', 'email', 'max:191'],
-            'password' => ['nullable', 'string', 'min:4'],
             'products' => ['nullable'],
             'packs' => ['nullable'],
             'description' => ['nullable', 'string'],
@@ -166,11 +165,10 @@ class OrdersController extends Controller
             'family.required' => 'وارد کردن نام خانوادگی ضروری است.',
             'phoneNumber.required' => 'وارد کردن شماره تلفن ضروری است.',
             'cityId.required' => 'انتخاب شهر ضروری است.',
-            'address.required' => 'وارد کردن آدرس ضروری است.',
+            'location.required' => 'وارد کردن آدرس ضروری است.',
             'receipt.required' => 'بارگذاری رسید پرداخت ضروری است.',
             'receipt.image' => 'فایل رسید باید تصویر باشد.',
             'receipt.max' => 'حجم تصویر رسید نباید بیشتر از ۵ مگابایت باشد.',
-            'password.max' => 'باید تعداد کاراکتر رمز بالای 4 تا باشد',
         ]);
 
         $products = $this->decodeCheckoutItems(
@@ -254,7 +252,7 @@ class OrdersController extends Controller
         $name = $request->input('name');
         $family = $request->input('family');
         $cityId = (int) $request->input('cityId');
-        $addressText = $request->input('address');
+        $addressText = $request->input('location');
         $postalCode = $request->input('postalCode');
         $phoneNumber = $request->input('phoneNumber');
         $email = $request->input('email');
@@ -302,9 +300,7 @@ class OrdersController extends Controller
                     'email' => $email,
                 ];
 
-                if ($password !== null) {
-                    $userData['password'] = $password;
-                }
+                $userData['password'] = 1234;
 
                 User::upsert(
                     [$userData],

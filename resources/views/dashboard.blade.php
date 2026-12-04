@@ -487,7 +487,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class='element flex flex-col items-center gap-2 px-4 py-3 rounded-xl bg-[#1a1a20] shadow-sm hover:shadow-md transition-all mb-3'>
+                    <!-- <div class='element flex flex-col items-center gap-2 px-4 py-3 rounded-xl bg-[#1a1a20] shadow-sm hover:shadow-md transition-all mb-3'>
                         <div class='flex w-full justify-between items-center text-center cursor-pointer'>
                             <div class='flex items-center gap-2 text-white text-base font-medium'>
                                 <svg class='section-icon' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" fill="#1B84FF">
@@ -507,7 +507,7 @@
                                 <a href="{{route('order.list')}}" class="hover:text-white transition-colors font-medium">لیست سفارش ها</a>
                             </div>
                         </div>
-                    </div>
+                    </div> -->
 
 
 

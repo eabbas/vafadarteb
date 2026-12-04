@@ -21,6 +21,18 @@
             color: #0a0a0a;
         }
     </style>
+@php
+    $user = Auth::user();
+
+    $userAddress = $user?->addresses?->first();
+
+    $userCity = $userAddress?->city;
+
+    $userProvinceId = $userCity?->province?->id;
+
+    $userCityId = $userCity?->id;
+@endphp
+
     <form action="{{ route('order.store') }}" method="POST" enctype="multipart/form-data"
         id="checkoutForm" class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 mt-8 lg:mt-40">
 
@@ -34,7 +46,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-sm font-medium mb-2">نام <span class="text-red-500">*</span></label>
-                        <input type="text" name="name" value="{{ Auth::check() ? Auth::user()->name : '' }}"
+                        <input type="text" name="name" value="{{ old('name', $user?->name ?? '') }}"
                             class="w-full bg-gray-100 border-none rounded-lg p-3 focus:ring-2 focus:ring-(--bg-dark-green) outline-none"
                             required>
                         @error('name')
@@ -44,7 +56,7 @@
                     <div>
                         <label class="block text-sm font-medium mb-2">نام خانوادگی <span
                                 class="text-red-500">*</span></label>
-                        <input type="text" name="family" value="{{ Auth::check() ? Auth::user()->family : '' }}"
+                        <input type="text" name="family" value="{{ old('family', $user?->family ?? '') }}"
                             class="w-full bg-gray-100 border-none rounded-lg p-3 focus:ring-2 focus:ring-(--bg-dark-green) outline-none"
                             required>
                         @error('family')
@@ -62,8 +74,7 @@
                                 class="w-full bg-gray-100 border-none rounded-lg p-3 appearance-none focus:ring-2 focus:ring-(--bg-dark-green) focus:ring-(--bg-dark-green) outline-none cursor-pointer
                [&>option]:bg-(--bg-dark-green)">
                                 @foreach ($provinces as $province)
-                                    <option value="{{ $province->id }}" @if (Auth::check() &&
-                                            (count(Auth::user()->addresses) && Auth::user()->addresses[0]->city->province->id == $province->id)) selected @endif>
+                                    <option value="{{ $province->id }}" @selected(old('province_id', $userProvinceId) == $province->id)>
                                         {{ $province->title }}</option>
                                 @endforeach
                             </select>
@@ -80,11 +91,10 @@
                         <label class="block text-sm font-medium mb-2">شهر <span class="text-red-500">*</span></label>
                         <div class="relative">
                             <select name="cityId" id="city"
-                                class="w-full bg-gray-100 border-none rounded-lg p-3 appearance-none focus:ring-2 focus:ring-(--bg-dark-green) focus:ring-(--bg-dark-green) outline-none cursor-pointer
-               [&>option]:bg-(--bg-dark-green)">
+                                class="w-full bg-gray-100 border-none rounded-lg p-3 appearance-none focus:ring-2 focus:ring-(--bg-dark-green) focus:ring-(--bg-dark-green) outline-none cursor-pointer [&>option]:bg-(--bg-dark-green)">
                                 <option disabled>یک شهر انتخاب کنید</option>
                                 @foreach ($cities as $city)
-                                    <option value="{{ $city->id }}" @if (Auth::check() && (count(Auth::user()->addresses) && Auth::user()->addresses[0]->city->id == $city->id)) selected @endif>
+                                    <option value="{{ $city->id }}" @selected(old('cityId', $userCityId) == $city->id)>
                                         {{ $city->title }}</option>
                                 @endforeach
                             </select>
@@ -101,12 +111,12 @@
 
                 <div>
                     <label class="block text-sm font-medium mb-2">جزئیات آدرس <span class="text-red-500">*</span></label>
-                    <input type="text" name="address"
-                        value="{{ Auth::check() ? (count(Auth::user()->addresses) ? Auth::user()->addresses[0]->address : '') : '' }}"
+                    <input type="text" name="location"
+                        value="{{ old('location', $userAddress?->location ?? '') }}"
                         placeholder="نام خیابان و پلاک خانه"
                         class="in-fa w-full bg-gray-100 border-none rounded-lg p-3 focus:ring-2 focus:ring-(--bg-dark-green) outline-none"
                         required>
-                    @error('address')
+                    @error('location')
                             <p class="text-xs text-red-500">{{ $message }}</p>
                         @enderror
                 </div>
@@ -114,7 +124,7 @@
                 <div>
                     <label class="block text-sm font-medium mb-2">کد پستی (اختیاری)</label>
                     <input type="text" name="postalCode"
-                        value="{{ Auth::check() ? (count(Auth::user()->addresses) ? Auth::user()->addresses[0]->postalCode : '') : '' }}"
+                        value="{{ old('postalCode', $userAddress?->postalCode ?? '') }}"
                         class="in-fa w-full bg-gray-100 border-none rounded-lg p-3 focus:ring-2 focus:ring-(--bg-dark-green) outline-none"
                         dir="ltr">
                     @error('postalCode')
