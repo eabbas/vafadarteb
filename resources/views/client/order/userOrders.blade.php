@@ -1,4 +1,4 @@
-@extends('admin.app.dashboard')
+@extends('dashboard')
 @section('title', 'طبابوک | لیست سفارشات من')
 @section('content')
 
@@ -78,7 +78,7 @@
                             <tr class="hover:bg-gray-50 orders">
                                 <td class="px-4 py-3 font-medium whitespace-nowrap">{{ $i }}</td>
                                 <td class="px-4 py-3 font-medium whitespace-nowrap in-fa">#{{ $order->order_code }}</td>
-                                <td class="px-4 py-3 whitespace-nowrap in-fa">{{ $order->user->name.' '.$order->user->family }}</td>
+                                <td class="px-4 py-3 whitespace-nowrap in-fa">{{ Auth::user()->name.' '.Auth::user()->family }}</td>
                                 <td class="px-4 py-3 text-gray-500 whitespace-nowrap in-fa">{{ $order->time . ' | ' . $order->date }}</td>
                                 <td class="px-4 py-3 whitespace-nowrap in-fa">{{ number_format($order->carts->sum(fn ($cart) => (int) ($cart->line_total ?? (($cart->unit_price ?? 0) * ($cart->quantity ?? 0))))) }} تومان</td>
                                 <td class="px-4 py-3">
@@ -199,189 +199,197 @@
         </div>
     </div>
 
-    <div id="invoice"
-        class="fixed w-full h-dvh bg-black/50 top-0 right-0 z-9 invisible opacity-0 transition-all duration-300">
-        <div class="w-full lg:w-[calc(100%-265px)] float-end flex justify-center items-center h-full">
-            <div class="w-11/12 lg:w-3/4 p-5 flex justify-center items-center rounded-lg bg-white relative invoice-panel">
-                <span class="absolute top-3 right-6 cursor-pointer print:hidden" onclick="closeInvoice()">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 fill-gray-600" viewBox="0 0 384 512">
-                        <path
-                            d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z" />
-                    </svg>
-                </span>
-                <div>
+<div id="invoice"
+    class="fixed w-full h-dvh bg-black/50 top-0 right-0 z-9 invisible opacity-0 transition-all duration-300 mt-10">
+    <div class="w-full lg:w-[calc(100%-265px)] float-end flex justify-center items-center h-full min-w-0 p-2 sm:p-4">
+        <div class="w-11/12 lg:w-3/4 max-w-5xl max-h-[95dvh] min-w-0 p-3 sm:p-5 flex flex-col items-center rounded-lg bg-white relative invoice-panel z-20 overflow-hidden">
 
-                    <div class="rounded-xl p-5 shadow-sm sm:p-10 print:rounded-none print:p-2 print:shadow-none max-h-[calc(100vh-100px)] overflow-y-auto">
+            <span class="absolute top-3 right-6 cursor-pointer print:hidden" onclick="closeInvoice()">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 fill-gray-600" viewBox="0 0 384 512">
+                    <path
+                        d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z" />
+                </svg>
+            </span>
 
-                        <!-- HEADER -->
-                        <header class="flex items-center justify-between border-b-2 border-[#E8EEE9] pb-6">
+            <div class="w-full min-w-0 max-w-full flex flex-col">
 
-                            <div class="flex items-center gap-3">
-                                <div
-                                    class="grid h-14 w-14 place-items-center">
-                                   <img src="{{ asset('storage/' . $setting['logo']) }}" alt="" class="w-full">
-                                </div>
+                <div class="w-full min-w-0 max-w-full box-border rounded-xl p-3 sm:p-8 shadow-sm print:rounded-none print:p-2 print:shadow-none max-h-[calc(80dvh-105px)] overflow-y-auto overflow-x-hidden">
 
-                                <div>
-                                    <div class="text-xl font-bold text-[#1E3F34]">طبابوک</div>
-                                    <div class="mt-2 text-xs text-gray-400">فروشگاه کتاب و لوازم تحریر</div>
-                                </div>
+                    <!-- HEADER -->
+                    <header class="flex items-center justify-between border-b-2 border-[#E8EEE9] pb-6">
+
+                        <div class="flex items-center gap-5">
+                            <div class="grid h-14 w-14 place-items-center">
+                                @if($logo)
+                                    <img src="{{asset('storage/'.$logo->logo_path)}}" alt=""
+                                        class="max-w-20 max-h-20 min-h-10 min-w-10">
+                                @else
+                                    <img src="{{asset('assets/img/defaultPicture.png')}}" alt=""
+                                        class="max-w-20 max-h-20 min-h-10 min-w-10">
+                                @endif
                             </div>
 
-                            <div class="text-left">
-                                <h2 class="mb-2 text-xl font-bold text-[#1E3F34]">فاکتور فروش</h2>
-                                <span class="text-xs text-gray-400">نسخه مشتری</span>
+                            <div>
+                                <div class="text-xl font-bold text-[#1E3F34]">طبابوک</div>
+                                <div class="mt-2 text-xs text-gray-400">فروشگاه کتاب و لوازم تحریر</div>
+                            </div>
+                        </div>
+
+                        <div class="text-left">
+                            <h2 class="mb-2 text-xl font-bold text-[#1E3F34]">فاکتور فروش</h2>
+                            <span class="text-xs text-gray-400">نسخه مشتری</span>
+                        </div>
+
+                    </header>
+
+                    <!-- INVOICE INFO -->
+                    <div class="my-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+
+                        <div class="rounded-lg bg-[#F5F8F5] p-3">
+                            <span class="mb-2 block text-xs text-gray-400">شماره فاکتور</span>
+                            <strong id="previewNumber" class="text-sm text-[#1E3F34] in-fa">1001258</strong>
+                        </div>
+
+                        <div class="rounded-lg bg-[#F5F8F5] p-3">
+                            <span class="mb-2 block text-xs text-gray-400">تاریخ صدور</span>
+                            <strong id="previewDate" class="text-sm text-[#1E3F34] in-fa">۱۴۰۵/۰۹/۱۰</strong>
+                        </div>
+
+                        <div class="col-span-2 rounded-lg bg-[#F5F8F5] p-3 sm:col-span-1">
+                            <span class="mb-2 block text-xs text-gray-400">وضعیت سفارش</span>
+                            <strong id="previewStatus" class="text-sm text-[#1E3F34]">در انتظار بررسی</strong>
+                        </div>
+
+                    </div>
+
+                    <!-- CUSTOMER -->
+                    <section class="mb-7">
+                        <div class="mb-4 flex items-center gap-2">
+                            <div class="h-5 w-1 rounded-full bg-[#6AA28D]"></div>
+                            <h3 class="font-bold text-[#1E3F34]">مشخصات خریدار</h3>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-3 rounded-xl border border-gray-100 p-4 sm:grid-cols-2">
+
+                            <div class="text-sm">
+                                <span class="text-xs text-gray-400">نام خریدار:</span>
+                                <strong id="previewCustomerName" class="mr-1">-</strong>
                             </div>
 
-                        </header>
-
-                        <!-- INVOICE INFO -->
-                        <div class="my-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-
-                            <div class="rounded-lg bg-[#F5F8F5] p-3">
-                                <span class="mb-2 block text-xs text-gray-400">شماره فاکتور</span>
-                                <strong id="previewNumber" class="text-sm text-[#1E3F34] in-fa">1001258</strong>
+                            <div class="text-sm">
+                                <span class="text-xs text-gray-400">شماره تماس:</span>
+                                <strong id="previewCustomerPhone" class="mr-1 in-fa">-</strong>
                             </div>
 
-                            <div class="rounded-lg bg-[#F5F8F5] p-3">
-                                <span class="mb-2 block text-xs text-gray-400">تاریخ صدور</span>
-                                <strong id="previewDate" class="text-sm text-[#1E3F34] in-fa">۱۴۰۵/۰۹/۱۰</strong>
+                            <div class="text-sm">
+                                <span class="text-xs text-gray-400">استان و شهر:</span>
+                                <strong id="previewCustomerCity" class="mr-1">-</strong>
                             </div>
 
-                            <div class="col-span-2 rounded-lg bg-[#F5F8F5] p-3 sm:col-span-1">
-                                <span class="mb-2 block text-xs text-gray-400">وضعیت سفارش</span>
-                                <strong id="previewStatus" class="text-sm text-[#1E3F34]">در انتظار بررسی</strong>
+                            <div class="text-sm">
+                                <span class="text-xs text-gray-400">کد پستی:</span>
+                                <strong id="previewPostalCode" class="mr-1 in-fa">-</strong>
+                            </div>
+
+                            <div class="text-sm sm:col-span-2">
+                                <span class="text-xs text-gray-400">آدرس:</span>
+                                <strong id="previewAddress" class="mr-1 font-medium in-fa">-</strong>
                             </div>
 
                         </div>
+                    </section>
 
-                        <!-- CUSTOMER -->
-                        <section class="mb-7">
-                            <div class="mb-4 flex items-center gap-2">
-                                <div class="h-5 w-1 rounded-full bg-[#6AA28D]"></div>
-                                <h3 class="font-bold text-[#1E3F34]">مشخصات خریدار</h3>
+                    <!-- PRODUCTS TABLE -->
+                    <section class="mb-7">
+                        <div class="mb-4 flex items-center gap-2">
+                            <div class="h-5 w-1 rounded-full bg-[#6AA28D]"></div>
+                            <h3 class="font-bold text-[#1E3F34]">جزئیات سفارش</h3>
+                        </div>
+
+                        <div class="w-full min-w-0 max-w-full overflow-x-auto">
+                            <table class="w-full min-w-[550px] border-collapse text-right text-xs">
+                                <thead>
+                                    <tr class="bg-[#1E3F34] text-white">
+                                        <th class="rounded-r-lg p-3 text-center">ردیف</th>
+                                        <th class="p-3">نام محصول</th>
+                                        <th class="p-3">نوع</th>
+                                        <th class="p-3 text-center">تعداد</th>
+                                        <th class="p-3 text-left">قیمت واحد</th>
+                                        <th class="rounded-l-lg p-3 text-left">مبلغ کل</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="previewProducts">
+                                    <tr class="border-b border-gray-100">
+                                        <td class="p-3 text-center">۱</td>
+                                        <td class="p-3">محصول نمونه</td>
+                                        <td class="p-3">محصول</td>
+                                        <td class="p-3 text-center">۱</td>
+                                        <td class="p-3 text-left">۰</td>
+                                        <td class="p-3 text-left">۰</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- TOTALS -->
+                    <section class="mb-7 flex justify-end">
+                        <div class="w-full space-y-3 rounded-xl bg-[#F5F8F5] p-4 sm:max-w-[320px]">
+
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">جمع کل محصولات</span>
+                                <strong id="previewSubtotal" class="in-fa">۰ تومان</strong>
                             </div>
 
-                            <div class="grid grid-cols-1 gap-3 rounded-xl border border-gray-100 p-4 sm:grid-cols-2">
-
-                                <div class="text-sm">
-                                    <span class="text-xs text-gray-400">نام خریدار:</span>
-                                    <strong id="previewCustomerName" class="mr-1">-</strong>
-                                </div>
-
-                                <div class="text-sm">
-                                    <span class="text-xs text-gray-400">شماره تماس:</span>
-                                    <strong id="previewCustomerPhone" class="mr-1 in-fa">-</strong>
-                                </div>
-
-                                <div class="text-sm">
-                                    <span class="text-xs text-gray-400">استان و شهر:</span>
-                                    <strong id="previewCustomerCity" class="mr-1">-</strong>
-                                </div>
-
-                                <div class="text-sm">
-                                    <span class="text-xs text-gray-400">کد پستی:</span>
-                                    <strong id="previewPostalCode" class="mr-1 in-fa">-</strong>
-                                </div>
-
-                                <div class="text-sm sm:col-span-2">
-                                    <span class="text-xs text-gray-400">آدرس:</span>
-                                    <strong id="previewAddress" class="mr-1 font-medium in-fa">-</strong>
-                                </div>
-
-                            </div>
-                        </section>
-
-                        <!-- PRODUCTS TABLE -->
-                        <section class="mb-7">
-                            <div class="mb-4 flex items-center gap-2">
-                                <div class="h-5 w-1 rounded-full bg-[#6AA28D]"></div>
-                                <h3 class="font-bold text-[#1E3F34]">جزئیات سفارش</h3>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">تخفیف</span>
+                                <strong id="previewDiscount" class="text-red-600 in-fa">۰ تومان</strong>
                             </div>
 
-                            <div class="overflow-x-auto">
-                                <table class="w-full min-w-[550px] border-collapse text-right text-xs">
-                                    <thead>
-                                        <tr class="bg-[#1E3F34] text-white">
-                                            <th class="rounded-r-lg p-3 text-center">ردیف</th>
-                                            <th class="p-3">نام محصول</th>
-                                            <th class="p-3">نوع</th>
-                                            <th class="p-3 text-center">تعداد</th>
-                                            <th class="p-3 text-left">قیمت واحد</th>
-                                            <th class="rounded-l-lg p-3 text-left">مبلغ کل</th>
-                                        </tr>
-                                    </thead>
-
-                                    <tbody id="previewProducts">
-                                        <tr class="border-b border-gray-100">
-                                            <td class="p-3 text-center">۱</td>
-                                            <td class="p-3">محصول نمونه</td>
-                                            <td class="p-3">محصول</td>
-                                            <td class="p-3 text-center">۱</td>
-                                            <td class="p-3 text-left">۰</td>
-                                            <td class="p-3 text-left">۰</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">هزینه ارسال</span>
+                                <strong id="previewShipping" class="in-fa">۰ تومان</strong>
                             </div>
-                        </section>
 
-                        <!-- TOTALS -->
-                        <section class="mb-7 flex justify-end">
-                            <div class="w-full space-y-3 rounded-xl bg-[#F5F8F5] p-4 sm:max-w-[320px]">
-
-                                <div class="flex justify-between text-sm">
-                                    <span class="text-gray-500">جمع کل محصولات</span>
-                                    <strong id="previewSubtotal" class="in-fa">۰ تومان</strong>
+                            <div class="border-t border-gray-200 pt-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-bold text-[#1E3F34]">مبلغ قابل پرداخت</span>
+                                    <strong id="previewTotal"
+                                        class="text-lg font-bold text-[#1E3F34] in-fa">۰ تومان</strong>
                                 </div>
-
-                                <div class="flex justify-between text-sm">
-                                    <span class="text-gray-500">تخفیف</span>
-                                    <strong id="previewDiscount" class="text-red-600 in-fa">۰ تومان</strong>
-                                </div>
-
-                                <div class="flex justify-between text-sm">
-                                    <span class="text-gray-500">هزینه ارسال</span>
-                                    <strong id="previewShipping" class="in-fa">۰ تومان</strong>
-                                </div>
-
-                                <div class="border-t border-gray-200 pt-3">
-                                    <div class="flex items-center justify-between gap-2">
-                                        <span class="font-bold text-[#1E3F34]">مبلغ قابل پرداخت</span>
-                                        <strong id="previewTotal" class="text-lg font-bold text-[#1E3F34] in-fa">۰
-                                            تومان</strong>
-                                    </div>
-                                </div>
-
                             </div>
-                        </section>
 
-                        <!-- DESCRIPTION -->
-                        <section id="descriptionSection" class="mb-7 hidden">
-                            <h3 class="mb-2 font-bold text-[#1E3F34]">توضیحات</h3>
-                            <p id="previewDescription" class="whitespace-pre-line text-sm leading-7 text-gray-600"></p>
-                        </section>
+                        </div>
+                    </section>
 
-                        <!-- FOOTER -->
-                        <footer class="mt-10 border-t border-gray-200 pt-5 text-center">
-                            <p class="text-sm font-bold text-[#1E3F34]">از خرید شما سپاسگزاریم</p>
-                            <p class="mt-2 text-xs text-gray-400">طبابوک | فروشگاه کتاب و لوازم تحریر</p>
-                        </footer>
+                    <!-- DESCRIPTION -->
+                    <section id="descriptionSection" class="mb-7 hidden">
+                        <h3 class="mb-2 font-bold text-[#1E3F34]">توضیحات</h3>
+                        <p id="previewDescription"
+                            class="whitespace-pre-line text-sm leading-7 text-gray-600"></p>
+                    </section>
 
-                    </div>
-
-                    <!-- PRINT BUTTON -->
-                    <div class="mt-5 flex justify-end print:hidden">
-                        <button onclick="window.print()"
-                            class="rounded-lg bg-[#1E3F34] px-7 py-3 text-sm font-bold text-white transition hover:bg-[#285344]">
-                            چاپ فاکتور
-                        </button>
-                    </div>
+                    <!-- FOOTER -->
+                    <footer class="mt-10 border-t border-gray-200 pt-5 text-center">
+                        <p class="text-sm font-bold text-[#1E3F34]">از خرید شما سپاسگزاریم</p>
+                        <p class="mt-2 text-xs text-gray-400">طبابوک | فروشگاه کتاب و لوازم تحریر</p>
+                    </footer>
 
                 </div>
+
+                <!-- PRINT BUTTON -->
+                <div class="w-full mt-3 sm:mt-5 flex justify-end print:hidden">
+                    <button onclick="window.print()"
+                        class="rounded-lg bg-[#1E3F34] px-7 py-3 text-sm font-bold text-white transition hover:bg-[#285344]">
+                        چاپ فاکتور
+                    </button>
+                </div>
+
             </div>
         </div>
     </div>
+</div>
 
     {{-- <script src="https://cdn.jsdeliver.net/npm/pusher-js8/dist/web/pusher.min.js"></script>
         <script src="{{ asset('assets/js/echo.js') }}"></script> --}}

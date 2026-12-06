@@ -179,7 +179,7 @@ Route::group([
 ], function(){
     Route::get('/create', 'create')->name('create')->middleware(authUser::class);
     Route::post('/store', 'store')->name('store');
-    Route::get('/list', 'list')->name('list')->middleware(authUser::class);
+    Route::get('/list', 'list')->name('list')->middleware(authUser::class)->middleware(checkAccess::class . ':orders');
     Route::get('/userOrders', 'userOrders')->name('userOrders')->middleware(authUser::class);
 });
 

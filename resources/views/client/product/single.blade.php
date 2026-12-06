@@ -1,4 +1,4 @@
-@extends('client.product.headerProduct')
+@extends('header')
 @section('content')
 <style>
     html {

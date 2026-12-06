@@ -96,7 +96,7 @@ class User extends Authenticatable
         return $this->hasMany(cart::class,'user_id');
     }
     public function orders(){
-        return $this->hasMany(order::class,'user_id');
+        return $this->hasMany(orders::class,'user_id');
     }
     public function address(){
         return $this->hasMany(address::class);

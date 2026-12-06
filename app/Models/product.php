@@ -64,4 +64,12 @@ class product extends Model
         return $this->hasMany(cart::class);
     }
 
+    public function productFeatures()
+    {
+        return $this
+            ->hasMany(ProductFeature::class, 'product_id')
+            ->whereNull('parent_value_id')
+            ->orderBy('sort_order');
+    }
+
 }

@@ -19,17 +19,23 @@ class orders extends Model
         'date',
         'time'
     ];
-    public function user(){
-        return $this->belongsTo(User::class);
-    }
-    public function carts(){
-        return $this->hasMany(carts::class, 'order_id');
-    }
-    public function state(){
-        return $this->belongsTo(order_status::class, 'order_status_id');
-    }
-    
-    public function address(){
-        return $this->belongsTo(address::class);
-    }
+public function user()
+{
+    return $this->belongsTo(User::class, 'user_id');
+}
+
+public function carts()
+{
+    return $this->hasMany(carts::class, 'order_id');
+}
+
+public function state()
+{
+    return $this->belongsTo(order_status::class, 'order_status_id');
+}
+
+public function address()
+{
+    return $this->belongsTo(address::class, 'address_id');
+}
 }

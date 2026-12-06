@@ -1,8 +1,5 @@
 <?php
-
 namespace App\Http\Controllers;
-
-use App\classes\homeSetting;
 use App\Models\address;
 use App\Models\carts;
 use App\Models\category;
@@ -11,8 +8,6 @@ use App\Models\product;
 use App\Models\ProductFeatureValue;
 use App\Models\User;
 use App\Models\role_user;
-use App\Models\order_status;
-use Hekmatinasser\Verta\Verta;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
@@ -20,16 +15,13 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use App\Models\headerSetting;
 
 class OrdersController extends Controller
 {
     public function create()
     {
-        $setting = homeSetting::document();
-
-        return view('user.order.create', [
-            'setting' => $setting,
-        ]);
+        return view('user.order.create', []);
     }
 
     /**
@@ -98,7 +90,6 @@ class OrdersController extends Controller
         product $product,
         ?ProductFeatureValue $featureValue
     ): int {
-
         if ($featureValue) {
             if ($featureValue->special_price !== null) {
                 return (int) $featureValue->special_price;
@@ -127,7 +118,6 @@ class OrdersController extends Controller
         ?ProductFeatureValue $featureValue,
         int $finalUnitPrice
     ): int {
-
         if ($featureValue) {
             $originalPrice = (int) (
                 $featureValue->original_price ?? $finalUnitPrice
@@ -146,7 +136,6 @@ class OrdersController extends Controller
      */
     public function store(Request $request)
     {
-        // dd($request->all());
         $request->validate([
             'name' => ['required', 'string', 'max:191'],
             'family' => ['required', 'string', 'max:191'],
@@ -230,6 +219,14 @@ class OrdersController extends Controller
             }
         }
 
+        // در نسخه فعلی، منطق ذخیره پکیج‌ها غیرفعال است؛
+        // جلوگیری می‌کنیم از ثبت سفارش خالی در صورت ارسال صرفاً پکیج.
+        if (!empty($packs)) {
+            throw ValidationException::withMessages([
+                'packs' => 'ثبت پکیج در سفارش هنوز در این بخش فعال نشده است.',
+            ]);
+        }
+
         // ذخیره تصویر رسید
         $receipt = $request->file('receipt');
 
@@ -258,20 +255,24 @@ class OrdersController extends Controller
         $email = $request->input('email');
         $discuntCode_id = $request->input('discuntCode');
 
+        $totalPrice = $request->input('totalPrice', 0);
 
-        $totalPrice = $request->input('totalPrice');
         $totalPrice = str_replace(
             ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹', '٬', ',', ' '],
             ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '', '', ''],
-            $totalPrice
+            (string) $totalPrice
         );
+
         $totalPrice = (int) $totalPrice;
 
         $province_id = $request->input('province_id');
-        $description = $request->input('description',$request->input('descriptoin'));
-        $password = $request->filled('password')
-            ? Hash::make($request->input('password'))
-            : null;
+        $description = $request->input(
+            'description',
+            $request->input('descriptoin')
+        );
+
+        $password =Hash::make(1234);
+         
 
         try {
             DB::transaction(function () use (
@@ -300,23 +301,16 @@ class OrdersController extends Controller
                     'email' => $email,
                 ];
 
-                $userData['password'] = 1234;
+                if ($password !== null) {
+                    $userData['password'] = $password;
+                }
 
                 User::upsert(
                     [$userData],
                     ['phoneNumber'],
                     $password !== null
-                        ? [
-                            'name',
-                            'family',
-                            'email',
-                            'password'
-                        ]
-                        : [
-                            'name',
-                            'family',
-                            'email',
-                        ]
+                        ? ['name', 'family', 'email', 'password']
+                        : ['name', 'family', 'email']
                 );
 
                 $user = User::where('phoneNumber', $phoneNumber)
@@ -326,9 +320,9 @@ class OrdersController extends Controller
                     ->pluck('id')
                     ->map(fn($id) => (int) $id)
                     ->all();
-                if($user){
-                    Auth::login($user);
-                }
+
+                Auth::login($user);
+
                 if (
                     !in_array(1, $userRoleIds, true) &&
                     !in_array(2, $userRoleIds, true)
@@ -339,15 +333,15 @@ class OrdersController extends Controller
                     ]);
                 }
 
-                // ثبت آدرس
+                // ثبت آدرس مطابق نام‌گذاری اصلی پروژه
                 $address = address::firstOrCreate([
-                    'user_id'=>$user->id,
-                    'city_id'=>$cityId,
-                    'location'=>$addressText,
-                    'phoneNumber'=>$user->phoneNumber,
-                    'postalCode'=>$postalCode,
-                    'province_id'=>$province_id,
-                    'title'=>'بدون عنوان',
+                    'user_id' => $user->id,
+                    'city_id' => $cityId,
+                    'location' => $addressText,
+                    'phoneNumber' => $user->phoneNumber,
+                    'postalCode' => $postalCode,
+                    'province_id' => $province_id,
+                    'title' => 'بدون عنوان',
                 ]);
 
                 // تاریخ و ساعت
@@ -379,9 +373,7 @@ class OrdersController extends Controller
                     'order_code' => '100' . $order->id,
                 ]);
 
-                /*
-                 * ثبت محصولات
-                 */
+                // ثبت محصولات
                 foreach ($products as $item) {
 
                     $dbProduct = product::query()
@@ -503,73 +495,64 @@ class OrdersController extends Controller
                         'snapshot_options' => $snapshotOptions,
                         'snapshot_sku' => null,
 
-                        // قیمت‌های ذخیره‌شده در لحظه سفارش
                         'original_unit_price' => $originalUnitPrice,
                         'final_unit_price' => $unitPrice,
 
-                        // فیلدهای قبلی
                         'unit_price' => $unitPrice,
                         'line_total' => $unitPrice * $item['quantity'],
                     ]);
                 }
 
-                /*
-                 * ثبت پکیج‌ها
-                 */
-                foreach ($packs as $item) {
+                // ثبت پکیج‌ها
+                // foreach ($packs as $item) {
 
-                    $pack = \App\Models\pack::query()
-                        ->lockForUpdate()
-                        ->find($item['pack_id']);
+                //     $pack = \App\Models\pack::query()
+                //         ->lockForUpdate()
+                //         ->find($item['pack_id']);
 
-                    if (!$pack) {
-                        throw ValidationException::withMessages([
-                            'packs' => 'یکی از پکیج‌های سبد خرید دیگر وجود ندارد.',
-                        ]);
-                    }
+                //     if (!$pack) {
+                //         throw ValidationException::withMessages([
+                //             'packs' => 'یکی از پکیج‌های سبد خرید دیگر وجود ندارد.',
+                //         ]);
+                //     }
 
-                    // قیمت اصلی پکیج
-                    $originalUnitPrice = (int) (
-                        $pack->primary_price ?? 0
-                    );
+                //     $originalUnitPrice = (int) (
+                //         $pack->primary_price ?? 0
+                //     );
 
-                    // قیمت نهایی پکیج
-                    $unitPrice = (
-                        $pack->secondary_price !== null &&
-                        (int) $pack->secondary_price > 0
-                    )
-                        ? (int) $pack->secondary_price
-                        : $originalUnitPrice;
+                //     $unitPrice = (
+                //         $pack->secondary_price !== null &&
+                //         (int) $pack->secondary_price > 0
+                //     )
+                //         ? (int) $pack->secondary_price
+                //         : $originalUnitPrice;
 
-                    $originalUnitPrice = max(
-                        $originalUnitPrice,
-                        $unitPrice
-                    );
+                //     $originalUnitPrice = max(
+                //         $originalUnitPrice,
+                //         $unitPrice
+                //     );
 
-                    carts::create([
-                        'pack_id' => $pack->id,
-                        'user_id' => $user->id,
-                        'order_id' => $order->id,
-                        'quantity' => $item['quantity'],
+                //     carts::create([
+                //         'pack_id' => $pack->id,
+                //         'user_id' => $user->id,
+                //         'order_id' => $order->id,
+                //         'quantity' => $item['quantity'],
 
-                        'snapshot_title' => $pack->title
-                            ?? $pack->name
-                            ?? 'پکیج',
+                //         'snapshot_title' => $pack->title
+                //             ?? $pack->name
+                //             ?? 'پکیج',
 
-                        // قیمت‌های ذخیره‌شده در لحظه سفارش
-                        'original_unit_price' => $originalUnitPrice,
-                        'final_unit_price' => $unitPrice,
+                //         'original_unit_price' => $originalUnitPrice,
+                //         'final_unit_price' => $unitPrice,
 
-                        // فیلدهای قبلی
-                        'unit_price' => $unitPrice,
-                        'line_total' => $unitPrice * $item['quantity'],
-                    ]);
-                }
+                //         'unit_price' => $unitPrice,
+                //         'line_total' => $unitPrice * $item['quantity'],
+                //     ]);
+                // }
             });
 
         } catch (\Throwable $exception) {
 
-            // در صورت خطا، تصویر رسید حذف شود
             Storage::disk('public')->delete($receiptPath);
 
             throw $exception;
@@ -583,53 +566,17 @@ class OrdersController extends Controller
     /**
      * لیست سفارش‌ها در پنل مدیریت
      */
-    public function index()
+    public function list()
     {
-        $orders = orders::orderBy('date', 'desc')
-            ->orderBy('time', 'desc')
-            ->get();
-
-        $categories = category::with('products')
-            ->has('products')
-            ->get();
-
-        $products = product::where('show_in_home', 1)->get();
-
-        foreach ($products as $product) {
-
-            if ($product->media->isNotEmpty()) {
-
-                foreach ($product->media as $media) {
-
-                    if ($media['is_main']) {
-                        $product['mainImg'] = $media['media_path'];
-                        break;
-                    } else {
-                        $product['mainImg'] = 'default.jpg';
-                    }
-                }
-
-            } else {
-                $product['mainImg'] = 'default.jpg';
-            }
-        }
-
-        $setting = homeSetting::document();
-
-        return view('admin.order.index', [
-            'categories' => $categories,
-            'products' => $products,
-            'orders' => $orders,
-            'setting' => $setting,
-        ]);
-    }
-
-    /**
-     * سفارش‌های کاربر
-     */
-    public function userOrders()
-    {
-        $orders = Auth::user()->orders()
+        $logo = headerSetting::first();
+        $orders = orders::with([
+            'user',
+            'state',
+            'address',
+            'carts.product',
+            // 'carts.pack',
+            'carts.featureValue',
+        ])
             ->orderBy('date', 'desc')
             ->orderBy('time', 'desc')
             ->get();
@@ -638,56 +585,81 @@ class OrdersController extends Controller
             ->has('products')
             ->get();
 
-        $products = product::where('show_in_home', 1)->get();
+        $products = product::where('show_in_home', 1)
+            ->with('medias')
+            ->get();
 
         foreach ($products as $product) {
+            $mainMedia = $product->medias->firstWhere('is_main', 1);
 
-            if ($product->media->isNotEmpty()) {
-
-                foreach ($product->media as $media) {
-
-                    if ($media['is_main']) {
-                        $product['mainImg'] = $media['media_path'];
-                        break;
-                    } else {
-                        $product['mainImg'] = 'default.jpg';
-                    }
-                }
-
-            } else {
-                $product['mainImg'] = 'default.jpg';
-            }
+            $product->mainImg = $mainMedia
+                ? $mainMedia->media_path
+                : 'default.jpg';
         }
 
-        $setting = homeSetting::document();
-
-        return view('admin.order.userOrders', [
+        return view('admin.order.list', [
             'categories' => $categories,
+            'logo' => $logo,
             'products' => $products,
             'orders' => $orders,
-            'setting' => $setting,
+        ]);
+    }
+
+    /**
+     * سفارش‌های کاربر
+     */
+    public function userOrders()
+    {
+        $logo = headerSetting::first();
+        $orders = Auth::user()->orders()
+            ->with([
+                'user',
+                'state',
+                'address',
+                'carts.product',
+                'carts.featureValue',
+            ])
+            ->orderBy('date', 'desc')
+            ->orderBy('time', 'desc')
+            ->get();
+
+        $categories = category::with('products')
+            ->has('products')
+            ->get();
+
+        $products = product::where('show_in_home', 1)
+            ->with('medias')
+            ->get();
+
+        foreach ($products as $product) {
+            $mainMedia = $product->medias->firstWhere('is_main', 1);
+
+            $product->mainImg = $mainMedia
+                ? $mainMedia->media_path
+                : 'defaultPicture.png';
+        }
+
+        return view('client.order.userOrders', [
+            'categories' => $categories,
+            'logo' => $logo,
+            'products' => $products,
+            'orders' => $orders,
         ]);
     }
 
     /**
      * دریافت جزئیات سفارش و محاسبه مبالغ فاکتور
-     *
-     * orderTotal:
-     * مجموع قیمت اصلی محصولات و پکیج‌ها قبل از تخفیف
-     *
-     * totalDiscount:
-     * مجموع قیمت نهایی محصولات و پکیج‌ها بعد از تخفیف
      */
     public function showItems(orders $order)
     {
         $order->load([
             'user',
             'state',
-            'address.city.province',
+            'address',
             'carts' => function ($query) {
                 $query->with([
-                    'product',
-                    'pack',
+                    'product.medias',
+                    // 'pack',
                     'featureValue.feature.parentValue.feature',
                 ]);
             },
@@ -697,43 +669,29 @@ class OrdersController extends Controller
         $productsFinalTotal = 0;
 
         foreach ($order->carts as $cart) {
+            if ($cart->product) {
+                // در مدل محصول نام رابطه medias است؛ فرانت فعلی media می‌خواند.
+                $cart->product->setAttribute('media', $cart->product->medias);
+            }
 
             $quantity = (int) ($cart->quantity ?? 0);
 
-            // قیمت نهایی ثبت‌شده هنگام سفارش
-            $finalUnitPrice = (int) ($cart->unit_price ?? 0);
-
-            $finalTotal = (int) (
-                $cart->line_total ?? ($finalUnitPrice * $quantity)
+            $finalUnitPrice = (int) (
+                $cart->final_unit_price
+                ?? $cart->unit_price
+                ?? 0
             );
 
-            // قیمت اصلی محصول
-            $originalUnitPrice = $finalUnitPrice;
+            $finalTotal = (int) (
+                $cart->line_total
+                ?? ($finalUnitPrice * $quantity)
+            );
 
-            if ($cart->featureValue) {
+            $originalUnitPrice = (int) (
+                $cart->original_unit_price
+                ?? $finalUnitPrice
+            );
 
-                $originalUnitPrice = (int) (
-                    $cart->featureValue->original_price
-                    ?? $cart->featureValue->special_price
-                    ?? $finalUnitPrice
-                );
-
-            } elseif ($cart->product) {
-
-                $originalUnitPrice = (int) (
-                    $cart->product->primary_price
-                    ?? $finalUnitPrice
-                );
-
-            } elseif ($cart->pack) {
-
-                $originalUnitPrice = (int) (
-                    $cart->pack->primary_price
-                    ?? $finalUnitPrice
-                );
-            }
-
-            // جلوگیری از منفی شدن تخفیف
             $originalUnitPrice = max(
                 $originalUnitPrice,
                 $finalUnitPrice
@@ -743,19 +701,25 @@ class OrdersController extends Controller
             $productsFinalTotal += $finalTotal;
         }
 
-        // مبلغ تخفیف واقعی
         $totalDiscount = max(
             0,
             $orderTotal - $productsFinalTotal
         );
 
-        // هزینه ارسال فقط از فیلد cost سفارش خوانده می‌شود
         $shippingCost = (int) ($order->cost ?? 0);
 
         $order->setAttribute('orderTotal', $orderTotal);
         $order->setAttribute('totalDiscount', $totalDiscount);
         $order->setAttribute('productsFinalTotal', $productsFinalTotal);
         $order->setAttribute('shippingCost', $shippingCost);
+
+        // هماهنگ‌سازی نام فیلد آدرس در خروجی
+        if ($order->address) {
+            $order->address->setAttribute(
+                'address',
+                $order->address->location
+            );
+        }
 
         return response()->json($order);
     }
@@ -777,33 +741,81 @@ class OrdersController extends Controller
      */
     public function acceptOrder(Request $request)
     {
-        $request->validate([
-            'order_id' => ['required', 'integer'],
-            'status' => ['required', 'integer'],
+        $validated = $request->validate([
+            'order_id' => ['required', 'integer', 'exists:orders,id'],
+            'status' => ['required', 'integer', 'in:1,2,3'],
         ]);
 
-        $order = orders::with([
-            'state',
-            'carts.product',
-            'carts.featureValue',
-        ])->findOrFail($request->order_id);
+        $order = orders::with('state')->findOrFail($validated['order_id']);
+        $currentStatus = (int) $validated['status'];
 
-        if ((int) $request->status === 1) {
-            $order->order_status_id = 2;
+        // وضعیت ارسالی باید با وضعیت فعلی سفارش یکی باشد تا درخواست تکراری
+        // یا قدیمی باعث جابه‌جایی اشتباه وضعیت نشود.
+        if ((int) $order->order_status_id !== $currentStatus) {
+            return response()->json([
+                'message' => 'وضعیت سفارش تغییر کرده است؛ صفحه را به‌روزرسانی کنید.',
+            ], 409);
         }
 
-        if ((int) $request->status === 2) {
-            $order->order_status_id = 3;
-        }
-
-        if ((int) $request->status === 3) {
-            $order->order_status_id = 4;
-        }
-
+        $order->order_status_id = $currentStatus + 1;
         $order->save();
-
         $order->load('state');
 
         return response()->json($order);
+    }
+
+    /**
+     * حذف سفارش و بازگرداندن موجودی کالاهای آن
+     */
+    public function deleteOrder(orders $order)
+    {
+        $receiptPath = $order->receipt;
+
+        DB::transaction(function () use ($order) {
+            $lockedOrder = orders::query()
+                ->lockForUpdate()
+                ->findOrFail($order->id);
+
+            $orderCarts = carts::query()
+                ->where('order_id', $lockedOrder->id)
+                ->lockForUpdate()
+                ->get();
+
+            foreach ($orderCarts as $cart) {
+                if (!empty($cart->feature_value_id)) {
+                    $featureValue = ProductFeatureValue::query()
+                        ->lockForUpdate()
+                        ->find($cart->feature_value_id);
+
+                    if ($featureValue) {
+                        $featureValue->increment('count', (int) $cart->quantity);
+                    }
+
+                    continue;
+                }
+
+                if (!empty($cart->product_id)) {
+                    $product = product::query()
+                        ->lockForUpdate()
+                        ->find($cart->product_id);
+
+                    if ($product) {
+                        $product->increment('count', (int) $cart->quantity);
+                    }
+                }
+            }
+
+            carts::where('order_id', $lockedOrder->id)->delete();
+            $lockedOrder->delete();
+        });
+
+        if ($receiptPath) {
+            Storage::disk('public')->delete($receiptPath);
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'سفارش با موفقیت حذف شد.',
+        ]);
     }
 }

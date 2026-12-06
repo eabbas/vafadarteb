@@ -722,6 +722,57 @@ class ProductController extends Controller
             }
         }
 
+
+        $prepareProduct = function ($product) {
+
+            if (!$product) {
+                return;
+            }
+
+            // ویژگی‌ها و قیمت پیش‌فرض محصول متغیر
+            $this->applyDefaultVariant($product);
+
+            // دریافت تصویر اصلی محصول
+            $mainImage = $product->medias
+                ->firstWhere('is_main', 1);
+
+            // اگر تصویر اصلی ثبت نشده بود، اولین تصویر را انتخاب کن
+            if (!$mainImage) {
+                $mainImage = $product->medias->first();
+            }
+
+            if ($mainImage) {
+                $product->is_main_image = $mainImage->media_path;
+                $product->path = $mainImage->media_path;
+            } else {
+                $product->is_main_image = null;
+                $product->path = null;
+            }
+
+            // محاسبه درصد تخفیف
+            $price = (float) $product->price;
+            $discount = (float) $product->discunt;
+
+            $product->percent = (
+                $price > 0 &&
+                $discount > 0 &&
+                $discount < $price
+            )
+                ? (int) round((($price - $discount) / $price) * 100)
+                : 0;
+        };
+
+    
+        $newProducts = product::with('medias')
+            ->latest('created_at')
+            ->take(8)
+            ->get();
+
+        foreach ($newProducts as $product) {
+            $prepareProduct($product);
+        }
+
+
         return view('product.single', [
             'product' => $product,
             'category' => $category,
@@ -741,6 +792,7 @@ class ProductController extends Controller
             'banner' => $banner,
             'products' => $products,
             'localCash' => $localCash,
+            'newProducts' => $newProducts,
             'parentCategories' => $parentCategories,
             'categories' => $categories,
             'category_products' => $category_products,
@@ -1715,8 +1767,6 @@ class ProductController extends Controller
             ],
         ]);
     }
-
-
     private function buildCategoriesData($categories)
     {
         return $categories->mapWithKeys(function ($category) {
@@ -1734,7 +1784,6 @@ class ProductController extends Controller
             ];
         });
     }
-
     private function saveProductAttributes(
         int $productId,
         array $attributes
@@ -1881,7 +1930,6 @@ class ProductController extends Controller
 
         return substr($path, $position);
     }
-
     private function getProductCategoryIds($categoryIds): array
     {
         if (!is_array($categoryIds)) {
@@ -1893,8 +1941,6 @@ class ProductController extends Controller
             fn($id) => is_numeric($id) && (int) $id > 0
         )));
     }
-
-
     private function storeMedia(
         int $productId,
         $file,
@@ -1918,7 +1964,6 @@ class ProductController extends Controller
             'updated_at' => now(),
         ]);
     }
-
     private function groupAttributes($rows)
     {
         return $rows
@@ -1972,8 +2017,97 @@ class ProductController extends Controller
 
         return response()->json($product);
     }
+    private function applyDefaultVariant($product): void
+    {
+        $tree = $this->buildProductFeatureTree(
+            (int) $product->id
+        );
 
+        $product->setAttribute('product_features', $tree);
 
+        $variant = $this->resolveDefaultVariant($tree);
+
+        if ($variant['has_price']) {
+
+            $product->price = $variant['price'];
+
+            $product->discunt = $variant['discunt'];
+
+            $product->stock = $variant['stock'];
+
+            $product->percent = (
+                $variant['price'] > 0 &&
+                $variant['discunt'] !== null &&
+                $variant['discunt'] > 0
+            )
+                ? (int) round(
+                    (($variant['price'] - $variant['discunt'])
+                    / $variant['price']) * 100
+                )
+                : 0;
+        }
+
+        $product->setAttribute(
+            'default_value_ids',
+            $variant['value_ids']
+        );
+    }
+    private function resolveDefaultVariant(array $nodes): array
+    {
+        $result = [
+            'has_price' => false,
+            'value_ids' => [],
+            'price' => null,
+            'discunt' => null,
+            'stock' => 0,
+        ];
+
+        foreach ($nodes as $node) {
+
+            $values = collect($node['values'] ?? []);
+
+            $value = $values->firstWhere('is_default', true)
+                ?? $values->first();
+
+            if (!$value) {
+                continue;
+            }
+
+            $result['value_ids'][] = $value['id'];
+
+            if ($value['original_price'] !== null) {
+
+                $result['has_price'] = true;
+
+                $result['price'] = $value['original_price'];
+
+                $result['discunt'] = $value['special_price'] ?? null;
+
+                $result['stock'] = (int) ($value['count'] ?? 0);
+            }
+
+            if (!empty($value['children'])) {
+
+                $child = $this->resolveDefaultVariant(
+                    $value['children']
+                );
+
+                $result['value_ids'] = array_merge(
+                    $result['value_ids'],
+                    $child['value_ids']
+                );
+
+                if ($child['has_price']) {
+                    $result['has_price'] = true;
+                    $result['price'] = $child['price'];
+                    $result['discunt'] = $child['discunt'];
+                    $result['stock'] = $child['stock'];
+                }
+            }
+        }
+
+        return $result;
+    }
     private function buildFeatureNodes(
         $features,
         $values,
@@ -2022,7 +2156,6 @@ class ProductController extends Controller
             $this->deleteFeatureTree((int) $featureId);
         }
     }
-
     private function deleteFeatureTree(int $featureId): void
     {
         $values = DB::table('product_feature_values')
@@ -2133,4 +2266,5 @@ class ProductController extends Controller
 
         return $result;
     }
+    
 }

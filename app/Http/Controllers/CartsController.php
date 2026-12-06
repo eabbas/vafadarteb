@@ -535,9 +535,55 @@ class CartsController extends Controller
                 }
             }
         }
+        $prepareProduct = function ($product) {
 
+            if (!$product) {
+                return;
+            }
+
+            // ویژگی‌ها و قیمت پیش‌فرض محصول متغیر
+            $this->applyDefaultVariant($product);
+
+            // دریافت تصویر اصلی محصول
+            $mainImage = $product->medias
+                ->firstWhere('is_main', 1);
+
+            // اگر تصویر اصلی ثبت نشده بود، اولین تصویر را انتخاب کن
+            if (!$mainImage) {
+                $mainImage = $product->medias->first();
+            }
+
+            if ($mainImage) {
+                $product->is_main_image = $mainImage->media_path;
+                $product->path = $mainImage->media_path;
+            } else {
+                $product->is_main_image = null;
+                $product->path = null;
+            }
+
+            // محاسبه درصد تخفیف
+            $price = (float) $product->price;
+            $discount = (float) $product->discunt;
+
+            $product->percent = (
+                $price > 0 &&
+                $discount > 0 &&
+                $discount < $price
+            )
+                ? (int) round((($price - $discount) / $price) * 100)
+                : 0;
+        };
+        $newProducts = product::with('medias')
+            ->latest('created_at')
+            ->take(8)
+            ->get();
+
+        foreach ($newProducts as $product) {
+            $prepareProduct($product);
+        }
         return view('client.cart.userCartList', [
-                        'user'=>$user,
+            'user'=>$user,
+            'newProducts' => $newProducts,
             'logo'=>$logo ,
             'hero'=>$hero ,
             'SI'=>$support_informations ,
@@ -746,7 +792,52 @@ class CartsController extends Controller
             }
         }
 
+        $prepareProduct = function ($product) {
 
+            if (!$product) {
+                return;
+            }
+
+            // ویژگی‌ها و قیمت پیش‌فرض محصول متغیر
+            $this->applyDefaultVariant($product);
+
+            // دریافت تصویر اصلی محصول
+            $mainImage = $product->medias
+                ->firstWhere('is_main', 1);
+
+            // اگر تصویر اصلی ثبت نشده بود، اولین تصویر را انتخاب کن
+            if (!$mainImage) {
+                $mainImage = $product->medias->first();
+            }
+
+            if ($mainImage) {
+                $product->is_main_image = $mainImage->media_path;
+                $product->path = $mainImage->media_path;
+            } else {
+                $product->is_main_image = null;
+                $product->path = null;
+            }
+
+            // محاسبه درصد تخفیف
+            $price = (float) $product->price;
+            $discount = (float) $product->discunt;
+
+            $product->percent = (
+                $price > 0 &&
+                $discount > 0 &&
+                $discount < $price
+            )
+                ? (int) round((($price - $discount) / $price) * 100)
+                : 0;
+        };
+        $newProducts = product::with('medias')
+            ->latest('created_at')
+            ->take(8)
+            ->get();
+
+        foreach ($newProducts as $product) {
+            $prepareProduct($product);
+        }
         return view('client.cart.checkoutForm', [
             'provinces' => $provinces,
             'cities' => $cities,
@@ -763,6 +854,7 @@ class CartsController extends Controller
             'parentCategories'=>$parentCategories,
             'categories'=>$categories,
             'category_products'=>$category_products,
+            'newProducts'=>$newProducts,
             'subCats'=>$subCats,
             'brands'=>$brands,
         ]);
@@ -864,4 +956,166 @@ public function recursiveCategory2($categories)
 
         return $result;
     }
+    private function resolveDefaultVariant(array $nodes): array
+    {
+        $result = [
+            'has_price' => false,
+            'value_ids' => [],
+            'price' => null,
+            'discunt' => null,
+            'stock' => 0,
+        ];
+
+        foreach ($nodes as $node) {
+
+            $values = collect($node['values'] ?? []);
+
+            $value = $values->firstWhere('is_default', true)
+                ?? $values->first();
+
+            if (!$value) {
+                continue;
+            }
+
+            $result['value_ids'][] = $value['id'];
+
+            if ($value['original_price'] !== null) {
+
+                $result['has_price'] = true;
+                $result['price'] = $value['original_price'];
+                $result['discunt'] = $value['special_price'] ?? null;
+                $result['stock'] = (int) ($value['count'] ?? 0);
+            }
+
+            if (!empty($value['children'])) {
+
+                $child = $this->resolveDefaultVariant(
+                    $value['children']
+                );
+
+                $result['value_ids'] = array_merge(
+                    $result['value_ids'],
+                    $child['value_ids']
+                );
+
+                if ($child['has_price']) {
+                    $result['has_price'] = true;
+                    $result['price'] = $child['price'];
+                    $result['discunt'] = $child['discunt'];
+                    $result['stock'] = $child['stock'];
+                }
+            }
+        }
+
+        return $result;
+    }
+
+
+    private function applyDefaultVariant($product): void
+    {
+        $tree = $this->buildProductFeatureTree(
+            (int) $product->id
+        );
+
+        $product->setAttribute('product_features', $tree);
+
+        $variant = $this->resolveDefaultVariant($tree);
+
+        if ($variant['has_price']) {
+
+            $product->price = $variant['price'];
+            $product->discunt = $variant['discunt'];
+            $product->stock = $variant['stock'];
+
+            $product->percent = (
+                $variant['price'] > 0 &&
+                $variant['discunt'] !== null &&
+                $variant['discunt'] > 0
+            )
+                ? (int) round(
+                    (($variant['price'] - $variant['discunt'])
+                    / $variant['price']) * 100
+                )
+                : 0;
+        }
+
+        $product->setAttribute(
+            'default_value_ids',
+            $variant['value_ids']
+        );
+    }
+
+
+    private function buildProductFeatureTree(int $productId): array
+    {
+        $features = DB::table('product_features')
+            ->where('product_id', $productId)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        if ($features->isEmpty()) {
+            return [];
+        }
+
+        $values = DB::table('product_feature_values')
+            ->whereIn(
+                'product_feature_id',
+                $features->pluck('id')
+            )
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        return $this->buildFeatureNodes(
+            $features,
+            $values,
+            null
+        );
+    }
+
+
+    private function buildFeatureNodes(
+        $features,
+        $values,
+        ?int $parentValueId
+    ): array {
+
+        return $features
+            ->where('parent_value_id', $parentValueId)
+            ->values()
+            ->map(function ($feature) use ($features, $values) {
+
+                $featureValues = $values
+                    ->where('product_feature_id', $feature->id)
+                    ->values()
+                    ->map(function ($value) use ($features, $values) {
+
+                        return [
+                            'id' => (int) $value->id,
+                            'name' => $value->name,
+                            'original_price' => $value->original_price,
+                            'special_price' => $value->special_price,
+                            'count' => (int) ($value->count ?? 0),
+                            'is_default' => (bool) ($value->is_default ?? false),
+
+                            'children' => $this->buildFeatureNodes(
+                                $features,
+                                $values,
+                                (int) $value->id
+                            ),
+                        ];
+                    });
+
+                return [
+                    'attribute_id' => (int) $feature->attribute_id,
+                    'name' => $feature->name,
+                    'type' => $feature->type,
+                    'values' => $featureValues,
+                ];
+            })
+            ->all();
+    }
+
+
 }

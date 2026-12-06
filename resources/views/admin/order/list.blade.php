@@ -1,5 +1,5 @@
-@extends('admin.app.dashboard')
-@section('title', 'طبابوک | لیست سفارشات')
+@extends('dashboard')
+@section('title', 'وفادار طب | لیست سفارشات')
 @section('content')
 
     <style>
@@ -83,13 +83,13 @@
                                 <td class="px-4 py-3 font-medium whitespace-nowrap">{{ $i }}</td>
                                 <td class="px-4 py-3 font-medium whitespace-nowrap in-fa">#{{ $order->order_code }}</td>
                                 <td class="px-4 py-3 whitespace-nowrap in-fa">
-                                    {{ $order->user->name . ' ' . $order->user->family }}</td>
+                                    {{ trim(($order->user->name ?? '') . ' ' . ($order->user->family ?? '')) ?: 'کاربر حذف‌شده' }}</td>
                                 <td class="px-4 py-3 text-gray-500 whitespace-nowrap in-fa">
                                     {{ $order->time . ' | ' . $order->date }}</td>
                                 <td class="px-4 py-3 whitespace-nowrap in-fa">{{ number_format($orderTotal) }} تومان</td>
                                 <td class="px-4 py-3">
                                     <span
-                                        class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-[{{ $order->state->color }}] whitespace-nowrap order-status-desktop">{{ $order->state->title }}</span>
+                                        class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 whitespace-nowrap order-status-desktop" style="color: {{ $order->state->color ?? '#64748b' }}">{{ $order->state->title ?? 'نامشخص' }}</span>
                                 </td>
                                 <td class="px-4 py-3">
                                     <div class="flex items-center justify-end gap-1.5">
@@ -103,15 +103,15 @@
                                             title="مشاهده فاکتور">
                                             🧾 فاکتور
                                         </button>
-                                        <button onclick="showReceipt(this, '{{ $order->receipt }}')"
+                                        <button onclick="showReceipt(this, @js($order->receipt))"
                                             class="px-2.5 py-1.5 cursor-pointer rounded-lg text-xs font-medium bg-sky-50 hover:bg-sky-100 text-sky-700 transition whitespace-nowrap"
                                             title="مشاهده رسید">
                                             🧾 رسید
                                         </button>
-                                        <button onclick='accept("{{ $order->id }}", this, "{{ $order->state->id }}")'
-                                            class="px-2.5 py-1.5 cursor-pointer rounded-lg text-xs font-medium bg-emerald-50 hover:bg-emerald-100 text-[{{ $order->state->color }}] transition whitespace-nowrap order-accept-btn-desktop"
-                                            title="{{ $order->state->admin_title }}">
-                                            {{ $order->state->admin_title }}
+                                        <button onclick='accept("{{ $order->id }}", this, "{{ $order->state->id ?? 0 }}")'
+                                            class="px-2.5 py-1.5 cursor-pointer rounded-lg text-xs font-medium bg-emerald-50 hover:bg-emerald-100 transition whitespace-nowrap order-accept-btn-desktop" style="color: {{ $order->state->color ?? '#64748b' }}"
+                                            title="{{ $order->state->admin_title ?? 'تغییر وضعیت' }}">
+                                            {{ $order->state->admin_title ?? 'تغییر وضعیت' }}
                                         </button>
                                         <button onclick='deleteOrder(this, "{{ $order->id }}")'
                                             class="px-2.5 py-1.5 cursor-pointer rounded-lg text-xs font-medium bg-rose-50 hover:bg-rose-100 text-rose-600 transition whitespace-nowrap"
@@ -136,6 +136,9 @@
                 @foreach ($orders as $order)
                     @php
                         $i++;
+                        $orderTotal = $order->carts->sum(function ($cart) {
+                            return (float) ($cart->line_total ?? ((float) ($cart->unit_price ?? 0) * (int) ($cart->quantity ?? 0)));
+                        });
                     @endphp
 
                     <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-100 space-y-3 orders"
@@ -148,11 +151,11 @@
                         <div class="flex justify-between items-start">
                             <div>
                                 <p class="font-bold in-fa">#{{ $order->order_code }}</p>
-                                <p class="text-sm text-gray-500 mt-1">{{ $order->user->name . ' ' . $order->user->family }}
+                                <p class="text-sm text-gray-500 mt-1">{{ trim(($order->user->name ?? '') . ' ' . ($order->user->family ?? '')) ?: 'کاربر حذف‌شده' }}
                                 </p>
                             </div>
                             <span
-                                class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-[{{ $order->state->color }}] order-status">{{ $order->state->admin_title }}</span>
+                                class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 order-status" style="color: {{ $order->state->color ?? '#64748b' }}">{{ $order->state->admin_title ?? 'تغییر وضعیت' }}</span>
                         </div>
                         <div class="flex justify-between text-sm text-gray-600">
                             <span class="in-fa">{{ $order->time . ' | ' . $order->date }}</span>
@@ -165,11 +168,11 @@
                             <button onclick="showInvoice(this, {{ $order->id }})"
                                 class="flex items-center justify-center gap-1 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-medium transition order-show-btn">🧾
                                 فاکتور</button>
-                            <button onclick="showReceipt(this, '{{ $order->receipt }}')"
+                            <button onclick="showReceipt(this, @js($order->receipt))"
                                 class="flex items-center justify-center gap-1 py-2 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-medium transition">🧾
                                 رسید</button>
-                            <button onclick='accept("{{ $order->id }}", this, "{{ $order->state->id }}")'
-                                class="flex items-center justify-center gap-1 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-medium transition order-accept-btn">{{ $order->state->admin_title }}</button>
+                            <button onclick='accept("{{ $order->id }}", this, "{{ $order->state->id ?? 0 }}")'
+                                class="flex items-center justify-center gap-1 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-medium transition order-accept-btn">{{ $order->state->admin_title ?? 'تغییر وضعیت' }}</button>
                             <button onclick='deleteOrder(this, "{{ $order->id }}")'
                                 class="flex items-center justify-center gap-1 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-medium transition">🗑️
                                 حذف</button>
@@ -223,31 +226,34 @@
     </div>
 
     <div id="invoice"
-        class="fixed w-full h-dvh bg-black/50 top-0 right-0 z-9 invisible opacity-0 transition-all duration-300">
-        <div class="w-full lg:w-[calc(100%-265px)] float-end flex justify-center items-center h-full">
-            <div class="w-11/12 lg:w-3/4 p-5 flex justify-center items-center rounded-lg bg-white relative invoice-panel">
+        class="fixed w-full h-dvh bg-black/50 top-0 right-0 z-9 invisible opacity-0 transition-all duration-300 mt-10">
+        <div class="w-full lg:w-[calc(100%-265px)] float-end flex justify-center items-center h-full min-w-0 p-2 sm:p-4">
+            <div class="w-11/12 lg:w-3/4 max-w-5xl max-h-[95dvh] min-w-0 p-3 sm:p-5 flex flex-col items-center rounded-lg bg-white relative invoice-panel z-20 overflow-hidden">
                 <span class="absolute top-3 right-6 cursor-pointer print:hidden" onclick="closeInvoice()">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 fill-gray-600" viewBox="0 0 384 512">
                         <path
                             d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z" />
                     </svg>
                 </span>
-                <div>
+                <div class="w-full min-w-0 max-w-full flex flex-col">
 
-                    <div class="rounded-xl p-5 shadow-sm sm:p-10 print:rounded-none print:p-2 print:shadow-none max-h-[calc(100vh-100px)] overflow-y-auto">
+                    <div class="w-full min-w-0 max-w-full box-border rounded-xl p-3 sm:p-8 shadow-sm print:rounded-none print:p-2 print:shadow-none max-h-[calc(80dvh-105px)]  overflow-y-auto overflow-x-hidden">
 
                         <!-- HEADER -->
                         <header class="flex items-center justify-between border-b-2 border-[#E8EEE9] pb-6">
 
-                            <div class="flex items-center gap-3">
-                                <div
-                                    class="grid h-14 w-14 place-items-center">
-                                   <img src="{{ asset('storage/' . $setting['logo']) }}" alt="" class="w-full">
+                            <div class="flex items-center gap-5">
+                                <div class="grid h-14 w-14 place-items-center">
+                                    @if($logo)
+                                        <img src="{{asset('storage/'.$logo->logo_path)}}" alt="" class="max-w-20 max-h-20 min-h-10 min-w-10">
+                                    @else
+                                        <img src="{{asset('assets/img/defaultPicture.png')}}" alt="" class="max-w-20 max-h-20 min-h-10 min-w-10">
+                                    @endif
                                 </div>
 
                                 <div>
-                                    <div class="text-xl font-bold text-[#1E3F34]">طبابوک</div>
-                                    <div class="mt-2 text-xs text-gray-400">فروشگاه کتاب و لوازم تحریر</div>
+                                    <div class="text-xl font-bold text-[#1E3F34]">وفادار طب</div>
+                                    <div class="mt-2 text-xs text-gray-400">پخش لوازم و تجهیزات پزشکی</div>
                                 </div>
                             </div>
 
@@ -322,7 +328,7 @@
                                 <h3 class="font-bold text-[#1E3F34]">جزئیات سفارش</h3>
                             </div>
 
-                            <div class="overflow-x-auto">
+                            <div class="w-full min-w-0 max-w-full overflow-x-auto">
                                 <table class="w-full min-w-[550px] border-collapse text-right text-xs">
                                     <thead>
                                         <tr class="bg-[#1E3F34] text-white">
@@ -388,13 +394,13 @@
                         <!-- FOOTER -->
                         <footer class="mt-10 border-t border-gray-200 pt-5 text-center">
                             <p class="text-sm font-bold text-[#1E3F34]">از خرید شما سپاسگزاریم</p>
-                            <p class="mt-2 text-xs text-gray-400">طبابوک | فروشگاه کتاب و لوازم تحریر</p>
+                            <p class="mt-2 text-xs text-gray-400">وفادار طب | پخش لوازم و تجهیزات پزشکی</p>
                         </footer>
 
                     </div>
 
                     <!-- PRINT BUTTON -->
-                    <div class="mt-5 flex justify-end print:hidden">
+                    <div class="w-full mt-3 sm:mt-5 flex justify-end print:hidden">
                         <button onclick="window.print()"
                             class="rounded-lg bg-[#1E3F34] px-7 py-3 text-sm font-bold text-white transition hover:bg-[#285344]">
                             چاپ فاکتور
@@ -466,7 +472,7 @@
     };
 
     $.ajax({
-        url: api + 'order/showItems/' + orderId,
+        url: "{{ url('api/order/showItems') }}/" + encodeURIComponent(orderId),
         type: 'GET',
         dataType: 'json',
 
@@ -537,7 +543,7 @@
 
                     } else if (item.featureValue) {
 
-                        type = item.featureValue.name ?? 'محصول';
+                        type = (item.featureValue || item.feature_value).name ?? 'محصول';
                     }
 
                     const quantity = normalizePrice(item.quantity);
@@ -645,31 +651,13 @@
 }
 
         function closeInvoice() {
-            invoice.classList.add('invisible', 'opacity-0')
-            document.body.style.overflow = ''
+            invoice.classList.add('invisible', 'opacity-0');
+            document.body.style.overflow = '';
         }
 
-        invoice.addEventListener('click', (e) => {
-            if (!e.target.closest('.invoice-panel')) {
-                closeInvoice()
-            }
-        })
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && !invoice.classList.contains('invisible')) {
-                closeInvoice()
-            }
-        })
-
-        function closeInvoice(){
-            invoice.classList.add('invisible', 'opacity-0')
-        }
-
-        invoice.addEventListener('click', (e)=>{
-            if(!invoice.children[0].children[0].contains(e.target)){
-                closeInvoice()
-            }
-        })
+        invoice.addEventListener('click', (event) => {
+            if (event.target === invoice) closeInvoice();
+        });
 
         const numberFormat = new Intl.NumberFormat('fa-IR');
         const money = (value) => `${numberFormat.format(Number(value || 0))} تومان`;
@@ -758,7 +746,7 @@
                             return [featureName, valueName].filter(Boolean).join(' : ');
                         }).filter(Boolean);
 
-                        const mediaPath = product?.media?.[0]?.media_path || product?.mainImg || null;
+                        const mediaPath = product?.medias?.[0]?.media_path || product?.mainImg || null;
                         const imagePath = isPack ? (pack?.image || null) : mediaPath;
                         const imageUrl = imagePath ?
                             `{{ asset('storage/') }}/${String(imagePath).replace(/^\/+/, '')}` :
@@ -841,9 +829,19 @@
                 message.classList.add('top-0', 'opacity-0', 'invisible');
             }
         }
-
         function accept(orderId, button, status) {
-            if (!button) return;
+            if (!button || button.disabled) return;
+
+            // وضعیت 4 آخرین وضعیت است
+            if (String(status) === '4') {
+                button.disabled = true;
+                button.textContent = 'تحویل داده شد';
+                button.style.opacity = '0.5';
+                button.style.cursor = 'not-allowed';
+                button.removeAttribute('onclick');
+                return;
+            }
+
             button.disabled = true;
 
             $.ajax({
@@ -856,49 +854,65 @@
                     _token: "{{ csrf_token() }}"
                 },
                 success: function(data) {
-                    const card = button.closest('.orders');
-                    if (!card || !data.state) return;
+                    if (!data || !data.state) {
+                        alert('پاسخ سرور برای تغییر وضعیت معتبر نیست.');
+                        return;
+                    }
 
                     const state = data.state;
-                    const statusElements = card.querySelectorAll('.order-status, .order-status-desktop');
-                    statusElements.forEach((element) => {
-                        element.textContent = state.title || '';
-                        element.style.color = state.color || '';
-                        element.style.borderColor = state.color || '';
-                    });
+                    const isFinal = String(state.id) === '4';
 
-                    const actionButtons = card.querySelectorAll('.order-accept-btn, .order-accept-btn-desktop');
-                    actionButtons.forEach((element) => {
-                        element.textContent = state.admin_title || 'وضعیت';
-                        element.setAttribute('onclick',
-                            `accept(${Number(data.id)}, this, ${Number(state.id)})`);
+                    document.querySelectorAll(`.orders[data-order-id="${orderId}"]`).forEach((card) => {
+
+                        card.querySelectorAll('.order-status, .order-status-desktop').forEach((element) => {
+                            element.textContent = state.title || '';
+                            element.style.color = state.color || '#64748b';
+                            element.style.borderColor = state.color || '#64748b';
+                        });
+
+                        card.querySelectorAll('.order-accept-btn, .order-accept-btn-desktop').forEach((element) => {
+                            element.textContent = isFinal
+                                ? 'تحویل داده شد'
+                                : (state.admin_title || 'وضعیت');
+
+                            element.style.color = state.color || '#64748b';
+                            element.style.opacity = isFinal ? '0.5' : '1';
+                            element.style.cursor = isFinal ? 'not-allowed' : 'pointer';
+
+                            if (isFinal) {
+                                element.disabled = true;
+                                element.removeAttribute('onclick');
+                            } else {
+                                element.disabled = false;
+                                element.setAttribute(
+                                    'onclick',
+                                    `accept(${JSON.stringify(String(orderId))}, this, ${JSON.stringify(String(state.id))})`
+                                );
+                            }
+                        });
                     });
                 },
                 error: function() {
                     alert('تغییر وضعیت سفارش انجام نشد. دوباره تلاش کنید.');
                 },
                 complete: function() {
-                    button.disabled = false;
+                    if (String(status) !== '4') {
+                        button.disabled = String(status) === '4';
+                    }
                 }
             });
         }
-
         function deleteOrder(button, orderId) {
             if (!confirm('از حذف این سفارش مطمئن هستید؟')) return;
             if (button) button.disabled = true;
 
-            $.ajaxSetup({
-                headers: {
-                    'X-CSRF-TOKEN': "{{ csrf_token() }}"
-                }
-            });
-
             $.ajax({
                 url: "{{ url('api/order/delete') }}/" + encodeURIComponent(orderId),
                 type: 'GET',
+                dataType: 'json',
+                headers: { 'X-CSRF-TOKEN': "{{ csrf_token() }}" },
                 success: function() {
-                    const orderElement = button?.closest('.orders');
-                    if (orderElement) orderElement.remove();
+                    document.querySelectorAll(`.orders[data-order-id="${orderId}"]`).forEach((element) => element.remove());
                 },
                 error: function() {
                     alert('حذف سفارش انجام نشد.');
@@ -933,6 +947,7 @@
             if (event.key === 'Escape') {
                 hideItems();
                 closeReceipt();
+                if (!invoice.classList.contains('invisible')) closeInvoice();
             }
         });
     </script>

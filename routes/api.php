@@ -49,3 +49,4 @@ Route::post('/order/store', [OrdersController::class, 'store']);
 Route::get('/order/cancelAll/{user}', [OrdersController::class, 'cancelAll']);
 Route::get('/order/showItems/{order}', [OrdersController::class, 'showItems']);
 Route::post('/order/acceptOrder', [OrdersController::class, 'acceptOrder']);
+Route::get('/order/delete/{order}', [OrdersController::class, 'deleteOrder']);
