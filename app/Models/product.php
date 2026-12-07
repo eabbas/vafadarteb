@@ -55,4 +55,21 @@ class product extends Model
     public function discunt_code(){
         return $this->belongsToMany(discunt_code::class,'product_discunt_codes','product_id','discunt_code_id');
     }
+    public function productAttributes()
+    {
+        return $this->hasMany(product_attributes::class);
+    }
+    public function carts()
+    {
+        return $this->hasMany(cart::class);
+    }
+
+    public function productFeatures()
+    {
+        return $this
+            ->hasMany(ProductFeature::class, 'product_id')
+            ->whereNull('parent_value_id')
+            ->orderBy('sort_order');
+    }
+
 }

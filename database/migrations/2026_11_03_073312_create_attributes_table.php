@@ -11,12 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('carts', function (Blueprint $table) {
+        Schema::create('attributes', function (Blueprint $table) {
             $table->id();
-            $table->string('user_id');
-            $table->string('product_id');
-            $table->string('order_id')->nullable();
-            $table->string('quantity');
+            $table->integer('product_id')->nullable();
+            $table->integer('category_id')->nullable();
+            $table->integer('package_id')->nullable();
+            $table->string('key')->nullable();
             $table->timestamps();
         });
     }
@@ -26,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('carts');
+        Schema::dropIfExists('attributes');
     }
 };
