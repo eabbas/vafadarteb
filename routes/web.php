@@ -183,20 +183,47 @@ Route::group([
     Route::get('/userOrders', 'userOrders')->name('userOrders')->middleware(authUser::class);
 });
 
-route::group([
-    'prefix'=>'category',
-    'as'=>'category.',
-    'controller'=>CategoryController::class,
-],function(){
-    Route::get('/create','create')->middleware(authUser::class)->middleware(checkAccess::class . ':category_create')->name('create');
-    Route::post('/store','store')->middleware(authUser::class)->middleware(checkAccess::class . ':category_create')->name('store');
-    Route::get('/list','list')->middleware(authUser::class)->middleware(checkAccess::class . ':category_list')->name('list');
-    Route::get('/single/{category}','single')->middleware(authUser::class)->middleware(checkAccess::class . ':category_single')->name('single');
-    Route::get('/edit/{category}','edit')->middleware(authUser::class)->middleware(checkAccess::class . ':category_edit')->name('edit');
-    Route::post('/update/{category}','update')->middleware(authUser::class)->middleware(checkAccess::class . ':category_edit')->name('update');
-    Route::get('/delete/{category}','delete')->middleware(authUser::class)->middleware(checkAccess::class . ':category_delete')->name('delete');
-    Route::get('/get/category/products/{category}','getCategoryProducts')->name('getCategoryProducts');
+// route::group([
+//     'prefix'=>'category',
+//     'as'=>'category.',
+//     'controller'=>CategoryController::class,
+// ],function(){
+//     Route::get('/create','create')->middleware(authUser::class)->middleware(checkAccess::class . ':category_create')->name('create');
+//     Route::post('/store','store')->middleware(authUser::class)->middleware(checkAccess::class . ':category_create')->name('store');
+//     Route::get('/list','list')->middleware(authUser::class)->middleware(checkAccess::class . ':category_list')->name('list');
+//     Route::get('/single/{category}','single')->middleware(authUser::class)->middleware(checkAccess::class . ':category_single')->name('single');
+//     Route::get('/edit/{category}','edit')->middleware(authUser::class)->middleware(checkAccess::class . ':category_edit')->name('edit');
+//     Route::post('/update/{category}','update')->middleware(authUser::class)->middleware(checkAccess::class . ':category_edit')->name('update');
+//     Route::get('/delete/{category}','delete')->middleware(authUser::class)->middleware(checkAccess::class . ':category_delete')->name('delete');
+//     Route::get('/get/category/products/{category}','getCategoryProducts')->name('getCategoryProducts');
+// });
+Route::group([
+    'prefix' => 'category',
+    'controller' => CategoryController::class,
+    'middleware' => authUser::class,
+    'as' => 'category.',
+], function () {
+    Route::get('/create', 'create')->name('create')->middleware(checkAccess::class . ':category_create');
+    Route::post('/store', 'store')->name('store')->middleware(checkAccess::class . ':category_create');
+    Route::get('/list', 'list')->name('list')->middleware(checkAccess::class . ':category_list');
+    Route::post('/adminShow', 'adminShow')->name('adminShow')->middleware(checkAccess::class . ':category_single');
+    Route::post('/edit', 'edit')->name('edit')->middleware(checkAccess::class . ':category_edit');
+    Route::post('/update', 'update')->name('update')->middleware(checkAccess::class . ':category_edit');
+    Route::get('/delete/{id}', 'delete')->name('delete')->middleware(checkAccess::class . ':category_delete');
+    Route::get('/relatedProducts/{category}', 'relatedProducts')->missing(function () {
+        return to_route('missing');
+
+    })->name('relatedProducts')->withoutMiddleware(authUser::class);
+    Route::get('/show' , 'show')->name('show')->withoutMiddleware(authUser::class);
+    Route::delete('/bulk-delete', 'bulkDelete')->name('bulkDelete')->withoutMiddleware(authUser::class);
+
+    // Route::get('/show/{category}', 'show')->withoutMiddleware(AdminMiddleware::class)->missing(function () {
+    //     return to_route('missing');
+    // })->name('show');
+    // Route::post('/showSubCategories', 'showSubCats')->withoutMiddleware(AdminMiddleware::class)->name('showSubCats');
+    // Route::post('/admin/deleteAll', 'deleteAll')->name('deleteAll');
 });
+
 route::group([
     'prefix'=>'brand',
     'as'=>'brand.',

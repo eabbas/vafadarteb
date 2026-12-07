@@ -13,11 +13,11 @@ return new class extends Migration
     {
         Schema::create('product_media', function (Blueprint $table) {
             $table->id();
-            $table->string("path");
+            $table->string("media_path");
+            $table->string("media_type");
             $table->string("product_id");
-            $table->string("is_main");
-            $table->string("is_active");
-            $table->string("type");
+            $table->tinyInteger("is_main")->default(0);
+            $table->tinyInteger("is_active")->default(0);
             $table->timestamps();
         });
     }

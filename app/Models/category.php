@@ -33,6 +33,9 @@ class category extends Model
     public function children(){
         return $this->hasMany(category::class,'parent_id')->with('children');
     }
+    public function subchildren(){
+        return $this->hasMany(category::class,'parent_id');
+    }
     public function products(){
         return $this->belongsToMany(product::class , 'product_categories' , 'category_id' , 'product_id');
     }
@@ -41,5 +44,9 @@ class category extends Model
     }
     public function discunt_code(){
         return $this->belongsToMany(discunt_code::class,'category_discunt_codes','category_id','discunt_code_id');
+    }
+    public function parent()
+    {
+        return $this->belongsTo(category::class, 'parent_id');
     }
 }
