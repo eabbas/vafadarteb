@@ -26,42 +26,42 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
 
-        // Gate::define('admin1',function(User $user){
+        Gate::define('admin1',function(User $user){
 
-        //     foreach ($user->roles as $role) {
-        //         if($role->ea_title == 'admin1'){
-        //             return true;
-        //         }else{
-        //             return false;
-        //         }
-        //     }
-        // });
-        // Gate::define('admin2',function(User $user){
-        //     foreach ($user->roles as $role) {
-        //         if($role->ea_title=='admin1'){
-        //             return true;
-        //         }
-        //         if($role->ea_title=='admin2'){
-        //             return true;
-        //         }
-        //         if($role->ea_title=='user'){
-        //             return false;
-        //         }
-        //     }
-        // });
-        // Gate::define('user',function(User $user){
-        //     foreach ($user->roles as $role) {
-        //         if($role->ea_title=='admin1'){
-        //             return true;
-        //         }
-        //         if($role->ea_title=='admin2'){
-        //             return true;
-        //         }
-        //         if($role->ea_title=='user'){
-        //             return true;
-        //         }
-        //     }
-        // });
+            foreach ($user->roles as $role) {
+                if($role->ea_title == 'admin1'){
+                    return true;
+                }else{
+                    return false;
+                }
+            }
+        });
+        Gate::define('admin2',function(User $user){
+            foreach ($user->roles as $role) {
+                if($role->ea_title=='admin1'){
+                    return true;
+                }
+                if($role->ea_title=='admin2'){
+                    return true;
+                }
+                if($role->ea_title=='user'){
+                    return false;
+                }
+            }
+        });
+        Gate::define('user',function(User $user){
+            foreach ($user->roles as $role) {
+                if($role->ea_title=='admin1'){
+                    return true;
+                }
+                if($role->ea_title=='admin2'){
+                    return true;
+                }
+                if($role->ea_title=='user'){
+                    return true;
+                }
+            }
+        });
         
 
         Gate::define('access',function(User $user ,$permision){

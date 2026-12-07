@@ -11,8 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('orders', function (Blueprint $table) {
-            $table->string('time');
+        Schema::table('product_feature_values', function (Blueprint $table) {
+            $table->unsignedInteger('count')
+                ->default(0)
+                ->after('special_price');
         });
     }
 
@@ -21,8 +23,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('orders', function (Blueprint $table) {
-            //
+        Schema::table('product_feature_values', function (Blueprint $table) {
+            $table->dropColumn('count');
         });
     }
 };

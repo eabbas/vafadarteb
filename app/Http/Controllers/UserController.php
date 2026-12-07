@@ -30,6 +30,7 @@ use App\Http\Middleware\checkAuthUser;
 use Illuminate\Support\Facades\storage;
 use Illuminate\Support\Str;
 use Log;
+use Illuminate\Support\Facades\DB;
 class UserController extends Controller
 {
 
@@ -506,68 +507,70 @@ class UserController extends Controller
     public function profile(){
         return view('profile');
     }
-    public function firstPage($localCash='cashSave'){
-        $comments=staticUser::all();
-        $support_informations=support_information::all();
-        $logo = headerSetting::first();
-        $banner = banner::first();
-        $hero = hero::first();
-        $product_label = product_labels::first();
-        $advertisement = advertisement::first();
-        // $product=product::find(8);
-        $user=Auth::user();
-        $flag=false;
-        if($localCash=='cashSave'){
-            if($user){
-                $user->load(['carts'=>function($query){$query->where('order_id',null)->get();}]);
-                if(count($user->carts)>0){
-                    foreach ($user->carts as $cart) {
-                        if($cart->product->medias){
-                            foreach ($cart->product->medias as $media) {
-                                if($media->is_main==1){
-                                    $cart->product->path=$media->path;
-                                }
-                            }
-                        }
-                        if ($cart->product->discunt!=null ||$cart->product->discunt>0 ) {
-                            $campare = $cart->product->price - $cart->product->discunt;
-                            $x = $campare / $cart->product->price;
-                            $cart->product->percent = intval($x * 100);
-                        }
+    // public function firstPage($localCash='cashSave'){
+    //     $comments=staticUser::all();
+    //     $support_informations=support_information::all();
+    //     $logo = headerSetting::first();
+    //     $banner = banner::first();
+    //     $hero = hero::first();
+    //     $product_label = product_labels::first();
+    //     $advertisement = advertisement::first();
+    //     // $product=product::find(8);
+    //     $user=Auth::user();
+    //     $flag=false;
+    //     if($localCash=='cashSave'){
+    //         if($user){
+    //             $user->load(['carts'=>function($query){$query->where('order_id',null)->get();}]);
+    //             if(count($user->carts)>0){
+    //                 foreach ($user->carts as $cart) {
+    //                     if($cart->product->medias){
+    //                         foreach ($cart->product->medias as $media) {
+    //                             if($media->is_main==1){
+    //                                 $cart->product->path=$media->path;
+    //                             }
+    //                         }
+    //                     }
+    //                     if ($cart->product->discunt!=null ||$cart->product->discunt>0 ) {
+    //                         $campare = $cart->product->price - $cart->product->discunt;
+    //                         $x = $campare / $cart->product->price;
+    //                         $cart->product->percent = intval($x * 100);
+    //                     }
                         
                         
-                    }
-                }
-                $is_mainpicture='';
-                $galleryPicture=[];
-            }
-        }
-        $parentCategories=category::where('parent_id',0)->get();
-        $subCats=$this->recursiveCategory1();
-        $brands=brand::where('show_in_home',1)->get();
+    //                 }
+    //             }
+    //             $is_mainpicture='';
+    //             $galleryPicture=[];
+    //         }
+    //     }
+    //     $parentCategories=category::where('parent_id',0)->get();
+    //     $subCats=$this->recursiveCategory1();
+    //     $brands=brand::where('show_in_home',1)->get();
 
-        $categories = category::has('products')->get();
-        $category_products=[];
-        foreach ($categories[0]->products as $product) {
-            foreach($product->medias as $media){
-                if($media->is_main!=1){
-                    $product->is_main_image=$media->path;
-                }else{
-                    $product->is_main_image=$media->path;
-                }
-            }
-            $category_products[]=$product;
-        }
-        $products=product::all();
-        foreach ($products as $product) {
-            foreach ($product->medias as $media) {
-                if($media->is_main!=1){
-                    $product->is_main_image=$media->path;
-                }else{
-                    $product->is_main_image=$media->path;
-                }
-            }
-        }
+    //     $categories = category::has('products')->get();
+    //     $category_products=[];
+    //     if(isset($categories[0]->products)){
+    //         foreach ($categories[0]->products as $product) {
+    //             foreach($product->medias as $media){
+    //                 if($media->is_main!=1){
+    //                     $product->is_main_image=$media->path;
+    //                 }else{
+    //                     $product->is_main_image=$media->path;
+    //                 }
+    //             }
+    //             $category_products[]=$product;
+    //         }
+    //     }
+    //     $products=product::all();
+    //     foreach ($products as $product) {
+    //         foreach ($product->medias as $media) {
+    //             if($media->is_main!=1){
+    //                 $product->is_main_image=$media->path;
+    //             }else{
+    //                 $product->is_main_image=$media->path;
+    //             }
+    //         }
+    //     }
 
 
 
@@ -575,24 +578,221 @@ class UserController extends Controller
 
 
         
-        return view('firstPage',[
-            'user'=>$user,
-            'logo'=>$logo ,
-            'hero'=>$hero ,
-            'SI'=>$support_informations ,
-            'advertisement'=>$advertisement,
-            'product_label'=>$product_label,
-            'comments'=>$comments,
-            'banner'=>$banner,
-            'products'=>$products,
-            'localCash'=>$localCash,
-            'parentCategories'=>$parentCategories,
-            'categories'=>$categories,
-            'category_products'=>$category_products,
-            'subCats'=>$subCats,
-            'brands'=>$brands,
+    //     return view('firstPage',[
+    //         'user'=>$user,
+    //         'logo'=>$logo ,
+    //         'hero'=>$hero ,
+    //         'SI'=>$support_informations ,
+    //         'advertisement'=>$advertisement,
+    //         'product_label'=>$product_label,
+    //         'comments'=>$comments,
+    //         'banner'=>$banner,
+    //         'products'=>$products,
+    //         'localCash'=>$localCash,
+    //         'parentCategories'=>$parentCategories,
+    //         'categories'=>$categories,
+    //         'category_products'=>$category_products,
+    //         'subCats'=>$subCats,
+    //         'brands'=>$brands,
+    //     ]);
+    // }
+
+
+    public function firstPage($localCash = 'cashSave')
+    {
+        $comments = staticUser::all();
+        $support_informations = support_information::all();
+        $logo = headerSetting::first();
+        $banner = banner::first();
+        $hero = hero::first();
+        $product_label = product_labels::first();
+        $advertisement = advertisement::first();
+
+        $user = Auth::user();
+
+        /*
+        |--------------------------------------------------------------------------
+        | آماده سازی اطلاعات محصول
+        |--------------------------------------------------------------------------
+        */
+
+        $prepareProduct = function ($product) {
+
+            if (!$product) {
+                return;
+            }
+
+            // ویژگی‌ها و قیمت پیش‌فرض محصول متغیر
+            $this->applyDefaultVariant($product);
+
+            // دریافت تصویر اصلی محصول
+            $mainImage = $product->medias
+                ->firstWhere('is_main', 1);
+
+            // اگر تصویر اصلی ثبت نشده بود، اولین تصویر را انتخاب کن
+            if (!$mainImage) {
+                $mainImage = $product->medias->first();
+            }
+
+            if ($mainImage) {
+                $product->is_main_image = $mainImage->media_path;
+                $product->path = $mainImage->media_path;
+            } else {
+                $product->is_main_image = null;
+                $product->path = null;
+            }
+
+            // محاسبه درصد تخفیف
+            $price = (float) $product->price;
+            $discount = (float) $product->discunt;
+
+            $product->percent = (
+                $price > 0 &&
+                $discount > 0 &&
+                $discount < $price
+            )
+                ? (int) round((($price - $discount) / $price) * 100)
+                : 0;
+        };
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | اطلاعات سبد خرید کاربر
+        |--------------------------------------------------------------------------
+        */
+
+        if ($user) {
+
+            $user->load([
+                'carts' => function ($query) {
+                    $query->whereNull('order_id')
+                        ->with('product.medias');
+                }
+            ]);
+
+            foreach ($user->carts as $cart) {
+
+                if (!$cart->product) {
+                    continue;
+                }
+
+                $prepareProduct($cart->product);
+
+                $cart->product_features =
+                    $cart->product->product_features;
+
+                $cart->default_value_ids =
+                    $cart->product->default_value_ids;
+
+                $cart->product_price =
+                    $cart->product->price;
+
+                $cart->product_discunt =
+                    $cart->product->discunt;
+
+                $cart->product_stock =
+                    $cart->product->stock;
+
+                $cart->product_percent =
+                    $cart->product->percent;
+            }
+        }
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | دسته بندی ها
+        |--------------------------------------------------------------------------
+        */
+
+        $parentCategories = category::where('parent_id', 0)->get();
+
+        $subCats = $this->recursiveCategory1();
+
+        $brands = brand::where('show_in_home', 1)->get();
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | دسته بندی های دارای محصول
+        |--------------------------------------------------------------------------
+        */
+
+        $categories = category::has('products')
+            ->with('products.medias')
+            ->get();
+
+        $category_products = [];
+
+        if ($categories->isNotEmpty()) {
+
+            foreach ($categories[0]->products as $product) {
+
+                $prepareProduct($product);
+
+                $category_products[] = $product;
+            }
+        }
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | تمام محصولات
+        |--------------------------------------------------------------------------
+        */
+
+        $products = product::with('medias')->get();
+
+        foreach ($products as $product) {
+            $prepareProduct($product);
+        }
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | محصولات جدید
+        |--------------------------------------------------------------------------
+        */
+
+        $newProducts = product::with('medias')
+            ->latest('created_at')
+            ->take(8)
+            ->get();
+
+        foreach ($newProducts as $product) {
+            $prepareProduct($product);
+        }
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | ارسال اطلاعات به صفحه اصلی
+        |--------------------------------------------------------------------------
+        */
+
+        return view('firstPage', [
+            'user' => $user,
+            'logo' => $logo,
+            'hero' => $hero,
+            'SI' => $support_informations,
+            'advertisement' => $advertisement,
+            'product_label' => $product_label,
+            'comments' => $comments,
+            'banner' => $banner,
+
+            'products' => $products,
+            'newProducts' => $newProducts,
+
+            'localCash' => $localCash,
+            'parentCategories' => $parentCategories,
+            'categories' => $categories,
+            'category_products' => $category_products,
+            'subCats' => $subCats,
+            'brands' => $brands,
         ]);
     }
+
     public function setting(){
         $comments=staticUser::all();
         $products=product::all();
@@ -1288,12 +1488,6 @@ public function recursiveCategory2($categories)
             }
         }
 
-
-
-
-
-
-        
         return view('contactUs',[
             'user'=>$user,
             'logo'=>$logo ,
@@ -1311,6 +1505,228 @@ public function recursiveCategory2($categories)
             'subCats'=>$subCats,
             'brands'=>$brands,
         ]);
+    }
+
+
+
+
+    public function check(Request $request)
+    {
+        if ($request->code) {
+            $validated = $request->validate([
+                'phoneNumber' => ['required'],
+                'code' => ['required'],
+            ], [
+                'phoneNumber.required' => 'وارد کردن شماره تلفن الزامی میباشد',
+                'code.required' => 'وارد کردن کد یکبارمصرف الزامی میباشد',
+            ]);
+        }
+        if ($request->password) {
+            $validated = $request->validate([
+                'phoneNumber' => ['required'],
+                'password' => ['required'],
+            ], [
+                'phoneNumber.required' => 'وارد کردن شماره تلفن الزامی میباشد',
+                'password.required' => 'وارد کردن گذرواژه الزامی میباشد',
+            ]);
+        }
+
+        $user = User::where('phoneNumber', $request->phoneNumber)->whereNotNull('password')->first();
+
+        if ($user) {
+            if (isset($request->password)) {
+                $checkHash = Hash::check($request->password, $user->password);
+                if ($checkHash) {
+                    $user->role;
+                    Auth::login($user);
+                    return to_route('home');
+                }
+            }
+            if (isset($request->code)) {
+                $phoneCode = phone_code::where('phoneNumber', $request->phoneNumber)->first();
+                if ($phoneCode) {
+                    if ($phoneCode->code == $request->code) {
+                        $user->role;
+                        Auth::login($user);
+                        return to_route('home');
+                    }
+                }
+            }
+            return to_route('login')->with('error', 'لطفا اطلاعات خود را مجددا بررسی کنید');
+        }
+        return to_route('signup');
+    }
+
+
+    private function resolveDefaultVariant(array $nodes): array
+    {
+        $result = [
+            'has_price' => false,
+            'value_ids' => [],
+            'price' => null,
+            'discunt' => null,
+            'stock' => 0,
+        ];
+
+        foreach ($nodes as $node) {
+
+            $values = collect($node['values'] ?? []);
+
+            $value = $values->firstWhere('is_default', true)
+                ?? $values->first();
+
+            if (!$value) {
+                continue;
+            }
+
+            $result['value_ids'][] = $value['id'];
+
+            if ($value['original_price'] !== null) {
+
+                $result['has_price'] = true;
+
+                $result['price'] = $value['original_price'];
+
+                $result['discunt'] = $value['special_price'] ?? null;
+
+                $result['stock'] = (int) ($value['count'] ?? 0);
+            }
+
+            if (!empty($value['children'])) {
+
+                $child = $this->resolveDefaultVariant(
+                    $value['children']
+                );
+
+                $result['value_ids'] = array_merge(
+                    $result['value_ids'],
+                    $child['value_ids']
+                );
+
+                if ($child['has_price']) {
+                    $result['has_price'] = true;
+                    $result['price'] = $child['price'];
+                    $result['discunt'] = $child['discunt'];
+                    $result['stock'] = $child['stock'];
+                }
+            }
+        }
+
+        return $result;
+    }
+
+
+    private function applyDefaultVariant($product): void
+    {
+        $tree = $this->buildProductFeatureTree(
+            (int) $product->id
+        );
+
+        $product->setAttribute('product_features', $tree);
+
+        $variant = $this->resolveDefaultVariant($tree);
+
+        if ($variant['has_price']) {
+
+            $product->price = $variant['price'];
+
+            $product->discunt = $variant['discunt'];
+
+            $product->stock = $variant['stock'];
+
+            $product->percent = (
+                $variant['price'] > 0 &&
+                $variant['discunt'] !== null &&
+                $variant['discunt'] > 0
+            )
+                ? (int) round(
+                    (($variant['price'] - $variant['discunt'])
+                    / $variant['price']) * 100
+                )
+                : 0;
+        }
+
+        $product->setAttribute(
+            'default_value_ids',
+            $variant['value_ids']
+        );
+    }
+
+
+    private function buildProductFeatureTree(int $productId): array
+    {
+        $features = DB::table('product_features')
+            ->where('product_id', $productId)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        if ($features->isEmpty()) {
+            return [];
+        }
+
+        $values = DB::table('product_feature_values')
+            ->whereIn(
+                'product_feature_id',
+                $features->pluck('id')
+            )
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        return $this->buildFeatureNodes(
+            $features,
+            $values,
+            null
+        );
+    }
+
+
+    private function buildFeatureNodes(
+        $features,
+        $values,
+        ?int $parentValueId
+    ): array {
+
+        return $features
+            ->where('parent_value_id', $parentValueId)
+            ->values()
+            ->map(function ($feature) use ($features, $values) {
+
+                $featureValues = $values
+                    ->where('product_feature_id', $feature->id)
+                    ->values()
+                    ->map(function ($value) use ($features, $values) {
+
+                        return [
+                            'id' => (int) $value->id,
+
+                            'name' => $value->name,
+
+                            'original_price' => $value->original_price,
+
+                            'special_price' => $value->special_price,
+
+                            'count' => (int) ($value->count ?? 0),
+
+                            'is_default' => (bool) ($value->is_default ?? false),
+
+                            'children' => $this->buildFeatureNodes(
+                                $features,
+                                $values,
+                                (int) $value->id
+                            ),
+                        ];
+                    });
+
+                return [
+                    'attribute_id' => (int) $feature->attribute_id,
+                    'name' => $feature->name,
+                    'type' => $feature->type,
+                    'values' => $featureValues,
+                ];
+            })
+            ->all();
     }
 
 }

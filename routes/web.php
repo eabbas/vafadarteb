@@ -11,11 +11,11 @@ use App\Http\Controllers\HeroController;
 use App\Http\Controllers\BrandController;
 use App\Http\Controllers\ProductLabelsController;
 use App\Http\Controllers\BannerController;
-use App\Http\Controllers\CartController;
+use App\Http\Controllers\CartsController;
 use App\Http\Controllers\StaticUserController;
 use App\Http\Controllers\AdvertisementController;
 use App\Http\Controllers\DiscuntCodeController;
-use App\Http\Controllers\OrderController;
+use App\Http\Controllers\OrdersController;
 use App\Http\Controllers\SupportInformationController;
 use App\Http\Controllers\HeaderSettingController;
 use App\Http\Controllers\AddressController;
@@ -47,8 +47,10 @@ Route::group([
     'as'=>'user.',
     'controller'=>UserController::class,
 ],function(){
-    Route::get('/create','create')->middleware(authUser::class)->middleware(checkAccess::class . ':user_create')->name('create');
-    Route::post('/store','store')->name('store')->middleware(authUser::class);
+    Route::get('/create','create')->name('create');
+    // Route::get('/create','create')->middleware(authUser::class)->middleware(checkAccess::class . ':user_create')->name('create');
+    Route::post('/store','store')->name('store');
+    Route::post('/check','check')->name('check')->withoutMiddleware([authUser::class]);
     Route::post('/createUser','createUser')->middleware(authUser::class)->middleware(checkAccess::class . ':user_createUser')->name('createUser');
     Route::get('/list','list')->middleware(authUser::class)->middleware(checkAccess::class . ':user_list')->name('list');
     Route::get('/single/{user}','single')->middleware(authUser::class)->middleware(checkAccess::class . ':user_single')->name('single');
@@ -117,11 +119,13 @@ route::group([
     Route::post('/store','store')->middleware(authUser::class)->middleware(checkAccess::class . ':product_create')->name('store');
     Route::any('/searchProduct','searchProduct')->middleware(authUser::class)->name('searchProduct');
     Route::get('/list','list')->middleware(authUser::class)->middleware(checkAccess::class . ':product_list')->name('list');
-    Route::get('/single/product/{product}','single')->middleware(authUser::class)->middleware(checkAccess::class . ':product_single')->name('single');
+    Route::get('/single/product/{product}','single')->name('single');
     Route::get('/single/package/{package}','singlePackage')->middleware(authUser::class)->name('singlePackage');
     Route::get('/edit/{product}','edit')->middleware(authUser::class)->middleware(checkAccess::class . ':product_edit')->name('edit');
+    Route::post('/update','update')->middleware(authUser::class)->middleware(checkAccess::class . ':product_edit')->name('update');
     Route::post('/update/{product}','update')->middleware(authUser::class)->middleware(checkAccess::class . ':product_edit')->name('update');
     Route::get('/delete/{product}','delete')->middleware(authUser::class)->middleware(checkAccess::class . ':product_delete')->name('delete');
+    Route::post('/deleteAll','deleteAll')->middleware(authUser::class)->middleware(checkAccess::class . ':product_delete')->name('deleteAll');
     Route::get('category/attributes/{category}','categoryAttributes')->name('categoryAttributes');
     Route::get('/packages/{product}','packages')->name('packages');
     Route::get('/attributes/{product}','attributes')->name('attributes');
@@ -134,29 +138,51 @@ route::group([
 
     Route::get('/get/noAuth/{product}','getNoAuthProduct')->name('getNoAuthProduct');
 });
-route::group([
+// route::group([
+//     'prefix'=>'cart',
+//     'as'=>'cart.',
+//     'controller'=>CarstController::class,
+// ],function(){    
+//     Route::post('/store/cart','store')->name('store');
+//     Route::post('/update/cart/{cart}','update')->name('update');
+//     Route::get('/delete/cart/{cart}','delete')->name('delete');
+//     Route::get('/list/cart','list')->name('list');
+//     Route::get('/user/cart/list','userCartList')->name('userCartList');
+//     Route::post('/checkOutForm','checkOutForm')->name('checkOutForm');
+// });
+// route::group([
+//     'prefix'=>'order',
+//     'as'=>'order.',
+//     'controller'=>OrdersController::class,
+// ],function(){    
+//     Route::post('/store/order','store')->name('store');
+//     Route::get('/list/order','list')->name('list');
+//     Route::get('/edit/order','edit')->name('edit');
+//     Route::post('/update/order','update')->name('update');
+//     Route::get('/delete/order','delete')->name('delete');
+// });
+
+Route::group([
     'prefix'=>'cart',
-    'as'=>'cart.',
-    'controller'=>CartController::class,
-],function(){    
-    Route::post('/store/cart','store')->name('store');
-    Route::post('/update/cart/{cart}','update')->name('update');
-    Route::get('/delete/cart/{cart}','delete')->name('delete');
-    Route::get('/list/cart','list')->name('list');
-    Route::get('/user/cart/list','userCartList')->name('userCartList');
-    Route::post('/checkOutForm','checkOutForm')->name('checkOutForm');
+    'controller'=>CartsController::class,
+    'as'=>'cart.'
+], function(){
+    Route::get('/', 'list')->name('list');
+    
 });
-route::group([
+Route::get('/checkout', [CartsController::class, 'checkout'])->name('checkout');
+Route::post('/cities', [CartsController::class, 'showCities'])->name('cities');
+Route::group([
     'prefix'=>'order',
-    'as'=>'order.',
-    'controller'=>OrderController::class,
-],function(){    
-    Route::post('/store/order','store')->name('store');
-    Route::get('/list/order','list')->name('list');
-    Route::get('/edit/order','edit')->name('edit');
-    Route::post('/update/order','update')->name('update');
-    Route::get('/delete/order','delete')->name('delete');
+    'controller'=>OrdersController::class,
+    'as'=>'order.'
+], function(){
+    Route::get('/create', 'create')->name('create')->middleware(authUser::class);
+    Route::post('/store', 'store')->name('store');
+    Route::get('/list', 'list')->name('list')->middleware(authUser::class)->middleware(checkAccess::class . ':orders');
+    Route::get('/userOrders', 'userOrders')->name('userOrders')->middleware(authUser::class);
 });
+
 route::group([
     'prefix'=>'category',
     'as'=>'category.',

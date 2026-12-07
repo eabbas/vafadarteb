@@ -16,6 +16,7 @@ use App\Models\package_media;
 use App\Models\brand;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\DB;
 
 class CategoryController extends Controller
 {
@@ -63,20 +64,22 @@ class CategoryController extends Controller
             'parent_id'=>$parent_id,
         ]);
         
-        if(isset($request['attributes'])){
-            foreach ($request['attributes'] as $attribute) {
-                $permision=true;
-                if($attribute==null){
-                    $permision=false;
-                }
-                if($permision){
-                    $attribute=attribute::create([
-                        "title"=>$attribute,
-                        "category_id"=>$created_category->id,
-                    ]);
-                }
-            }
-        }
+        // if(isset($request['attributes'])){
+        //     foreach ($request['attributes'] as $attribute) {
+        //         $permision=true;
+        //         if($attribute==null){
+        //             $permision=false;
+        //         }
+        //         if($permision){
+        //             $attribute=attribute::create([
+        //                 "title"=>$attribute,
+        //                 "category_id"=>$created_category->id,
+        //             ]);
+        //         }
+        //     }
+        // }
+        $this->syncAttributes($created_category, $request['attributes'] ?? []);
+
         if(isset($request->image_path)){
             $fullName=Str::uuid().$request->image_path->getClientOriginalName();
             $format=$request->image_path->getClientOriginalExtension();
@@ -572,18 +575,48 @@ class CategoryController extends Controller
         $result.='</ul>';
         return $result;
     }
-    public function getCategoryProducts(category $category){
+    // public function getCategoryProducts(category $category){
+    //     foreach ($category->products as $product) {
+    //         foreach($product->medias as $media){
+    //             if($media->is_main!=1){
+    //                 $product->is_main_image=$media->path;
+    //             }else{
+    //                 $product->is_main_image=$media->path;
+    //             }
+    //         }
+    //     }
+    //     return response()->json($category->products);
+    // }
+
+    public function getCategoryProducts(category $category)
+    {
+        // دریافت محصولات دسته‌بندی به همراه تصاویر
+        $category->load('products.medias');
+
         foreach ($category->products as $product) {
-            foreach($product->medias as $media){
-                if($media->is_main!=1){
-                    $product->is_main_image=$media->path;
-                }else{
-                    $product->is_main_image=$media->path;
-                }
+
+            // اعمال اطلاعات محصول متغیر و ویژگی‌های پیش‌فرض
+            $this->applyDefaultVariant($product);
+
+            // پیدا کردن تصویر اصلی
+            $mainMedia = $product->medias->firstWhere('is_main', 1);
+            // $images=product_media::where('product_id',$product->id)->get();
+            // foreach ($images as $image) {
+            //     if($image->is_main==1){
+            //         $mainMedia=$image;
+            //     }
+            // }
+            if (!$mainMedia) {
+                $mainMedia = $product->medias->first();
             }
+
+            $product->is_main_image = $mainMedia
+                ? $mainMedia->media_path
+                : null;
         }
         return response()->json($category->products);
     }
+
 
 
     public function uploadImage(Request $request){
@@ -614,4 +647,207 @@ class CategoryController extends Controller
         ]);
     }
 
+
+
+    private function syncAttributes(Category $category, array $items): void
+    {
+        // پاک‌سازی مقادیر ورودی
+        $rows = collect($items)
+            ->map(fn($item) => trim((string) $item))
+            ->filter(fn($item) => $item !== '')
+            ->unique()
+            ->values();
+
+        // ذخیره ویژگی‌های جدید یا به‌روزرسانی ویژگی‌های موجود
+        $keep = [];
+
+        foreach ($rows as $key) {
+
+            $attr = $category->attributes()->updateOrCreate(
+                ['key' => $key]
+            );
+
+            $keep[] = $attr->id;
+        }
+
+        // پیدا کردن ویژگی‌هایی که از لیست حذف شده‌اند
+        $removedIds = $category->attributes()
+            ->whereNotIn('id', $keep)
+            ->pluck('id');
+
+        // حذف ویژگی‌های قدیمی و ارتباطات آن‌ها
+        if ($removedIds->isNotEmpty()) {
+
+            package_attribute::whereIn('attribute_id', $removedIds)->delete();
+
+            product_attributes::whereIn('attribute_id', $removedIds)->delete();
+
+            attribute::whereIn('id', $removedIds)->delete();
+        }
+    }
+    private function resolveDefaultVariant(array $nodes): array
+    {
+        $result = [
+            'has_price' => false,
+            'value_ids' => [],
+            'price' => null,
+            'discunt' => null,
+            'stock' => 0,
+        ];
+
+        foreach ($nodes as $node) {
+
+            $values = collect($node['values'] ?? []);
+
+            $value = $values->firstWhere('is_default', true)
+                ?? $values->first();
+
+            if (!$value) {
+                continue;
+            }
+
+            $result['value_ids'][] = $value['id'];
+
+            if ($value['original_price'] !== null) {
+
+                $result['has_price'] = true;
+
+                $result['price'] = $value['original_price'];
+
+                $result['discunt'] = $value['special_price'] ?? null;
+
+                $result['stock'] = (int) ($value['count'] ?? 0);
+            }
+
+            if (!empty($value['children'])) {
+
+                $child = $this->resolveDefaultVariant(
+                    $value['children']
+                );
+
+                $result['value_ids'] = array_merge(
+                    $result['value_ids'],
+                    $child['value_ids']
+                );
+
+                if ($child['has_price']) {
+                    $result['has_price'] = true;
+                    $result['price'] = $child['price'];
+                    $result['discunt'] = $child['discunt'];
+                    $result['stock'] = $child['stock'];
+                }
+            }
+        }
+
+        return $result;
+    }
+    private function applyDefaultVariant($product): void
+    {
+        $tree = $this->buildProductFeatureTree(
+            (int) $product->id
+        );
+
+        $product->setAttribute('product_features', $tree);
+
+        $variant = $this->resolveDefaultVariant($tree);
+
+        if ($variant['has_price']) {
+
+            $product->price = $variant['price'];
+
+            $product->discunt = $variant['discunt'];
+
+            $product->stock = $variant['stock'];
+
+            $product->percent = (
+                $variant['price'] > 0 &&
+                $variant['discunt'] !== null &&
+                $variant['discunt'] > 0
+            )
+                ? (int) round(
+                    (($variant['price'] - $variant['discunt'])
+                    / $variant['price']) * 100
+                )
+                : 0;
+        }
+
+        $product->setAttribute(
+            'default_value_ids',
+            $variant['value_ids']
+        );
+    }
+    private function buildProductFeatureTree(int $productId): array
+    {
+        $features = DB::table('product_features')
+            ->where('product_id', $productId)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        if ($features->isEmpty()) {
+            return [];
+        }
+
+        $values = DB::table('product_feature_values')
+            ->whereIn(
+                'product_feature_id',
+                $features->pluck('id')
+            )
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        return $this->buildFeatureNodes(
+            $features,
+            $values,
+            null
+        );
+    }
+    private function buildFeatureNodes(
+        $features,
+        $values,
+        ?int $parentValueId
+    ): array {
+
+        return $features
+            ->where('parent_value_id', $parentValueId)
+            ->values()
+            ->map(function ($feature) use ($features, $values) {
+
+                $featureValues = $values
+                    ->where('product_feature_id', $feature->id)
+                    ->values()
+                    ->map(function ($value) use ($features, $values) {
+
+                        return [
+                            'id' => (int) $value->id,
+
+                            'name' => $value->name,
+
+                            'original_price' => $value->original_price,
+
+                            'special_price' => $value->special_price,
+
+                            'count' => (int) ($value->count ?? 0),
+
+                            'is_default' => (bool) ($value->is_default ?? false),
+
+                            'children' => $this->buildFeatureNodes(
+                                $features,
+                                $values,
+                                (int) $value->id
+                            ),
+                        ];
+                    });
+
+                return [
+                    'attribute_id' => (int) $feature->attribute_id,
+                    'name' => $feature->name,
+                    'type' => $feature->type,
+                    'values' => $featureValues,
+                ];
+            })
+            ->all();
+    }
+    
 }

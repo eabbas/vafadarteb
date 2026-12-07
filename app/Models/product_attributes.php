@@ -18,11 +18,21 @@ use App\Models\role;
 use App\Models\role_permision;
 use App\Models\role_user;
 use App\Models\User;
-class product_attribute extends Model
+class product_attributes extends Model
 {
-    protected $fillable=[
+    protected $fillable = [
         'product_id',
+        // 'attribute_key',
+        // 'attribute_value',
         'attribute_id',
+        'input_type',
         'value',
     ];
+
+    public function product(){
+        return $this->belongsTo(product::class);
+    }
+    public function attribute(){
+        return $this->belongsTo(attribute::class);
+    }
 }
