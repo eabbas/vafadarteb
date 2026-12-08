@@ -768,8 +768,8 @@ class ProductController extends Controller
             ->take(8)
             ->get();
 
-        foreach ($newProducts as $product) {
-            $prepareProduct($product);
+        foreach ($newProducts as $newProduct) {
+            $prepareProduct($newProduct);
         }
 
 

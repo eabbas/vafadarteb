@@ -210,6 +210,7 @@ Route::group([
     Route::post('/edit', 'edit')->name('edit')->middleware(checkAccess::class . ':category_edit');
     Route::post('/update', 'update')->name('update')->middleware(checkAccess::class . ':category_edit');
     Route::get('/delete/{id}', 'delete')->name('delete')->middleware(checkAccess::class . ':category_delete');
+    Route::get('/get/category/products/{category}','getCategoryProducts')->name('getCategoryProducts');
     Route::get('/relatedProducts/{category}', 'relatedProducts')->missing(function () {
         return to_route('missing');
 
