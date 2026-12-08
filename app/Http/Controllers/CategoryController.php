@@ -184,212 +184,92 @@ class CategoryController extends Controller
             return view('category.single',['category'=>$category]);
         dd("single");
     }
-    public function edit(category $category){
-        if($category->id!=1){
-            $categoriessss = $this->recursiveCategory1('edit' , $category);
-            $category->attributes;
-            return view('category.edit',['category'=>$category  , 'categoriessss'=>$categoriessss]);
-        }
-        return view('category.edit',['category'=>$category]);
+    // public function edit(category $category){
+    //     if($category->id!=1){
+    //         $categoriessss = $this->recursiveCategory1('edit' , $category);
+    //         $category->attributes;
+    //         return view('category.edit',['category'=>$category  , 'categoriessss'=>$categoriessss]);
+    //     }
+    //     return view('category.edit',['category'=>$category]);
 
-        dd("edit");
-    }
-    public function update(Request $request,category $category){
-        // dd($request->all());
-        $validation=$request->validate([
-            'title'=>['required','max:255'],
-            // 'description'=>['required','max:255'],
-            // 'summary'=>['required','max:255'],
-        ],[
-            'title.required'=>" فیلد مورد نظر خالی است ",
-            'title.max'=>" حداکثر کاراکتر 255 میباشد ",
-            // 'description.required'=>" فیلد مورد نظر خالی است ",
-            // 'description.max'=>" حداکثر کاراکتر 255 میباشد ",
-            // 'summary.required'=>" فیلد مورد نظر خالی است ",
-            // 'summary.max'=>" حداکثر کاراکتر 255 میباشد ",
-        ]);
-        if(isset($request->image_path)){
-            storage::disk('public')->delete("category_medias/".$category->image_path);
-            $fullName=Str::uuid().$request->image_path->getClientOriginalName();
-            $format=$request->image_path->getClientOriginalExtension();
-            $request->image_path->storeAs("category_medias","$fullName","public");
-            $category->image_path=$fullName;
-            $category->save();
-        }
-        $category->title=$validation['title'];
-        $category->description=$request['description'];
-        $category->summary=$request['summary'];
-        if(isset($request['show_in_home'])){
-            $category->show_in_home=$request->show_in_home;
-            }else{
-            $category->show_in_home=0;
-        }
-        if(isset($request['is_active'])){
-            $category->is_active=$request->is_active;
-            }else{
-            $category->is_active=0;
-        }
-        $category->slug=$request->slug;
-        if(isset($request->parent_id)){
-            if($request->parent_id==$category->id){
-                $category->parent_id=0;
-            }else{
-                $category->parent_id=$request->parent_id;
-            }
-        }
-        $category->save();
-        
+    //     dd("edit");
+    // }
 
-        if(isset($request['subCategories'])){
-            foreach ($request['subCategories'] as $subCategory) {
-                // $subCategoryFullName=null;
-                // $permision=true;
-                // if($subCategory["title"]==null){
-                //     $permision=false;
-                // }
-                // if($permision){
-                //     if(isset($subCategory['image'])){
-                //         $subCategoryFullName=Str::uuid().$subCategory['image']->getClientOriginalName();
-                //         $subCategory['image']->storeAs("category_images","$subCategoryFullName","public");
-                    // }
-                    if(isset($subCategory['show_in_home'])){
-                        $show_in_home=$subCategory->show_in_home;
-                    }else{
-                        $show_in_home=0;
-                    }
-                    if(isset($subCategory['is_active'])){
-                        $is_active=$subCategory->is_active;
-                    }else{
-                        $is_active=0;
-                    }
-                    Category::create([
-                        "title"=>$subCategory["title"],
-                        "description"=>$subCategory["description"],
-                        "summary"=>$subCategory["summary"],
-                        "show_in_home"=>$show_in_home,
-                        "is_active"=>$is_active,
-                        "parent_id"=>$category->id,
-                    ]);
-                // }
-            }
-        }
-        if(isset($request['attributes'])){
-            foreach ($request['attributes'] as $attribute) {
-                $permision=true;
-                if($attribute==null){
-                    $permision=false;
-                }
-                if($permision){
-                    $attribute=attribute::create([
-                        "title"=>$attribute,
-                        "category_id"=>$category->id,
-                    ]);
-                }
-            }
-        }
-        if(isset($request['deletedattributes'])){
-            foreach ($request['deletedattributes'] as $attribute) {
-                attribute::find($attribute)->delete();
-            }
-        }
-        if(isset($request['editedAttributes'])){
-            foreach ($request['editedAttributes'] as $id => $title) {
-                if($title==null){
-                    attribute::find($id)->delete();
-                }else{
-                    $attribute=attribute::find($id);
-                    $attribute->title=$title;
-                    $attribute->save();
-                }
-            }
-        }
-        if(isset($request->deletedSubCategories)){
-            foreach ($request->deletedSubCategories as $subCategory) {
-                // dd($subCategory);
-                $this->delete(Category::find($subCategory));
-            }
-        }
-
-        return to_route('category.list');
-        dd("update");
-    }
-    public function delete(category $category){
+    // public function delete(category $category){
         
         
         
         
 
-        foreach ($category->children as $subCategory) {
+    //     foreach ($category->children as $subCategory) {
 
-            foreach ($subCategory->products as $product) {
+    //         foreach ($subCategory->products as $product) {
 
-                foreach ($product->packages as $package) {
+    //             foreach ($product->packages as $package) {
 
-                    foreach ($package->attributes as $attribute) {
+    //                 foreach ($package->attributes as $attribute) {
 
-                        $attribute->pivot->delete();
+    //                     $attribute->pivot->delete();
 
-                    }
+    //                 }
 
-                }
+    //             }
 
-                foreach ($product->attributes as $attribute) {
+    //             foreach ($product->attributes as $attribute) {
 
-                    $attribute->pivot->delete();
+    //                 $attribute->pivot->delete();
 
-                }
+    //             }
 
-                $product->categories[0]->pivot->category_id=1;
-                $product->categories[0]->pivot->save();
+    //             $product->categories[0]->pivot->category_id=1;
+    //             $product->categories[0]->pivot->save();
 
-            }
+    //         }
 
-            foreach ($subCategory->attributes as $attribute) {
+    //         foreach ($subCategory->attributes as $attribute) {
 
-                $attribute->delete();
+    //             $attribute->delete();
 
-            }
-            $subCategory->parent_id=0;
-            $subCategory->save();
+    //         }
+    //         $subCategory->parent_id=0;
+    //         $subCategory->save();
 
-        }
+    //     }
 
-        foreach ($category->products as $product) {
+    //     foreach ($category->products as $product) {
 
-            foreach ($product->packages as $package) {
+    //         foreach ($product->packages as $package) {
 
-                foreach ($package->attributes as $attribute) {
+    //             foreach ($package->attributes as $attribute) {
 
-                    $attribute->pivot->delete();
+    //                 $attribute->pivot->delete();
 
-                }
+    //             }
 
-            }
+    //         }
 
-            foreach ($product->attributes as $attribute) {
+    //         foreach ($product->attributes as $attribute) {
 
-                $attribute->pivot->delete();
+    //             $attribute->pivot->delete();
 
-            }
+    //         }
 
-            $product->categories[0]->pivot->category_id=1;
-            $product->categories[0]->pivot->save();
+    //         $product->categories[0]->pivot->category_id=1;
+    //         $product->categories[0]->pivot->save();
 
-        }
-        foreach ($category->attributes as $attribute) {
+    //     }
+    //     foreach ($category->attributes as $attribute) {
 
-            $attribute->delete();
+    //         $attribute->delete();
 
-        }
+    //     }
 
-        Storage::disk('public')->delete("category_medias/".$category->image_path);
-        $category->delete();
+    //     Storage::disk('public')->delete("category_medias/".$category->image_path);
+    //     $category->delete();
 
-        return to_route('category.list');
-        dd("delete");
-    }
-
-
+    //     return to_route('category.list');
+    //     dd("delete");
+    // }
     public function recursiveCategory1($state ,$category=null){
         $cats=category::where('parent_id',0)->with('children')->get();
         // dd($cats);
@@ -587,7 +467,6 @@ class CategoryController extends Controller
     //     }
     //     return response()->json($category->products);
     // }
-
     public function getCategoryProducts(category $category)
     {
         // دریافت محصولات دسته‌بندی به همراه تصاویر
@@ -616,9 +495,6 @@ class CategoryController extends Controller
         }
         return response()->json($category->products);
     }
-
-
-
     public function uploadImage(Request $request){
         $request->validate([
             'files' => 'required|array',
@@ -646,9 +522,6 @@ class CategoryController extends Controller
             ],
         ]);
     }
-
-
-
     private function syncAttributes(Category $category, array $items): void
     {
         // پاک‌سازی مقادیر ورودی
@@ -849,5 +722,357 @@ class CategoryController extends Controller
             })
             ->all();
     }
-    
+
+
+
+
+    public function adminShow(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|integer|exists:categories,id',
+        ]);
+
+        $category = category::with([
+            'parent',
+            'children',
+            'attributes',
+        ])->findOrFail($request->id);
+
+        $subCats = '';
+
+        if ($category->children->isNotEmpty()) {
+            $subCats = $this->recursive1($category);
+        }
+
+        return response()->json([
+            'id' => $category->id,
+            'title' => $category->title,
+            'description' => $category->description,
+            'is_active' => (int) $category->is_active,
+            'show_in_home' => (int) $category->show_in_home,
+            'image' => $category->image_path
+                ? asset('storage/category_medias/' . $category->image_path)
+                : null,
+            'parent' => $category->parent,
+            'subCats' => $subCats,
+            'attributes' => $category->attributes->pluck('key')->values(),
+        ]);
+    }
+    public function edit(Request $request, category $category = null)
+    {
+        // دریافت شناسه از درخواست AJAX
+        $id = $request->input('id');
+
+        if (!$id && $category) {
+            $id = $category->id;
+        }
+
+        $category = category::with('attributes')->findOrFail($id);
+
+        // جلوگیری از انتخاب خود دسته و زیرمجموعه‌های آن به‌عنوان والد
+        $excludedIds = $this->getDescendantCategoryIds($category);
+        $excludedIds[] = $category->id;
+
+        $cats = category::whereNotIn('id', $excludedIds)
+            ->select('id', 'title', 'parent_id')
+            ->orderBy('title')
+            ->get();
+
+        return response()->json([
+            'cat' => [
+                'id' => $category->id,
+                'title' => $category->title,
+                'description' => $category->description,
+                'summary' => $category->summary,
+                'slug' => $category->slug,
+                'is_active' => (int) $category->is_active,
+                'show_in_home' => (int) $category->show_in_home,
+                'parent_id' => $category->parent_id,
+                'image_path' => $category->image_path,
+                'image' => $category->image_path,
+            ],
+            'attributes' => $category->attributes->map(function ($attribute) {
+                return [
+                    'id' => $attribute->id,
+                    'key' => $attribute->key,
+                ];
+            })->values(),
+            'cats' => $cats,
+        ]);
+    }
+    public function update(Request $request)
+    {
+        $request->validate([
+            'cat_id' => 'required|integer|exists:categories,id',
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'image' => 'nullable|image|max:2048',
+            'parent_id' => 'nullable|integer',
+            'attributes' => 'nullable|array',
+            'attributes.*.id' => 'nullable|integer',
+            'attributes.*.key' => 'nullable|string|max:255',
+        ], [
+            'title.required' => 'فیلد عنوان دسته‌بندی خالی است.',
+            'title.max' => 'حداکثر طول عنوان ۲۵۵ کاراکتر است.',
+            'image.image' => 'فایل انتخاب‌شده باید تصویر باشد.',
+            'image.max' => 'حجم تصویر نباید بیشتر از ۲ مگابایت باشد.',
+        ]);
+
+        DB::transaction(function () use ($request) {
+
+            $category = category::findOrFail($request->cat_id);
+
+            // بررسی والد انتخاب‌شده
+            $parentId = (int) $request->input('parent_id', 0);
+
+            $excludedIds = $this->getDescendantCategoryIds($category);
+            $excludedIds[] = $category->id;
+
+            if ($parentId !== 0) {
+                if (in_array($parentId, $excludedIds)) {
+                    throw \Illuminate\Validation\ValidationException::withMessages([
+                        'parent_id' => 'این دسته‌بندی نمی‌تواند والد انتخاب‌شده باشد.',
+                    ]);
+                }
+
+                if (!category::where('id', $parentId)->exists()) {
+                    throw \Illuminate\Validation\ValidationException::withMessages([
+                        'parent_id' => 'دسته‌بندی والد انتخاب‌شده معتبر نیست.',
+                    ]);
+                }
+            }
+
+            // اطلاعات اصلی
+            $category->title = $request->title;
+            $category->description = $request->description;
+            $category->parent_id = $parentId;
+            $category->show_in_home = $request->boolean('show_in_home') ? 1 : 0;
+            $category->is_active = $request->boolean('is_active') ? 1 : 0;
+            $category->save();
+
+            // حذف تصویر قبلی در صورت درخواست کاربر
+            if (
+                $request->filled('removedImg') &&
+                $request->removedImg === $category->image_path
+            ) {
+                if ($category->image_path) {
+                    Storage::disk('public')->delete(
+                        'category_medias/' . $category->image_path
+                    );
+                }
+
+                $category->image_path = null;
+                $category->save();
+            }
+
+            // جایگزینی تصویر
+            if ($request->hasFile('image')) {
+
+                if ($category->image_path) {
+                    Storage::disk('public')->delete(
+                        'category_medias/' . $category->image_path
+                    );
+                }
+
+                $file = $request->file('image');
+
+                $fullName = Str::uuid() . '.' . $file->getClientOriginalExtension();
+
+                $file->storeAs(
+                    'category_medias',
+                    $fullName,
+                    'public'
+                );
+
+                $category->image_path = $fullName;
+                $category->save();
+            }
+
+            // بروزرسانی ویژگی‌ها
+            $keepIds = [];
+
+            foreach ($request->input('attributes', []) as $item) {
+
+                $key = trim($item['key'] ?? '');
+
+                if ($key === '') {
+                    continue;
+                }
+
+                $attribute = null;
+
+                // اگر ویژگی قبلاً وجود داشته، همان را ویرایش کن
+                if (!empty($item['id'])) {
+                    $attribute = $category->attributes()
+                        ->where('id', $item['id'])
+                        ->first();
+                }
+
+                if ($attribute) {
+                    $attribute->key = $key;
+                    $attribute->save();
+                } else {
+                    $attribute = $category->attributes()->create([
+                        'key' => $key,
+                    ]);
+                }
+
+                $keepIds[] = $attribute->id;
+            }
+
+            // حذف ویژگی‌هایی که از فرم حذف شده‌اند
+            $removedAttributes = $category->attributes()
+                ->whereNotIn('id', $keepIds)
+                ->get();
+
+            foreach ($removedAttributes as $attribute) {
+                $attribute->delete();
+            }
+        });
+
+        return to_route('category.list')
+            ->with('message', 'دسته‌بندی با موفقیت ویرایش شد.');
+    }
+    public function delete($id)
+    {
+        $category = category::findOrFail($id);
+
+        if ($category->id == 1) {
+            return to_route('category.list')
+                ->with('message', 'دسته‌بندی پیش‌فرض قابل حذف نیست.');
+        }
+
+        DB::transaction(function () use ($category) {
+            $this->deleteCategoryData($category);
+        });
+
+        return to_route('category.list')
+            ->with('message', 'دسته‌بندی با موفقیت حذف شد.');
+    }
+    public function bulkDelete(Request $request)
+    {
+        $request->validate([
+            'ids' => 'required|array|min:1',
+            'ids.*' => 'required|integer|distinct|exists:categories,id',
+        ]);
+
+        $ids = collect($request->ids)
+            ->map(fn($id) => (int) $id)
+            ->reject(fn($id) => $id === 1)
+            ->unique()
+            ->values();
+
+        DB::transaction(function () use ($ids) {
+
+            foreach ($ids as $id) {
+
+                $category = category::find($id);
+
+                if (!$category) {
+                    continue;
+                }
+
+                $this->deleteCategoryData($category);
+            }
+        });
+
+        return to_route('category.list')
+            ->with('message', 'دسته‌بندی‌های انتخاب‌شده با موفقیت حذف شدند.');
+    }
+    private function deleteCategoryData(category $category): void
+    {
+        $category->load([
+            'children.attributes',
+            'children.products.packages.attributes',
+            'children.products.attributes',
+            'children.products.categories',
+
+            'products.packages.attributes',
+            'products.attributes',
+            'products.categories',
+
+            'attributes',
+        ]);
+
+        // انتقال محصولات زیر‌دسته‌ها به دسته پیش‌فرض
+        foreach ($category->children as $subCategory) {
+
+            foreach ($subCategory->products as $product) {
+                $this->moveProductToDefaultCategory(
+                    $product,
+                    $subCategory->id
+                );
+            }
+
+            // حذف ویژگی‌های زیر‌دسته
+            foreach ($subCategory->attributes as $attribute) {
+                $attribute->delete();
+            }
+
+            // زیر‌دسته مستقیم، بدون والد می‌شود
+            $subCategory->parent_id = 0;
+            $subCategory->save();
+        }
+
+        // انتقال محصولات خود دسته به دسته پیش‌فرض
+        foreach ($category->products as $product) {
+            $this->moveProductToDefaultCategory(
+                $product,
+                $category->id
+            );
+        }
+
+        // حذف ویژگی‌های خود دسته
+        foreach ($category->attributes as $attribute) {
+            $attribute->delete();
+        }
+
+        // حذف تصویر دسته
+        if ($category->image_path) {
+            Storage::disk('public')->delete(
+                'category_medias/' . $category->image_path
+            );
+        }
+
+        $category->delete();
+    }
+    private function moveProductToDefaultCategory($product, int $categoryId): void
+    {
+        // حذف ارتباط ویژگی‌های بسته‌ها
+        foreach ($product->packages as $package) {
+            foreach ($package->attributes as $attribute) {
+                $attribute->pivot->delete();
+            }
+        }
+
+        // حذف ارتباط ویژگی‌های محصول
+        foreach ($product->attributes as $attribute) {
+            $attribute->pivot->delete();
+        }
+
+        // انتقال محصول به دسته پیش‌فرض و حذف ارتباط قبلی
+        $product->categories()->syncWithoutDetaching([1]);
+        $product->categories()->detach($categoryId);
+    }
+    private function getDescendantCategoryIds(category $category): array
+    {
+        $ids = [];
+        $parentIds = [$category->id];
+
+        while (!empty($parentIds)) {
+
+            $children = category::whereIn('parent_id', $parentIds)
+                ->pluck('id')
+                ->toArray();
+
+            if (empty($children)) {
+                break;
+            }
+
+            $ids = array_merge($ids, $children);
+            $parentIds = $children;
+        }
+
+        return array_unique($ids);
+    }
 }

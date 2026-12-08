@@ -18,6 +18,13 @@ return new class extends Migration
             $table->integer('pack_id')->nullable();
             $table->integer('quantity');
             $table->integer('order_id')->nullable();
+            $table->unsignedBigInteger('feature_value_id')->nullable();
+            $table->json('selected_features')->nullable();
+            $table->string('snapshot_title')->nullable();
+            $table->json('snapshot_options')->nullable();
+            $table->string('snapshot_sku')->nullable();
+            $table->unsignedBigInteger('unit_price')->nullable();
+            $table->unsignedBigInteger('line_total')->nullable();
             $table->timestamps();
         });
     }

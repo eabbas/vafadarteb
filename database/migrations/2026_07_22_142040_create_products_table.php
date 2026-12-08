@@ -14,16 +14,16 @@ return new class extends Migration
         Schema::create('products', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->longText('description');
-            $table->longText('summary');
-            $table->string('brand_id');
-            $table->string('is_active');
-            $table->string('show_in_home');
-            $table->string('featured');
-            $table->string('slug');
-            $table->string('stock');
-            $table->string('price');
-            $table->string('discunt');
+            $table->longText('description')->nullable();
+            $table->longText('summary')->nullable();
+            $table->string('brand_id')->nullable();
+            $table->tinyInteger('is_active')->default(0);
+            $table->tinyInteger('show_in_home')->default(0);
+            $table->tinyInteger('featured')->default(0);
+            $table->string('slug')->nullable();
+            $table->string('stock')->nullable();
+            $table->string('price')->nullable();
+            $table->string('discunt')->nullable();
             $table->timestamps();
         });
     }

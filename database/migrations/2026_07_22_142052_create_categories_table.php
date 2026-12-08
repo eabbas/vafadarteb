@@ -14,13 +14,13 @@ return new class extends Migration
         Schema::create('categories', function (Blueprint $table) {
             $table->id();
             $table->string("title");
-            $table->longText("description");
-            $table->longText("summary");
-            $table->string("parent_id");
-            $table->string("show_in_home");
-            $table->string("is_active");
-            $table->string("image_path");
-            $table->string("slug");
+            $table->longText("description")->nullable();
+            $table->longText("summary")->nullable();
+            $table->string("parent_id")->nullable();
+            $table->tinyInteger("show_in_home")->default(0);
+            $table->tinyInteger("is_active")->default(0);
+            $table->string("image_path")->default(0);
+            $table->string("slug")->nullable();
             $table->timestamps();
         });
     }
