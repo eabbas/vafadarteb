@@ -28,7 +28,7 @@
             user = "{{ Auth::user() }}"
         }
     </script>
-     <style>
+    <style>
         .ellipsis-2 {
             display: -webkit-box;
             -webkit-line-clamp: 2;
@@ -301,7 +301,7 @@
 
         /* ===== ریسپانسیو ===== */
         @media (max-width: 1024px) {
-            .sidebar {
+            /* .sidebar {
                 transform: translateX(100%);
                 position: fixed;
                 top: 0;
@@ -312,11 +312,11 @@
                 transition: transform 0.3s ease;
                 background: white !important;
                 box-shadow: var(--shadow-xl);
-            }
+            } */
 
-            .sidebar.open {
+            /* .sidebar.open {
                 transform: translateX(0);
-            }
+            } */
 
             .overlay {
                 display: none;
@@ -333,14 +333,14 @@
         }
 
         @media (min-width: 1024px) {
-            .sidebar {
+            /* .sidebar {
                 transform: translateX(0) !important;
                 position: sticky !important;
                 top: 0;
                 height: 100vh;
                 background: #101627 !important;
                 box-shadow: var(--shadow-md);
-            }
+            } */
 
             .mobile-menu-btn {
                 display: none !important;
@@ -437,26 +437,35 @@
     <div class="w-12/12 flex min-h-screen transition-all">
 
         <!-- ===== اوورلی ===== -->
-        <div id="overlay" class="overlay" onclick="closeSidebar()"></div>
+        <!-- <div id="overlay" class="overlay" onclick="closeSidebar()"></div> -->
 
         <!-- ============================================================ -->
         <!-- ===== سایدبار ===== -->
         <!-- ============================================================ -->
-        <aside id="sidebar" class="xl:w-21/100 lg:w-25/100 sidebar fixed top-0 right-0 h-full bg-[#0D0E12] shadow-xl transition-all z-999 overflow-y-auto ">
+        <div class="w-full h-dvh bg-[#142033]/40 backdrop-blur-sm fixed top-0 right-0 z-6 invisible opacity-0 transition_normal" id="sidebar_close" onclick="menuSidebar('close')"></div>
+
+        <aside id="sidebar" class="xl:w-21/100 lg:w-25/100 md:w-40/100 sm:w-1/2 w-80/100 sidebar lg:sticky fixed top-0 right-0 h-dvh bg-[#101727] max-lg:bg-white shadow-xl z-999 overflow-y-auto max-lg:translate-x-full transition_normal">
 
             <!-- لوگو -->
-            <div class="flex flex-col items-center gap-2 px-6 pt-6 bg-[#101627] sticky top-0 z-2">
+            <div class="flex flex-col items-center gap-2 px-6 pt-6 pb-4 sticky top-0 z-2 bg-[#101727] max-lg:bg-white">
                 <div class="w-full flex items-center gap-3 mb-2">
                     <div class="w-11 h-11 rounded-2xl bg-(--primary_color)/70 flex items-center justify-center text-white text-xl shadow-lg shadow-[#1B84FF]/25">
                         <i class="fas fa-heartbeat"></i>
                     </div>
                     <div>
-                        <h1 class="text-xl font-bold text-white">وفادار طب</h1>
-                        <p class="text-xs text-[#9A9CAE]">تجهیزات پزشکی و طبی</p>
+                        <h1 class="text-xl font-bold text-white max-lg:text-[#142033]">وفادار طب</h1>
+                        <p class="text-xs text-[#9A9CAE] max-lg:text-[#142033]">تجهیزات پزشکی و طبی</p>
                     </div>
                 </div>
-                <span class="w-11/12 mx-auto h-[1px] bg-[#28303D]"></span>
-                <a href="{{url('/')}}" class="w-full text-sm font-medium text-[#cad5e2] uppercase tracking-wider px-4 py-3 flex gap-2 text-center items-center hover:bg-white/5 hover:text-white transition_normal rounded-xl">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" class="size-5 max-lg:fill-gray-600 fill-gray-300 absolute top-6 left-6" onclick="menuSidebar('close')">
+                    <path d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z" />
+                </svg>
+                <!-- <span class="w-11/12 mx-auto h-[1px] bg-[#28303D]"></span> -->
+            </div>
+
+            <!-- منو -->
+            <nav class="px-4 py-6 flex flex-col gap-2">
+                <a href="{{url('/')}}" class="w-full text-sm font-medium text-[#cad5e2] max-lg:text-[#142033] uppercase tracking-wider px-4 py-3 flex gap-2 text-center items-center hover:bg-white/5 hover:text-white transition_normal rounded-xl">
                     <!-- <svg class='w-7 text-white' viewBox="-1.6 -1.6 19.20 19.20" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#fff" stroke-width="0.00016" transform="matrix(1, 0, 0, 1, 0, 0)"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round" stroke="#CCCCCC" stroke-width="0.032"></g><g id="SVGRepo_iconCarrier"> <path fill-rule="evenodd" clip-rule="evenodd" d="M8 0L0 6V8H1V15H4V10H7V15H15V8H16V6L14 4.5V1H11V2.25L8 0ZM9 10H12V13H9V10Z" fill="#18c390"></path> </g></svg> -->
                     <svg viewBox="0 0 24 24" class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M3 10.5L12 3L21 10.5"></path>
@@ -465,19 +474,15 @@
                     </svg>
                     <span>رفتن به خانه</span>
                 </a>
-            </div>
-
-            <!-- منو -->
-            <nav class="px-4 py-6 flex flex-col gap-2">
-                <span class="text-[10px] text-slate-400 font-medium px-4">منوی اصلی</span>
-                <a href="{{route('user.profile')}}" class="text-sm font-medium text-[#cad5e2] uppercase tracking-wider px-4 py-3 flex gap-2 text-center items-center hover:bg-white/5 hover:text-white transition_normal rounded-xl">
+                <span class="text-[10px] text-slate-400 max-lg:text-slate-500 font-medium px-4">منوی اصلی</span>
+                <a href="{{route('user.profile')}}" class="text-sm font-medium text-[#cad5e2] max-lg:text-[#142033] uppercase tracking-wider px-4 py-3 flex gap-2 text-center items-center hover:bg-white/5 hover:text-white transition_normal rounded-xl">
                     <svg viewBox="0 0 24 24" class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="8" r="4"></circle>
                         <path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
                     </svg>
                     <span>رفتن به پروفایل</span>
                 </a>
-                <a href="{{route('user.innerDashboard')}}" class="text-sm font-medium text-[#cad5e2] uppercase tracking-wider px-4 py-3 flex gap-2 text-center items-center hover:bg-white/5 hover:text-white transition_normal rounded-xl">
+                <a href="{{route('user.innerDashboard')}}" class="text-sm font-medium text-[#cad5e2] max-lg:text-[#142033] uppercase tracking-wider px-4 py-3 flex gap-2 text-center items-center hover:bg-white/5 hover:text-white transition_normal rounded-xl">
                     <svg viewBox="0 0 24 24" class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="3" y="3" width="8" height="8" rx="2"></rect>
                         <rect x="13" y="3" width="8" height="5" rx="2"></rect>
@@ -487,51 +492,51 @@
                     <span>رفتن به داشبورد</span>
                 </a>
 
-                <span class="text-[10px] text-slate-400 font-medium px-4">مدریت محتوا</span>
+                <span class="text-[10px] text-slate-400 max-lg:text-slate-500 font-medium px-4">مدریت محتوا</span>
 
 
                 <div class='element flex flex-col items-center gap-2'>
                     <div class='flex w-full justify-between items-center px-4 py-3 text-center cursor-pointer hover:bg-white/5 hover:text-white transition_normal rounded-xl group'>
-                        <div class='flex items-center gap-2 text-[#cad5e2] text-sm font-medium group-hover:text-white transition_normal'>
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" class="size-5 fill-[#cad5e2] hover:bg-white/5 hover:text-white transition_normal rounded-xl transition_normal">
+                        <div class='flex items-center gap-2 text-[#cad5e2] max-lg:text-[#142033] text-sm font-medium group-hover:text-white transition_normal'>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" class="size-5 fill-[#cad5e2] max-lg:fill-[#142033] hover:bg-white/5 hover:text-white transition_normal">
                                 <path d="M336 192c0-79.5-64.5-144-144-144S48 112.5 48 192c0 12.4 4.5 31.6 15.3 57.2c10.5 24.8 25.4 52.2 42.5 79.9c28.5 46.2 61.5 90.8 86.2 122.6c24.8-31.8 57.8-76.4 86.2-122.6c17.1-27.7 32-55.1 42.5-79.9C331.5 223.6 336 204.4 336 192zm48 0c0 87.4-117 243-168.3 307.2c-12.3 15.3-35.1 15.3-47.4 0C117 435 0 279.4 0 192C0 86 86 0 192 0S384 86 384 192zm-160 0a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm-112 0a80 80 0 1 1 160 0 80 80 0 1 1 -160 0z" />
                             </svg>
                             <span>آدرس</span>
                         </div>
-                        <svg class='size-4 fill-[#cad5e2] group-hover:fill-white transition_normal rotate-0' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                        <svg class='size-4 fill-[#cad5e2] max-lg:fill-[#142033] group-hover:fill-white transition_normal rotate-0' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
                             <path d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z" />
                         </svg>
                     </div>
                     <div class='w-full grid grid-cols-1 text-end max-h-0 overflow-hidden transition-all duration-500'>
 
-                        <a href="{{route('address.create')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 hover:bg-white/5 hover:text-white rounded-lg transition_normal">ایجاد آدرس جدید</a>
-                        <a href="{{route('address.list')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 hover:bg-white/5 hover:text-white rounded-lg transition_normal">لیست آدرس ها</a>
+                        <a href="{{route('address.create')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 max-lg:text-slate-500 hover:bg-white/5 hover:text-white rounded-lg transition_normal">ایجاد آدرس جدید</a>
+                        <a href="{{route('address.list')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 max-lg:text-slate-500 hover:bg-white/5 hover:text-white rounded-lg transition_normal">لیست آدرس ها</a>
 
                     </div>
                 </div>
 
                 <div class='element flex flex-col items-center gap-2'>
                     <div class='flex w-full justify-between items-center px-4 py-3 text-center cursor-pointer hover:bg-white/5 hover:text-white transition_normal rounded-xl group'>
-                        <div class='flex items-center gap-2 text-[#cad5e2] text-sm font-medium group-hover:text-white transition_normal'>
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="size-5 fill-[#cad5e2] hover:bg-white/5 hover:text-white transition_normal rounded-xl transition_normal">
+                        <div class='flex items-center gap-2 text-[#cad5e2] max-lg:text-[#142033] text-sm font-medium group-hover:text-white transition_normal'>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="size-5 fill-[#cad5e2] max-lg:fill-[#142033] hover:bg-white/5 hover:text-white transition_normal">
                                 <path d="M24 0C10.7 0 0 10.7 0 24S10.7 48 24 48H69.5c3.8 0 7.1 2.7 7.9 6.5l51.6 271c6.5 34 36.2 58.5 70.7 58.5H488c13.3 0 24-10.7 24-24s-10.7-24-24-24H199.7c-11.5 0-21.4-8.2-23.6-19.5L170.7 288H459.2c32.6 0 61.1-21.8 69.5-53.3l41-152.3C576.6 57 557.4 32 531.1 32h-411C111 12.8 91.6 0 69.5 0H24zM131.1 80H520.7L482.4 222.2c-2.8 10.5-12.3 17.8-23.2 17.8H161.6L131.1 80zM176 512a48 48 0 1 0 0-96 48 48 0 1 0 0 96zm336-48a48 48 0 1 0 -96 0 48 48 0 1 0 96 0z" />
                             </svg>
                             <span>سفارش</span>
                         </div>
-                        <svg class='size-4 fill-[#cad5e2] group-hover:fill-white transition_normal rotate-0' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                        <svg class='size-4 fill-[#cad5e2] max-lg:fill-[#142033] group-hover:fill-white transition_normal rotate-0' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
                             <path d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z" />
                         </svg>
                     </div>
                     <div class='w-full grid grid-cols-1 text-end max-h-0 overflow-hidden transition-all duration-500'>
-                        <a href="{{route('order.userOrders')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 hover:bg-white/5 hover:text-white rounded-lg transition_normal"> لیست سفارشات </a>
-                        <a href="{{route('order.list')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 hover:bg-white/5 hover:text-white rounded-lg transition_normal"> لیست سفارش ها</a>
+                        <a href="{{route('order.userOrders')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 max-lg:text-slate-500 hover:bg-white/5 hover:text-white rounded-lg transition_normal"> لیست سفارشات </a>
+                        <a href="{{route('order.list')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 max-lg:text-slate-500 hover:bg-white/5 hover:text-white rounded-lg transition_normal"> لیست سفارش ها</a>
                     </div>
                 </div>
 
 
                 <!-- =====  محصولات ===== -->
                 @can('access',['products'])
-                    <!-- <div class='element flex flex-col items-center gap-2 px-4 py-3 rounded-xl bg-[#1a1a20] shadow-sm hover:shadow-md transition-all mb-3'>
+                <!-- <div class='element flex flex-col items-center gap-2 px-4 py-3 rounded-xl bg-[#1a1a20] shadow-sm hover:shadow-md transition-all mb-3'>
                         <div class='flex w-full justify-between items-center text-center cursor-pointer'>
                             <div class='flex items-center gap-2 text-white text-base font-medium'>
                                 <svg class='section-icon fill-red-400' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -571,30 +576,43 @@
 
 
 
-                    <div class='element flex flex-col items-center gap-2'>
-                        <div class='flex w-full justify-between items-center px-4 py-3 text-center cursor-pointer hover:bg-white/5 hover:text-white transition_normal rounded-xl group'>
-                            <div class='flex items-center gap-2 text-[#cad5e2] text-sm font-medium group-hover:text-white transition_normal'>
-                                <svg viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="size-5 text-[#cad5e2] hover:bg-white/5 hover:text-white transition_normal rounded-xl transition_normal"> <title /> <g fill="none" fill-rule="evenodd" id="é¡µé¢-1" stroke="none" stroke-width="1"> <g id="å¯¼èˆªå›¾æ ‡" transform="translate(-325.000000, -80.000000)"> <g id="ç¼–ç»„" transform="translate(325.000000, 80.000000)"> <polygon fill="#FFFFFF" fill-opacity="0.01" fill-rule="nonzero" id="è·¯å¾„" points="24 0 0 0 0 24 24 24" /> <polygon id="è·¯å¾„" points="22 7 12 2 2 7 2 17 12 22 22 17" stroke="#cad5e2" stroke-linejoin="round" stroke-width="1.5" /> <line id="è·¯å¾„" stroke="#cad5e2" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" x1="2" x2="12" y1="7" y2="12" /> <line id="è·¯å¾„" stroke="#cad5e2" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" x1="12" x2="12" y1="22" y2="12" /> <line id="è·¯å¾„" stroke="#cad5e2" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" x1="22" x2="12" y1="7" y2="12" /> <line id="è·¯å¾„" stroke="#cad5e2" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" x1="17" x2="7" y1="4.5" y2="9.5" /> </g> </g> </g> </svg>
-                                <span>محصولات</span>
-                            </div>
-                            <svg class='size-4 fill-[#cad5e2] group-hover:fill-white transition_normal rotate-0' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
-                                <path d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z" />
+                <div class='element flex flex-col items-center gap-2'>
+                    <div class='flex w-full justify-between items-center px-4 py-3 text-center cursor-pointer hover:bg-white/5 hover:text-white transition_normal rounded-xl group'>
+                        <div class='flex items-center gap-2 text-[#cad5e2] max-lg:text-[#142033] text-sm font-medium group-hover:text-white transition_normal'>
+                            <svg viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="size-5 stroke-[#cad5e2] max-lg:stroke-[#142033] hover:bg-white/5 hover:text-white transition_normal">
+                                <title />
+                                <g fill="none" id="é¡µé¢-1" stroke-width="1">
+                                    <g id="å¯¼èˆªå›¾æ ‡" transform="translate(-325.000000, -80.000000)">
+                                        <g id="ç¼–ç»„" transform="translate(325.000000, 80.000000)">
+                                            <polygon id="è·¯å¾„" points="22 7 12 2 2 7 2 17 12 22 22 17" stroke-width="1.5" />
+                                            <line id="è·¯å¾„" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" x1="2" x2="12" y1="7" y2="12" />
+                                            <line id="è·¯å¾„" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" x1="12" x2="12" y1="22" y2="12" />
+                                            <line id="è·¯å¾„" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" x1="22" x2="12" y1="7" y2="12" />
+                                            <line id="è·¯å¾„" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" x1="17" x2="7" y1="4.5" y2="9.5" />
+                                        </g>
+                                    </g>
+                                </g>
                             </svg>
+                            <span>محصولات</span>
                         </div>
-                        <div class='w-full grid grid-cols-1 text-end max-h-0 overflow-hidden transition-all duration-500'>
-                            @can('access',['product_create'])
-                                <a href="{{route('product.create')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 hover:bg-white/5 hover:text-white rounded-lg transition_normal">ایجاد محصول جدید</a>
-                            @endcan
-                            @can('access',['product_list'])
-                                <a href="{{route('product.list')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 hover:bg-white/5 hover:text-white rounded-lg transition_normal">لیست محصولات</a>
-                            @endcan
-                        </div>
+                        <svg class='size-4 fill-[#cad5e2] max-lg:fill-[#142033] group-hover:fill-white transition_normal rotate-0' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                            <path d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z" />
+                        </svg>
                     </div>
+                    <div class='w-full grid grid-cols-1 text-end max-h-0 overflow-hidden transition-all duration-500'>
+                        @can('access',['product_create'])
+                        <a href="{{route('product.create')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 max-lg:text-slate-500 hover:bg-white/5 hover:text-white rounded-lg transition_normal">ایجاد محصول جدید</a>
+                        @endcan
+                        @can('access',['product_list'])
+                        <a href="{{route('product.list')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 max-lg:text-slate-500 hover:bg-white/5 hover:text-white rounded-lg transition_normal">لیست محصولات</a>
+                        @endcan
+                    </div>
+                </div>
                 @endcan
 
                 <!-- =====  کد تخفیف ===== -->
                 @can('access',['discuntCode'])
-                    <!-- <div class='element flex flex-col items-center gap-2 px-4 py-3 rounded-xl bg-[#1a1a20] shadow-sm hover:shadow-md transition-all mb-3'>
+                <!-- <div class='element flex flex-col items-center gap-2 px-4 py-3 rounded-xl bg-[#1a1a20] shadow-sm hover:shadow-md transition-all mb-3'>
                         <div class='flex w-full justify-between items-center text-center cursor-pointer'>
                             <div class='flex items-center gap-2 text-white text-base font-medium'>
                                 <svg class="w-5 h-5 text-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -629,27 +647,27 @@
                         </div>
                     </div> -->
 
-                    <div class='element flex flex-col items-center gap-2'>
-                        <div class='flex w-full justify-between items-center px-4 py-3 text-center cursor-pointer hover:bg-white/5 hover:text-white transition_normal rounded-xl group'>
-                            <div class='flex items-center gap-2 text-[#cad5e2] text-sm font-medium group-hover:text-white transition_normal'>
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="size-5 fill-[#cad5e2] hover:bg-white/5 hover:text-white transition_normal rounded-xl transition_normal">
-                                    <path d="M24 0C10.7 0 0 10.7 0 24S10.7 48 24 48H69.5c3.8 0 7.1 2.7 7.9 6.5l51.6 271c6.5 34 36.2 58.5 70.7 58.5H488c13.3 0 24-10.7 24-24s-10.7-24-24-24H199.7c-11.5 0-21.4-8.2-23.6-19.5L170.7 288H459.2c32.6 0 61.1-21.8 69.5-53.3l41-152.3C576.6 57 557.4 32 531.1 32h-411C111 12.8 91.6 0 69.5 0H24zM131.1 80H520.7L482.4 222.2c-2.8 10.5-12.3 17.8-23.2 17.8H161.6L131.1 80zM176 512a48 48 0 1 0 0-96 48 48 0 1 0 0 96zm336-48a48 48 0 1 0 -96 0 48 48 0 1 0 96 0z" />
-                                </svg>
-                                <span>کد تخفیف</span>
-                            </div>
-                            <svg class='size-4 fill-[#cad5e2] group-hover:fill-white transition_normal rotate-0' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
-                                <path d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z" />
+                <div class='element flex flex-col items-center gap-2'>
+                    <div class='flex w-full justify-between items-center px-4 py-3 text-center cursor-pointer hover:bg-white/5 hover:text-white transition_normal rounded-xl group'>
+                        <div class='flex items-center gap-2 text-[#cad5e2] max-lg:text-[#142033] text-sm font-medium group-hover:text-white transition_normal'>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="size-5 fill-[#cad5e2] max-lg:fill-[#142033] hover:bg-white/5 hover:text-white transition_normal">
+                                <path d="M24 0C10.7 0 0 10.7 0 24S10.7 48 24 48H69.5c3.8 0 7.1 2.7 7.9 6.5l51.6 271c6.5 34 36.2 58.5 70.7 58.5H488c13.3 0 24-10.7 24-24s-10.7-24-24-24H199.7c-11.5 0-21.4-8.2-23.6-19.5L170.7 288H459.2c32.6 0 61.1-21.8 69.5-53.3l41-152.3C576.6 57 557.4 32 531.1 32h-411C111 12.8 91.6 0 69.5 0H24zM131.1 80H520.7L482.4 222.2c-2.8 10.5-12.3 17.8-23.2 17.8H161.6L131.1 80zM176 512a48 48 0 1 0 0-96 48 48 0 1 0 0 96zm336-48a48 48 0 1 0 -96 0 48 48 0 1 0 96 0z" />
                             </svg>
+                            <span>کد تخفیف</span>
                         </div>
-                        <div class='w-full grid grid-cols-1 text-end max-h-0 overflow-hidden transition-all duration-500'>
-                            @can('access',['discuntCode_create'])
-                            <a href="{{route('discuntCode.create')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 hover:bg-white/5 hover:text-white rounded-lg transition_normal">ایجاد کد تخفیف جدید</a>
-                            @endcan
-                            @can('access',['products_list'])
-                            <a href="{{route('discuntCode.list')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 hover:bg-white/5 hover:text-white rounded-lg transition_normal">لیست کد تخفیف</a>
-                            @endcan
-                        </div>
+                        <svg class='size-4 fill-[#cad5e2] max-lg:fill-[#142033] group-hover:fill-white transition_normal rotate-0' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                            <path d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z" />
+                        </svg>
                     </div>
+                    <div class='w-full grid grid-cols-1 text-end max-h-0 overflow-hidden transition-all duration-500'>
+                        @can('access',['discuntCode_create'])
+                        <a href="{{route('discuntCode.create')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 max-lg:text-slate-500 hover:bg-white/5 hover:text-white rounded-lg transition_normal">ایجاد کد تخفیف جدید</a>
+                        @endcan
+                        @can('access',['products_list'])
+                        <a href="{{route('discuntCode.list')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 max-lg:text-slate-500 hover:bg-white/5 hover:text-white rounded-lg transition_normal">لیست کد تخفیف</a>
+                        @endcan
+                    </div>
+                </div>
                 @endcan
 
                 <!-- =====  دسته بندی ها ===== -->
@@ -688,8 +706,8 @@
 
                 <div class='element flex flex-col items-center gap-2'>
                     <div class='flex w-full justify-between items-center px-4 py-3 text-center cursor-pointer hover:bg-white/5 hover:text-white transition_normal rounded-xl group'>
-                        <div class='flex items-center gap-2 text-[#cad5e2] text-sm font-medium group-hover:text-white transition_normal'>
-                            <svg viewBox="0 0 24 24" class="size-5 fill-[#cad5e2] hover:bg-white/5 hover:text-white transition_normal rounded-xl transition_normal"> fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <div class='flex items-center gap-2 text-[#cad5e2] max-lg:text-[#142033] text-sm font-medium group-hover:text-white transition_normal'>
+                            <svg viewBox="0 0 24 24" class="size-5 fill-[#cad5e2] max-lg:fill-[#142033] hover:bg-white/5 hover:text-white transition_normal"> fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <rect x="3" y="3" width="8" height="8" rx="2"></rect>
                                 <rect x="13" y="3" width="8" height="5" rx="2"></rect>
                                 <rect x="13" y="10" width="8" height="11" rx="2"></rect>
@@ -697,16 +715,16 @@
                             </svg>
                             <span>دسته بندی ها</span>
                         </div>
-                        <svg class='size-4 fill-[#cad5e2] group-hover:fill-white transition_normal rotate-0' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                        <svg class='size-4 fill-[#cad5e2] max-lg:fill-[#142033] group-hover:fill-white transition_normal rotate-0' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
                             <path d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z" />
                         </svg>
                     </div>
                     <div class='w-full grid grid-cols-1 text-end max-h-0 overflow-hidden transition-all duration-500'>
                         @can('access',['category_create'])
-                        <a href="{{route('category.create')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 hover:bg-white/5 hover:text-white rounded-lg transition_normal">ایجاد دسته بندی جدید</a>
+                        <a href="{{route('category.create')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 max-lg:text-slate-500 hover:bg-white/5 hover:text-white rounded-lg transition_normal">ایجاد دسته بندی جدید</a>
                         @endcan
                         @can('access',['category_list'])
-                        <a href="{{route('category.list')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 hover:bg-white/5 hover:text-white rounded-lg transition_normal">لیست دسته بندی ها</a>
+                        <a href="{{route('category.list')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 max-lg:text-slate-500 hover:bg-white/5 hover:text-white rounded-lg transition_normal">لیست دسته بندی ها</a>
                         @endcan
                     </div>
                 </div>
@@ -717,23 +735,23 @@
 
                 <div class='element flex flex-col items-center gap-2'>
                     <div class='flex w-full justify-between items-center px-4 py-3 text-center cursor-pointer hover:bg-white/5 hover:text-white transition_normal rounded-xl group'>
-                        <div class='flex items-center gap-2 text-[#cad5e2] text-sm font-medium group-hover:text-white transition_normal'>
+                        <div class='flex items-center gap-2 text-[#cad5e2] max-lg:text-[#142033] text-sm font-medium group-hover:text-white transition_normal'>
 
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="size-5 fill-[#cad5e2] hover:bg-white/5 hover:text-white transition_normal rounded-xl transition_normal">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="size-5 fill-[#cad5e2] max-lg:fill-[#142033] hover:bg-white/5 hover:text-white transition_normal">
                                 <path d="M197.5 32c17 0 33.3 6.7 45.3 18.7l176 176c25 25 25 65.5 0 90.5L285.3 450.7c-25 25-65.5 25-90.5 0l-176-176C6.7 262.7 0 246.5 0 229.5V80C0 53.5 21.5 32 48 32H197.5zM48 229.5c0 4.2 1.7 8.3 4.7 11.3l176 176c6.2 6.2 16.4 6.2 22.6 0L384.8 283.3c6.2-6.2 6.2-16.4 0-22.6l-176-176c-3-3-7.1-4.7-11.3-4.7H48V229.5zM112 112a32 32 0 1 1 0 64 32 32 0 1 1 0-64z" />
                             </svg>
                             <span>برند</span>
                         </div>
-                        <svg class='size-4 fill-[#cad5e2] group-hover:fill-white transition_normal rotate-0' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                        <svg class='size-4 fill-[#cad5e2] max-lg:fill-[#142033] group-hover:fill-white transition_normal rotate-0' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
                             <path d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z" />
                         </svg>
                     </div>
                     <div class='w-full grid grid-cols-1 text-end max-h-0 overflow-hidden transition-all duration-500'>
                         @can('access',['brand_create'])
-                        <a href="{{route('brand.create')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 hover:bg-white/5 hover:text-white rounded-lg transition_normal">ایجاد برند جدید</a>
+                        <a href="{{route('brand.create')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 max-lg:text-slate-500 hover:bg-white/5 hover:text-white rounded-lg transition_normal">ایجاد برند جدید</a>
                         @endcan
                         @can('access',['brand_list'])
-                        <a href="{{route('brand.list')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 hover:bg-white/5 hover:text-white rounded-lg transition_normal">لیست برند</a>
+                        <a href="{{route('brand.list')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 max-lg:text-slate-500 hover:bg-white/5 hover:text-white rounded-lg transition_normal">لیست برند</a>
                         @endcan
                     </div>
                 </div>
@@ -744,14 +762,14 @@
 
                 <div class='element flex flex-col items-center gap-2'>
                     <div class='flex w-full justify-between items-center px-4 py-3 text-center cursor-pointer hover:bg-white/5 hover:text-white transition_normal rounded-xl group'>
-                        <div class='flex items-center gap-2 text-[#cad5e2] text-sm font-medium group-hover:text-white transition_normal'>
+                        <div class='flex items-center gap-2 text-[#cad5e2] max-lg:text-[#142033] text-sm font-medium group-hover:text-white transition_normal'>
 
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="size-5 fill-[#cad5e2] hover:bg-white/5 hover:text-white transition_normal rounded-xl transition_normal">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="size-5 fill-[#cad5e2] max-lg:fill-[#142033] hover:bg-white/5 hover:text-white transition_normal">
                                 <path d="M256 0c17 0 33.6 1.7 49.8 4.8c7.9 1.5 21.8 6.1 29.4 20.1c2 3.7 3.6 7.6 4.6 11.8l9.3 38.5C350.5 81 360.3 86.7 366 85l38-11.2c4-1.2 8.1-1.8 12.2-1.9c16.1-.5 27 9.4 32.3 15.4c22.1 25.1 39.1 54.6 49.9 86.3c2.6 7.6 5.6 21.8-2.7 35.4c-2.2 3.6-4.9 7-8 10L459 246.3c-4.2 4-4.2 15.5 0 19.5l28.7 27.3c3.1 3 5.8 6.4 8 10c8.2 13.6 5.2 27.8 2.7 35.4c-10.8 31.7-27.8 61.1-49.9 86.3c-5.3 6-16.3 15.9-32.3 15.4c-4.1-.1-8.2-.8-12.2-1.9L366 427c-5.7-1.7-15.5 4-16.9 9.8l-9.3 38.5c-1 4.2-2.6 8.2-4.6 11.8c-7.7 14-21.6 18.5-29.4 20.1C289.6 510.3 273 512 256 512s-33.6-1.7-49.8-4.8c-7.9-1.5-21.8-6.1-29.4-20.1c-2-3.7-3.6-7.6-4.6-11.8l-9.3-38.5c-1.4-5.8-11.2-11.5-16.9-9.8l-38 11.2c-4 1.2-8.1 1.8-12.2 1.9c-16.1 .5-27-9.4-32.3-15.4c-22-25.1-39.1-54.6-49.9-86.3c-2.6-7.6-5.6-21.8 2.7-35.4c2.2-3.6 4.9-7 8-10L53 265.7c4.2-4 4.2-15.5 0-19.5L24.2 218.9c-3.1-3-5.8-6.4-8-10C8 195.3 11 181.1 13.6 173.6c10.8-31.7 27.8-61.1 49.9-86.3c5.3-6 16.3-15.9 32.3-15.4c4.1 .1 8.2 .8 12.2 1.9L146 85c5.7 1.7 15.5-4 16.9-9.8l9.3-38.5c1-4.2 2.6-8.2 4.6-11.8c7.7-14 21.6-18.5 29.4-20.1C222.4 1.7 239 0 256 0zM218.1 51.4l-8.5 35.1c-7.8 32.3-45.3 53.9-77.2 44.6L97.9 120.9c-16.5 19.3-29.5 41.7-38 65.7l26.2 24.9c24 22.8 24 66.2 0 89L59.9 325.4c8.5 24 21.5 46.4 38 65.7l34.6-10.2c31.8-9.4 69.4 12.3 77.2 44.6l8.5 35.1c24.6 4.5 51.3 4.5 75.9 0l8.5-35.1c7.8-32.3 45.3-53.9 77.2-44.6l34.6 10.2c16.5-19.3 29.5-41.7 38-65.7l-26.2-24.9c-24-22.8-24-66.2 0-89l26.2-24.9c-8.5-24-21.5-46.4-38-65.7l-34.6 10.2c-31.8 9.4-69.4-12.3-77.2-44.6l-8.5-35.1c-24.6-4.5-51.3-4.5-75.9 0zM208 256a48 48 0 1 0 96 0 48 48 0 1 0 -96 0zm48 96a96 96 0 1 1 0-192 96 96 0 1 1 0 192z" />
                             </svg>
                             <span>تنظیمات</span>
                         </div>
-                        <svg class='size-4 fill-[#cad5e2] group-hover:fill-white transition_normal rotate-0' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                        <svg class='size-4 fill-[#cad5e2] max-lg:fill-[#142033] group-hover:fill-white transition_normal rotate-0' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
                             <path d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z" />
                         </svg>
                     </div>
@@ -759,15 +777,15 @@
                         @can('access',['logo'])
                         <div class='element flex flex-col items-center gap-2 pr-5'>
                             <div class='flex w-full justify-between items-center px-4 py-3 text-center cursor-pointer hover:bg-white/5 hover:text-white transition_normal rounded-xl group'>
-                                <div class='flex items-center gap-2 text-[#cad5e2] text-sm font-medium group-hover:text-white transition_normal'>
+                                <div class='flex items-center gap-2 text-[#cad5e2] max-lg:text-[#142033] text-sm font-medium group-hover:text-white transition_normal'>
                                     <span>لوگو</span>
                                 </div>
-                                <svg class='size-4 fill-[#cad5e2] group-hover:fill-white transition_normal rotate-0' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                                <svg class='size-4 fill-[#cad5e2] max-lg:fill-[#142033] group-hover:fill-white transition_normal rotate-0' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
                                     <path d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z" />
                                 </svg>
                             </div>
                             <div class='w-full grid grid-cols-1 text-end max-h-0 overflow-hidden transition-all duration-500'>
-                                <a href="{{route('logo.create')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 hover:bg-white/5 hover:text-white rounded-lg transition_normal">تغییر لوگو</a>
+                                <a href="{{route('logo.create')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 max-lg:text-slate-500 hover:bg-white/5 hover:text-white rounded-lg transition_normal">تغییر لوگو</a>
                             </div>
                         </div>
                         @endcan
@@ -775,19 +793,19 @@
                         @can('access',['hero_create'])
                         <div class='element flex flex-col items-center gap-2 pr-5'>
                             <div class='flex w-full justify-between items-center px-4 py-3 text-center cursor-pointer hover:bg-white/5 hover:text-white transition_normal rounded-xl group'>
-                                <div class='flex items-center gap-2 text-[#cad5e2] text-sm font-medium group-hover:text-white transition_normal'>
+                                <div class='flex items-center gap-2 text-[#cad5e2] max-lg:text-[#142033] text-sm font-medium group-hover:text-white transition_normal'>
                                     <span>هیرو</span>
                                 </div>
-                                <svg class='size-4 fill-[#cad5e2] group-hover:fill-white transition_normal rotate-0' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                                <svg class='size-4 fill-[#cad5e2] max-lg:fill-[#142033] group-hover:fill-white transition_normal rotate-0' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
                                     <path d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z" />
                                 </svg>
                             </div>
                             <div class='w-full grid grid-cols-1 text-end max-h-0 overflow-hidden transition-all duration-500'>
                                 @can('access',['hero_create'])
-                                <a href="{{route('hero.create')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 hover:bg-white/5 hover:text-white rounded-lg transition_normal">ایجاد هیرو</a>
+                                <a href="{{route('hero.create')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 max-lg:text-slate-500 hover:bg-white/5 hover:text-white rounded-lg transition_normal">ایجاد هیرو</a>
                                 @endcan
                                 @can('access',['hero_list'])
-                                <a href="{{route('hero.list')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 hover:bg-white/5 hover:text-white rounded-lg transition_normal">لیست هیرو</a>
+                                <a href="{{route('hero.list')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 max-lg:text-slate-500 hover:bg-white/5 hover:text-white rounded-lg transition_normal">لیست هیرو</a>
                                 @endcan
                             </div>
                         </div>
@@ -796,19 +814,19 @@
                         @can('access',['supportInfo_create'])
                         <div class='element flex flex-col items-center gap-2 pr-5'>
                             <div class='flex w-full justify-between items-center px-4 py-3 text-center cursor-pointer hover:bg-white/5 hover:text-white transition_normal rounded-xl group'>
-                                <div class='flex items-center gap-2 text-[#cad5e2] text-sm font-medium group-hover:text-white transition_normal'>
+                                <div class='flex items-center gap-2 text-[#cad5e2] max-lg:text-[#142033] text-sm font-medium group-hover:text-white transition_normal'>
                                     <span>اطلاعات پشتیبان</span>
                                 </div>
-                                <svg class='size-4 fill-[#cad5e2] group-hover:fill-white transition_normal rotate-0' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                                <svg class='size-4 fill-[#cad5e2] max-lg:fill-[#142033] group-hover:fill-white transition_normal rotate-0' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
                                     <path d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z" />
                                 </svg>
                             </div>
                             <div class='w-full grid grid-cols-1 text-end max-h-0 overflow-hidden transition-all duration-500'>
                                 @can('access',['supportInfo_create'])
-                                <a href="{{route('support_information.list')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 hover:bg-white/5 hover:text-white rounded-lg transition_normal">ایجاد اطلاعات</a>
+                                <a href="{{route('support_information.list')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 max-lg:text-slate-500 hover:bg-white/5 hover:text-white rounded-lg transition_normal">ایجاد اطلاعات</a>
                                 @endcan
                                 @can('access',['supportInfo_list'])
-                                <a href="{{route('support_information.list')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 hover:bg-white/5 hover:text-white rounded-lg transition_normal">لیست اطلاعات</a>
+                                <a href="{{route('support_information.list')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 max-lg:text-slate-500 hover:bg-white/5 hover:text-white rounded-lg transition_normal">لیست اطلاعات</a>
                                 @endcan
                             </div>
                         </div>
@@ -817,15 +835,15 @@
                         @can('access',['advertisment_create'])
                         <div class='element flex flex-col items-center gap-2 pr-5'>
                             <div class='flex w-full justify-between items-center px-4 py-3 text-center cursor-pointer hover:bg-white/5 hover:text-white transition_normal rounded-xl group'>
-                                <div class='flex items-center gap-2 text-[#cad5e2] text-sm font-medium group-hover:text-white transition_normal'>
+                                <div class='flex items-center gap-2 text-[#cad5e2] max-lg:text-[#142033] text-sm font-medium group-hover:text-white transition_normal'>
                                     <span>تبلیغات</span>
                                 </div>
-                                <svg class='size-4 fill-[#cad5e2] group-hover:fill-white transition_normal rotate-0' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                                <svg class='size-4 fill-[#cad5e2] max-lg:fill-[#142033] group-hover:fill-white transition_normal rotate-0' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
                                     <path d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z" />
                                 </svg>
                             </div>
                             <div class='w-full grid grid-cols-1 text-end max-h-0 overflow-hidden transition-all duration-500'>
-                                <a href="{{route('advertisement.create')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 hover:bg-white/5 hover:text-white rounded-lg transition_normal">ثبت تبلیغ</a>
+                                <a href="{{route('advertisement.create')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 max-lg:text-slate-500 hover:bg-white/5 hover:text-white rounded-lg transition_normal">ثبت تبلیغ</a>
                             </div>
                         </div>
                         @endcan
@@ -833,15 +851,15 @@
                         @can('access',['product_label'])
                         <div class='element flex flex-col items-center gap-2 pr-5'>
                             <div class='flex w-full justify-between items-center px-4 py-3 text-center cursor-pointer hover:bg-white/5 hover:text-white transition_normal rounded-xl group'>
-                                <div class='flex items-center gap-2 text-[#cad5e2] text-sm font-medium group-hover:text-white transition_normal'>
+                                <div class='flex items-center gap-2 text-[#cad5e2] max-lg:text-[#142033] text-sm font-medium group-hover:text-white transition_normal'>
                                     <span>محصولات چند حالتی </span>
                                 </div>
-                                <svg class='size-4 fill-[#cad5e2] group-hover:fill-white transition_normal rotate-0' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                                <svg class='size-4 fill-[#cad5e2] max-lg:fill-[#142033] group-hover:fill-white transition_normal rotate-0' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
                                     <path d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z" />
                                 </svg>
                             </div>
                             <div class='w-full grid grid-cols-1 text-end max-h-0 overflow-hidden transition-all duration-500'>
-                                <a href="{{route('product_label.create')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 hover:bg-white/5 hover:text-white rounded-lg transition_normal">ثبت محصولات</a>
+                                <a href="{{route('product_label.create')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 max-lg:text-slate-500 hover:bg-white/5 hover:text-white rounded-lg transition_normal">ثبت محصولات</a>
                             </div>
                         </div>
                         @endcan
@@ -849,19 +867,19 @@
                         @can('access',['staticUser_create'])
                         <div class='element flex flex-col items-center gap-2 pr-5'>
                             <div class='flex w-full justify-between items-center px-4 py-3 text-center cursor-pointer hover:bg-white/5 hover:text-white transition_normal rounded-xl group'>
-                                <div class='flex items-center gap-2 text-[#cad5e2] text-sm font-medium group-hover:text-white transition_normal'>
+                                <div class='flex items-center gap-2 text-[#cad5e2] max-lg:text-[#142033] text-sm font-medium group-hover:text-white transition_normal'>
                                     <span>نظرات دستی</span>
                                 </div>
-                                <svg class='size-4 fill-[#cad5e2] group-hover:fill-white transition_normal rotate-0' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                                <svg class='size-4 fill-[#cad5e2] max-lg:fill-[#142033] group-hover:fill-white transition_normal rotate-0' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
                                     <path d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z" />
                                 </svg>
                             </div>
                             <div class='w-full grid grid-cols-1 text-end max-h-0 overflow-hidden transition-all duration-500'>
                                 @can('access',['staticUser_create'])
-                                <a href="{{route('staticUser.create')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 hover:bg-white/5 hover:text-white rounded-lg transition_normal">ثبت نظر</a>
+                                <a href="{{route('staticUser.create')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 max-lg:text-slate-500 hover:bg-white/5 hover:text-white rounded-lg transition_normal">ثبت نظر</a>
                                 @endcan
                                 @can('access',['staticUser_list'])
-                                <a href="{{route('staticUser.list')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 hover:bg-white/5 hover:text-white rounded-lg transition_normal">لیست نظر</a>
+                                <a href="{{route('staticUser.list')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 max-lg:text-slate-500 hover:bg-white/5 hover:text-white rounded-lg transition_normal">لیست نظر</a>
                                 @endcan
                             </div>
                         </div>
@@ -870,15 +888,15 @@
                         @can('access',['banner'])
                         <div class='element flex flex-col items-center gap-2 pr-5'>
                             <div class='flex w-full justify-between items-center px-4 py-3 text-center cursor-pointer hover:bg-white/5 hover:text-white transition_normal rounded-xl group'>
-                                <div class='flex items-center gap-2 text-[#cad5e2] text-sm font-medium group-hover:text-white transition_normal'>
+                                <div class='flex items-center gap-2 text-[#cad5e2] max-lg:text-[#142033] text-sm font-medium group-hover:text-white transition_normal'>
                                     <span>بنر</span>
                                 </div>
-                                <svg class='size-4 fill-[#cad5e2] group-hover:fill-white transition_normal rotate-0' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                                <svg class='size-4 fill-[#cad5e2] max-lg:fill-[#142033] group-hover:fill-white transition_normal rotate-0' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
                                     <path d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z" />
                                 </svg>
                             </div>
                             <div class='w-full grid grid-cols-1 text-end max-h-0 overflow-hidden transition-all duration-500'>
-                                <a href="{{route('advertisement.create')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 hover:bg-white/5 hover:text-white rounded-lg transition_normal">ثبت بنر</a>
+                                <a href="{{route('advertisement.create')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 max-lg:text-slate-500 hover:bg-white/5 hover:text-white rounded-lg transition_normal">ثبت بنر</a>
                             </div>
                         </div>
                         @endcan
@@ -888,7 +906,7 @@
 
                 <!-- =====  کاربر ===== -->
                 @can('access',['users'])
-                    <!-- <div class='element flex flex-col items-center gap-2 px-4 py-3 rounded-xl bg-[#1a1a20] shadow-sm hover:shadow-md transition-all mb-3'>
+                <!-- <div class='element flex flex-col items-center gap-2 px-4 py-3 rounded-xl bg-[#1a1a20] shadow-sm hover:shadow-md transition-all mb-3'>
                         <div class='flex w-full justify-between items-center text-center cursor-pointer'>
                             <div class='flex items-center gap-2 text-white text-base font-medium'>
                                 <svg class='section-icon w-7' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="#059669">
@@ -940,36 +958,36 @@
                         </div>
                     </div> -->
 
-                    <div class='element flex flex-col items-center gap-2'>
-                        <div class='flex w-full justify-between items-center px-4 py-3 text-center cursor-pointer hover:bg-white/5 hover:text-white transition_normal rounded-xl group'>
-                            <div class='flex items-center gap-2 text-[#cad5e2] text-sm font-medium group-hover:text-white transition_normal'>
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="size-5 fill-[#cad5e2] hover:bg-white/5 hover:text-white transition_normal rounded-xl transition_normal">
-                                    <path d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM49.3 464H398.7c-8.9-63.3-63.3-112-129-112H178.3c-65.7 0-120.1 48.7-129 112zM0 482.3C0 383.8 79.8 304 178.3 304h91.4C368.2 304 448 383.8 448 482.3c0 16.4-13.3 29.7-29.7 29.7H29.7C13.3 512 0 498.7 0 482.3z" />
-                                </svg>
-                                <span>کاربر</span>
-                            </div>
-                            <svg class='size-4 fill-[#cad5e2] group-hover:fill-white transition_normal rotate-0' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
-                                <path d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z" />
+                <div class='element flex flex-col items-center gap-2'>
+                    <div class='flex w-full justify-between items-center px-4 py-3 text-center cursor-pointer hover:bg-white/5 hover:text-white transition_normal rounded-xl group'>
+                        <div class='flex items-center gap-2 text-[#cad5e2] max-lg:text-[#142033] text-sm font-medium group-hover:text-white transition_normal'>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="size-5 fill-[#cad5e2] max-lg:fill-[#142033] hover:bg-white/5 hover:text-white transition_normal">
+                                <path d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM49.3 464H398.7c-8.9-63.3-63.3-112-129-112H178.3c-65.7 0-120.1 48.7-129 112zM0 482.3C0 383.8 79.8 304 178.3 304h91.4C368.2 304 448 383.8 448 482.3c0 16.4-13.3 29.7-29.7 29.7H29.7C13.3 512 0 498.7 0 482.3z" />
                             </svg>
+                            <span>کاربر</span>
                         </div>
-                        <div class='w-full grid grid-cols-1 text-end max-h-0 overflow-hidden transition-all duration-500'>
-                            @can('access',['user_create'])
-                            <a href="{{route('user.create')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 hover:bg-white/5 hover:text-white rounded-lg transition_normal">ایجا کاربر جدید</a>
-                            @endcan
-                            @can('access',['user_list'])
-                            <a href="{{route('user.list')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 hover:bg-white/5 hover:text-white rounded-lg transition_normal">لیست کاربر</a>
-                            @endcan
-                            @can('access',['roles'])
-                                <span class="w-full text-[#cad5e2] text-sm text-start px-4 py-3">نقش</span>
-                                @can('access',['role_create'])
-                                    <a href="{{route('role.create')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 hover:bg-white/5 hover:text-white rounded-lg transition_normal">ایجاد نقش</a>
-                                @endcan
-                                @can('access',['role_list'])
-                                    <a href="{{route('role.list')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 hover:bg-white/5 hover:text-white rounded-lg transition_normal">لیست نقش</a>
-                                @endcan
-                            @endcan
-                        </div>
+                        <svg class='size-4 fill-[#cad5e2] max-lg:fill-[#142033] group-hover:fill-white transition_normal rotate-0' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                            <path d="M241 337c-9.4 9.4-24.6 9.4-33.9 0L47 177c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l143 143L367 143c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9L241 337z" />
+                        </svg>
                     </div>
+                    <div class='w-full grid grid-cols-1 text-end max-h-0 overflow-hidden transition-all duration-500'>
+                        @can('access',['user_create'])
+                        <a href="{{route('user.create')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 max-lg:text-slate-500 hover:bg-white/5 hover:text-white rounded-lg transition_normal">ایجا کاربر جدید</a>
+                        @endcan
+                        @can('access',['user_list'])
+                        <a href="{{route('user.list')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 max-lg:text-slate-500 hover:bg-white/5 hover:text-white rounded-lg transition_normal">لیست کاربر</a>
+                        @endcan
+                        @can('access',['roles'])
+                        <span class="w-full text-[#cad5e2] max-lg:text-[#142033] text-sm text-start px-4 py-3">نقش</span>
+                        @can('access',['role_create'])
+                        <a href="{{route('role.create')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 max-lg:text-slate-500 hover:bg-white/5 hover:text-white rounded-lg transition_normal">ایجاد نقش</a>
+                        @endcan
+                        @can('access',['role_list'])
+                        <a href="{{route('role.list')}}" class="font-medium pr-9 w-12/12 justify-start flex py-2 text-xs text-slate-400 max-lg:text-slate-500 hover:bg-white/5 hover:text-white rounded-lg transition_normal">لیست نقش</a>
+                        @endcan
+                        @endcan
+                    </div>
+                </div>
                 @endcan
 
                 <!-- ===== دکمه خروج ===== -->
@@ -998,36 +1016,32 @@
                     <div class="min-h-[78px] flex items-center justify-between gap-4">
 
 
-                        <div class="flex items-center gap-3 lg:gap-9 shrink-0">
+                        <button type="button" onclick="menuSidebar('open')" id="menuBlockliet" aria-label="باز کردن منو" class="lg:hidden size-10 rounded-xl flex flex-col items-center justify-center gap-[5px] border border-slate-200 bg-white hover:border-(--primary_color) hover:bg-orange-50 transition-all duration-200">
+                            <span class="w-[19px] h-[2px] rounded-full bg-[#142033]
+                                                         transition-all duration-300"></span>
+                            <span class="w-[19px] h-[2px] rounded-full bg-[#142033]
+                                                         transition-all duration-300"></span>
+                            <span class="w-[19px] h-[2px] rounded-full bg-[#142033]
+                                                         transition-all duration-300"></span>
+                        </button>
 
-
-                            <button type="button" onclick="toggleSidebar()" id="menuBlockliet" aria-label="باز کردن منو" class="lg:hidden size-10 rounded-xl flex flex-col
-                           items-center justify-center gap-[5px]
-                           border border-slate-200 bg-white
-                           hover:border-(--primary_color) hover:bg-orange-50
-                           transition-all duration-200">
-                                <span class="w-[19px] h-[2px] rounded-full bg-[#142033]
-                                 transition-all duration-300"></span>
-                                <span class="w-[19px] h-[2px] rounded-full bg-[#142033]
-                                 transition-all duration-300"></span>
-                                <span class="w-[19px] h-[2px] rounded-full bg-[#142033]
-                                 transition-all duration-300"></span>
-                            </button>
+                        <!-- <div class="w-full flex items-center lg:justify-between gap-3 lg:gap-9 shrink-0"> -->
 
 
 
 
 
 
-                            <nav class="hidden lg:flex items-center gap-7">
 
-                                <a href="{{url('/')}}" class="relative py-3 text-sm font-bold transition-colors
+                        <!-- <nav class="hidden lg:flex items-center gap-7"> -->
+
+                        <!-- <a href="{{url('/')}}" class="relative py-3 text-sm font-bold transition-colors
                         text-[#142033] hover:text-(--primary_color)">
 
                                     خانه
 
-                                </a>
-
+                                </a> -->
+                        <!-- 
                                 <a href="" class="py-3 text-sm font-medium transition-colors
                         text-slate-600 hover:text-(--primary_color)">
                                     درباره ما
@@ -1036,11 +1050,11 @@
                                 <a href="" class="py-3 text-sm font-medium transition-colors
                         text-slate-600 hover:text-(--primary_color)">
                                     ارتباط با ما
-                                </a>
+                                </a> -->
 
-                            </nav>
+                        <!-- </nav> -->
 
-                        </div>
+                        <!-- </div> -->
 
                         <a href="{{url('/')}}" class="flex lg:hidden items-center shrink-0 pr-10">
                             <img src="{{asset('assets/img/logo/IMG_20260730_170917_821.jpg')}}" alt="وفادارطب" class="w-[85px] sm:w-[120px] max-h-[55px] object-contain">
@@ -1048,25 +1062,18 @@
 
                         <form action="https://rinso.ir/search" method="GET" dir="rtl" class="hidden md:flex flex-1 max-w-[420px] mx-4">
 
-                            <div class="group w-full h-[46px] flex items-center gap-3
-                    px-4 rounded-2xl bg-slate-50
-                    border border-slate-100
-                    hover:border-slate-200
-                    focus-within:bg-white
-                    focus-within:border-(--primary_color)
-                    focus-within:shadow-[0_0_0_4px_rgb(16 224 120 / 8%)]
-                    transition-all duration-200">
+                            <div class="group w-full h-[46px] flex items-center gap-3 px-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-slate-200 focus-within:bg-white focus-within:border-(--primary_color) focus-within:shadow-[0_0_0_4px_rgb(16 224 120 / 8%)] transition-all duration-200">
 
-                                <svg viewBox="0 0 24 24" class="size-5 shrink-0 text-slate-400 group-focus-within:text-(--primary_color)" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                                <svg viewBox="0 0 24 24" class="sm:size-5 size-4 shrink-0 text-slate-400 max-lg:text-slate-500 group-focus-within:text-(--primary_color)" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
                                     <circle cx="11" cy="11" r="7"></circle>
                                     <path d="m16 16 4 4"></path>
                                 </svg>
 
                                 <input type="text" name="search" dir="rtl" value="" placeholder="دنبال چه چیزی می‌گردی؟" class="w-full min-w-0 bg-transparent outline-none
-                            text-sm text-[#142033]
-                            placeholder:text-slate-400">
+                            xl:text-sm text-xs text-[#142033]
+                            placeholder:text-slate-400 max-lg:text-slate-500">
 
-                                <button type="submit" class="text-xs font-bold text-(--primary_color)
+                                <button type="submit" class="xl:text-xs text-[10px] font-bold text-(--primary_color)
                             hover:text-[#142033] transition-colors shrink-0">
                                     جستجو
                                 </button>
@@ -1112,12 +1119,12 @@
                                         <span class="block text-xs font-bold text-[#142033]">
                                             {{Auth::user()->name}} {{Auth::user()->family}}
                                         </span>
-                                        <span class="block text-[10px] text-slate-400 mt-1">
+                                        <span class="block text-[10px] text-slate-400 max-lg:text-slate-500 mt-1">
                                             {{Auth::user()->roles[0]->fa_title}}
                                         </span>
                                     </div>
 
-                                    <svg viewBox="0 0 24 24" class="hidden sm:block size-4 text-slate-400
+                                    <svg viewBox="0 0 24 24" class="hidden sm:block size-4 text-slate-400 max-lg:text-slate-500
                                     transition-transform duration-200
                                     group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="1.8">
                                         <path d="m7 10 5 5 5-5"></path>
@@ -1135,7 +1142,7 @@
                                             <p class="text-sm font-bold text-[#142033]">
                                                 {{Auth::user()->name}} {{Auth::user()->family}}
                                             </p>
-                                            <p class="text-xs text-slate-400 mt-1">
+                                            <p class="text-xs text-slate-400 max-lg:text-slate-500 mt-1">
                                                 خوش آمدی!
                                             </p>
                                         </div>
@@ -1230,7 +1237,7 @@
                                         جستجو در رینسو
                                     </h3>
 
-                                    <p class="text-xs text-slate-400 mt-1">
+                                    <p class="text-xs text-slate-400 max-lg:text-slate-500 mt-1">
                                         سریع‌تر به چیزی که می‌خوای برس
                                     </p>
                                 </div>
@@ -1255,7 +1262,7 @@
 
                                     <input type="text" name="search" dir="rtl" value="" placeholder="عبارت مورد نظرت رو بنویس..." class="w-full min-w-0 p-2 bg-transparent
                                 outline-none text-sm text-[#142033]
-                                placeholder:text-slate-400">
+                                placeholder:text-slate-400 max-lg:text-slate-500">
 
                                     <button type="submit" class="shrink-0 px-5 py-3 rounded-xl
                                 bg-(--primary_color) text-white
@@ -1277,7 +1284,7 @@
 
             <!-- ===== محتوای داشبورد ===== -->
             <div class="p-3 lg:p-8">
-                                <div class="fixed right-1/2 translate-x-1/2 text-center lg:text-start text-xs lg:text-sm lg:translate-x-0 top-4 z-110000 flex items-center gap-3 rounded-xl border border-[#e8dce1] bg-white px-5 py-4 font-bold text-[#ff005d] shadow-xl lg:right-8 lg:top-8 transition-all duration-300 invisible opacity-0" id="message"></div>
+                <div class="fixed right-1/2 translate-x-1/2 text-center lg:text-start text-xs lg:text-sm lg:translate-x-0 top-4 z-110000 flex items-center gap-3 rounded-xl border border-[#e8dce1] bg-white px-5 py-4 font-bold text-[#ff005d] shadow-xl lg:right-8 lg:top-8 transition-all duration-300 invisible opacity-0" id="message"></div>
                 @yield('content')
             </div>
 
@@ -1291,7 +1298,7 @@
 
         </main>
 
-       
+
         <div class=" w-full felx justify-center items-center lg:hidden fixed bottom-0 right-0 z-5">
 
             <div class="w-full relative h-[70px] bg-white rounded-[24px]
@@ -1308,7 +1315,7 @@
                     </svg>
 
                     <span class="text-[10px] font-bold
-                    text-slate-400">
+                    text-slate-400 max-lg:text-slate-500">
                         خانه
                     </span>
                 </a>
@@ -1322,7 +1329,7 @@
                         <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"></path>
                     </svg>
 
-                    <span class="text-[10px] font-medium text-slate-400">
+                    <span class="text-[10px] font-medium text-slate-400 max-lg:text-slate-500">
                         علاقه‌مندی
                     </span>
                 </div>
@@ -1369,7 +1376,7 @@
                         <path d="M9 8h6M9 12h6M9 16h3"></path>
                     </svg>
 
-                    <span class="text-[10px] font-medium text-slate-400">
+                    <span class="text-[10px] font-medium text-slate-400 max-lg:text-slate-500">
                         سفارشات
                     </span>
                 </div>
@@ -1404,44 +1411,61 @@
         // =====================================
         // 1. منو موبایل
         // =====================================
-        function toggleSidebar() {
-            const sidebar = document.getElementById('sidebar');
-            const overlay = document.getElementById('overlay');
-            sidebar.classList.toggle('max-lg:translate-x-full');
-            // overlay?.classList.toggle('active');
-        }
+        // function toggleSidebar() {
+        //     const sidebar = document.getElementById('sidebar');
+        //     const overlay = document.getElementById('overlay');
+        //     sidebar.classList.toggle('max-lg:translate-x-full');
+        //     // overlay?.classList.toggle('active');
+        // }
 
-        function closeSidebar() {
-            const sidebar = document.getElementById('sidebar');
-            const overlay = document.getElementById('overlay');
-            sidebar?.classList.remove('open');
-            overlay?.classList.remove('active');
-        }
+        // function closeSidebar() {
+        //     const sidebar = document.getElementById('sidebar');
+        //     const overlay = document.getElementById('overlay');
+        //     sidebar?.classList.remove('open');
+        //     overlay?.classList.remove('active');
+        // }
 
         // =====================================
         // 2. اکتیو کردن منو
         // =====================================
-        document.querySelectorAll('.sidebar-link').forEach(link => {
-            link.addEventListener('click', function(e) {
-                if (!this.getAttribute('href') || this.getAttribute('href') === '#') {
-                    e.preventDefault();
-                }
-                document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
-                this.classList.add('active');
-                if (window.innerWidth < 1024) {
-                    closeSidebar();
-                }
-            });
-        });
+        // document.querySelectorAll('.sidebar-link').forEach(link => {
+        //     link.addEventListener('click', function(e) {
+        //         if (!this.getAttribute('href') || this.getAttribute('href') === '#') {
+        //             e.preventDefault();
+        //         }
+        //         document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+        //         this.classList.add('active');
+        //         if (window.innerWidth < 1024) {
+        //             closeSidebar();
+        //         }
+        //     });
+        // });
 
         // =====================================
         // 3. ریسایز
         // =====================================
-        window.addEventListener('resize', () => {
-            if (window.innerWidth >= 1024) {
-                closeSidebar();
+        // window.addEventListener('resize', () => {
+        //     if (window.innerWidth >= 1024) {
+        //         closeSidebar();
+        //     }
+        // });
+
+
+        let sidebar_close = document.getElementById('sidebar_close')
+        let sidebar = document.getElementById('sidebar')
+
+        function menuSidebar(state) {
+            if (state == 'open') {
+                sidebar.classList.remove('max-lg:translate-x-full')
+                sidebar_close.classList.remove('invisible')
+                sidebar_close.classList.remove('opacity-0')
             }
-        });
+            if (state == 'close') {
+                sidebar.classList.add('max-lg:translate-x-full')
+                sidebar_close.classList.add('invisible')
+                sidebar_close.classList.add('opacity-0')
+            }
+        }
 
         let element = document.querySelectorAll('.element');
         element.forEach((el) => {
