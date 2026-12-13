@@ -1887,15 +1887,14 @@
         //     })
         // }
         function chnageProducts(cat_id) {
-
             $.ajax({
                 url: "{{ url('category/get/category/products') }}/" + cat_id,
-                type: "GET",
+                type: "get",
                 dataType: "json",
-
+                
                 success: function (datas) {
-                    console.log(datas);
-
+                    
+              
                     category_products_list.innerHTML = '';
 
                     if (!Array.isArray(datas) || datas.length === 0) {
@@ -1959,9 +1958,7 @@
                         const product = document.createElement('div');
 
                         // نکته: استفاده از className به جای classList
-                        product.className = `
-                            xl:min-w-19/100 xl:max-w-19/100 lg:min-w-24/100 lg:max-w-24/100 sm:min-w-33/100 sm:max-w-33/100 min-[450px]:min-w-49/100 min-[450px]:max-w-49/100 min-w-full max-w-full xl:h-95 lg:h-90 sm:h-85 h-80 relative group  flex flex-col gap-1 shadow-[0_0_10px_3px] shadow-gray-200 rounded-xl bg-white p-0.5 
-                        `;
+                        product.className = 'xl:min-w-19/100 xl:max-w-19/100 lg:min-w-24/100 lg:max-w-24/100 sm:min-w-33/100 sm:max-w-33/100 min-[450px]:min-w-49/100 min-[450px]:max-w-49/100 min-w-full max-w-full xl:h-95 lg:h-90 sm:h-85 h-80 relative group  flex flex-col gap-1 shadow-[0_0_10px_3px] shadow-gray-200 rounded-xl bg-white p-0.5 ';
 
                         product.setAttribute(
                             'onclick',
@@ -2083,7 +2080,7 @@
                 error: function (xhr) {
                     console.log(
                         'خطا در دریافت محصولات دسته‌بندی:',
-                        xhr.responseJSON ?? xhr.responseText
+                        
                     );
                 }
             });

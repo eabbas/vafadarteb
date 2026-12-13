@@ -40,13 +40,13 @@ class UserController extends Controller
     }
     public function store(Request $request){
         // dd($request->all());
-        $comments=staticUser::all();
-        $support_informations=support_information::all();
-        $logo = headerSetting::first();
-        $banner = banner::first();
-        $hero = hero::first();
-        $product_label = product_labels::first();
-        $advertisement = advertisement::first();
+        // $comments=staticUser::all();
+        // $support_informations=support_information::all();
+        // $logo = headerSetting::first();
+        // $banner = banner::first();
+        // $hero = hero::first();
+        // $product_label = product_labels::first();
+        // $advertisement = advertisement::first();
 
         $phone_code=phone_code::where('phoneNumber',$request->phoneNumber)->first();
         if($phone_code->code!=$request->code){
@@ -59,7 +59,6 @@ class UserController extends Controller
                 'phoneNumber'=>['required','max:11'],
                 // 'email'=>['required','max:255'],
                 'password'=>['required','max:255'],
-                'invitation_code' => ['nullable', 'exists:users,referral_code'],
             ],[
                 'name.required'=>'لطفا فیلد مورد نظر را پر فرمایید',
                 'name.max'=>'تعداد کاراکتر های مجاز 255 تا میباشد',
@@ -71,94 +70,98 @@ class UserController extends Controller
                 // 'email.max'=>'تعداد کاراکتر های مجاز 255 تا میباشد',
                 'password.required'=>'لطفا فیلد مورد نظر را پر فرمایید',
                 'password.max'=>'تعداد کاراکتر های مجاز 255 تا میباشد',
-                'invitation_code.exists' => 'کد دعوت وارد شده معتبر نیست.',
             ]
         );
-        $products=json_decode($request->products[0], true);
+        // $products=json_decode($request->products[0], true);
         $user=User::where('phoneNumber',$validation['phoneNumber'])->first();
+        // dd($request->all());
         if($user){
-            Auth::login($user);
-            $user=Auth::user();
-            if($products!=null){
-                if(count($products)>0){
-                    if((count(Auth::user()->carts))){
-                        $user->load(['carts'=>function($query){$query->where('order_id',null)->get();}]);
-                        // dd($products);
-                        $cartProductsId=[];
-                        foreach ($user->carts as $cart) {
-                            $cartProductsId[]=$cart['product_id'];
-                        }
-                        if(count($user->carts)<1){
-                            foreach ($products as $product) {
-                                cart::create([
-                                    'user_id'=>$user->id,
-                                    'product_id'=>$product['id'],
-                                    'order_id'=>null,
-                                    'quantity'=>$product['quantity'],
-                                ]);
-                            }
-                        }else{
-                            foreach ($products as $product) {
-                                if(in_array($product['id'] , $cartProductsId)){
-                                    foreach ($user->carts as $cart) {
-                                        if($cart->product_id == $product['id']){
-                                            $cart->quantity=$cart->quantity+$product['quantity'];
-                                            $cart->save();
-                                        }
-                                    }
-                                }else{
-                                    cart::create([
-                                        'user_id'=>$user->id,
-                                        'product_id'=>$product['id'],
-                                        'order_id'=>null,
-                                        'quantity'=>$product['quantity'],
-                                    ]); 
-                                }
-                            }
-                        }
-                    }else{
-                        foreach ($products as $product) {
-                            cart::create([
-                                'user_id'=>$user->id,
-                                'product_id'=>$product['id'],
-                                'order_id'=>null,
-                                'quantity'=>$product['quantity'],
-                            ]);
-                        }
-                    }
-                    $localCash='cashClear';
-                }else{
-                    $localCash='cashSave';
-                }
-            }else{
-                $localCash='cashSave';
+            if (!Hash::check($request->password, $user->password)) {
+                return back()->with('error', 'رمز عبور اشتباه است');
             }
+            Auth::login($user);
+            // $user=Auth::user();
+            
+            // if($products!=null){
+            //     if(count($products)>0){
+            //         if((count(Auth::user()->carts))){
+            //             $user->load(['carts'=>function($query){$query->where('order_id',null)->get();}]);
+            //             // dd($products);
+            //             $cartProductsId=[];
+            //             foreach ($user->carts as $cart) {
+            //                 $cartProductsId[]=$cart['product_id'];
+            //             }
+            //             if(count($user->carts)<1){
+            //                 foreach ($products as $product) {
+            //                     cart::create([
+            //                         'user_id'=>$user->id,
+            //                         'product_id'=>$product['id'],
+            //                         'order_id'=>null,
+            //                         'quantity'=>$product['quantity'],
+            //                     ]);
+            //                 }
+            //             }else{
+            //                 foreach ($products as $product) {
+            //                     if(in_array($product['id'] , $cartProductsId)){
+            //                         foreach ($user->carts as $cart) {
+            //                             if($cart->product_id == $product['id']){
+            //                                 $cart->quantity=$cart->quantity+$product['quantity'];
+            //                                 $cart->save();
+            //                             }
+            //                         }
+            //                     }else{
+            //                         cart::create([
+            //                             'user_id'=>$user->id,
+            //                             'product_id'=>$product['id'],
+            //                             'order_id'=>null,
+            //                             'quantity'=>$product['quantity'],
+            //                         ]); 
+            //                     }
+            //                 }
+            //             }
+            //         }else{
+            //             foreach ($products as $product) {
+            //                 cart::create([
+            //                     'user_id'=>$user->id,
+            //                     'product_id'=>$product['id'],
+            //                     'order_id'=>null,
+            //                     'quantity'=>$product['quantity'],
+            //                 ]);
+            //             }
+            //         }
+            //         $localCash='cashClear';
+            //     }else{
+            //         $localCash='cashSave';
+            //     }
+            // }else{
+            //     $localCash='cashSave';
+            // }
 
 
             // $product=product::find(8);
 
-            if((count(Auth::user()->carts))){
-                $user->load(['carts'=>function($query){$query->where('order_id',null)->get();}]);
-                if((count(Auth::user()->carts))){
-                    foreach ($user->carts as $cart) {
-                        foreach ($cart->product->medias as $media) {
-                            if($media->is_main==1){
-                                $cart->product->path=$media->path;
-                            }
-                            if ($cart->product->discunt!=null ||$cart->product->discunt>0 ) {
-                                $campare = $cart->product->price - $cart->product->discunt;
-                                $x = $campare / $cart->product->price;
-                                $cart->product->percent = intval($x * 100);
-                            }
-                        }
+            // if((count(Auth::user()->carts))){
+            //     $user->load(['carts'=>function($query){$query->where('order_id',null)->get();}]);
+            //     if((count(Auth::user()->carts))){
+            //         foreach ($user->carts as $cart) {
+            //             foreach ($cart->product->medias as $media) {
+            //                 if($media->is_main==1){
+            //                     $cart->product->path=$media->path;
+            //                 }
+            //                 if ($cart->product->discunt!=null ||$cart->product->discunt>0 ) {
+            //                     $campare = $cart->product->price - $cart->product->discunt;
+            //                     $x = $campare / $cart->product->price;
+            //                     $cart->product->percent = intval($x * 100);
+            //                 }
+            //             }
                         
                         
-                    }
-                }
-                $is_mainpicture='';
-                $galleryPicture=[];
-            }
-            $products=product::all();
+            //         }
+            //     }
+            //     $is_mainpicture='';
+            //     $galleryPicture=[];
+            // }
+            // $products=product::all();
             // return view('firstPage',[
             //     'user'=>$user,
             //     'logo'=>$logo ,
@@ -171,11 +174,12 @@ class UserController extends Controller
             //     'products'=>$products,
             //     'localCash'=>$localCash
             // ]);
-            return $this->firstPage($localCash);
+            return redirect('/');
         }
 
         $chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
         $code= substr(str_shuffle(str_repeat($chars, 5)), 0,6);
+        $invitation_code = User::where('invitation_code', $request->invitation_code)->first() ?? null;
         $createdUser=User::create([
             "name"=>$validation['name'],
             "family"=>$validation['family'],
@@ -183,7 +187,7 @@ class UserController extends Controller
             "email"=>$request['email'],
             "password"=>$validation['password'],
             "referral_code"=>$code,
-            "invitation_code"=>$validation['invitation_code'],
+            "invitation_code"=>$invitation_code,
         ]);
         $role=role::where('ea_title','user')->first();
         role_user::create([
@@ -191,47 +195,47 @@ class UserController extends Controller
             'role_id'=>$role->id,
         ]);
         Auth::login($createdUser);
-        $user=Auth::user();
-        $cartProductsId=[];
-        if($products!=null){
-            if(count($products)>0){
+        // $user=Auth::user();
+        // $cartProductsId=[];
+        // if($products!=null){
+        //     if(count($products)>0){
 
-                foreach ($products as $product) {
-                    cart::create([
-                        'user_id'=>$user->id,
-                        'product_id'=>$product['id'],
-                        'order_id'=>null,
-                        'quantity'=>$product['quantity'],
-                    ]); 
-                }
-                $localCash='cashClear';
-            }else{
-                $localCash='cashSave';
-            }
-        }else{
-            $localCash='cashSave';
-        }
-        if(count(Auth::user()->carts)){
-            $user->load(['carts'=>function($query){$query->where('order_id',null)->get();}]);
-            if(count(Auth::user()->carts)){
-                foreach ($user->carts as $cart) {
-                    foreach ($cart->product->medias as $media) {
-                        if($media->is_main==1){
-                            $cart->product->path=$media->path;
-                        }
-                        if ($cart->product->discunt!=null ||$cart->product->discunt>0 ) {
-                            $campare = $cart->product->price - $cart->product->discunt;
-                            $x = $campare / $cart->product->price;
-                            $cart->product->percent = intval($x * 100);
-                        }
-                    }
-                }
-            }
-            $is_mainpicture='';
-            $galleryPicture=[];
-        }
-        $products=product::all();
-        return $this->firstPage($localCash);
+        //         foreach ($products as $product) {
+        //             cart::create([
+        //                 'user_id'=>$user->id,
+        //                 'product_id'=>$product['id'],
+        //                 'order_id'=>null,
+        //                 'quantity'=>$product['quantity'],
+        //             ]); 
+        //         }
+        //         $localCash='cashClear';
+        //     }else{
+        //         $localCash='cashSave';
+        //     }
+        // }else{
+        //     $localCash='cashSave';
+        // }
+        // if(count(Auth::user()->carts)){
+        //     $user->load(['carts'=>function($query){$query->where('order_id',null)->get();}]);
+        //     if(count(Auth::user()->carts)){
+        //         foreach ($user->carts as $cart) {
+        //             foreach ($cart->product->medias as $media) {
+        //                 if($media->is_main==1){
+        //                     $cart->product->path=$media->path;
+        //                 }
+        //                 if ($cart->product->discunt!=null ||$cart->product->discunt>0 ) {
+        //                     $campare = $cart->product->price - $cart->product->discunt;
+        //                     $x = $campare / $cart->product->price;
+        //                     $cart->product->percent = intval($x * 100);
+        //                 }
+        //             }
+        //         }
+        //     }
+        //     $is_mainpicture='';
+        //     $galleryPicture=[];
+        // }
+        // $products=product::all();
+        return redirect('/');
     }
     public function createUser(Request $request){
 
@@ -287,97 +291,94 @@ class UserController extends Controller
         return to_route('user.list');
     }
     public function login(Request $request){
-        $comments=staticUser::all();
-        $support_informations=support_information::all();
-        $logo = headerSetting::first();
-        $banner = banner::first();
-        $hero = hero::first();
-        $product_label = product_labels::first();
-        $advertisement = advertisement::first();
         // dd($request->all());
         $products=json_decode($request->products[0], true);
         // dd($x);
         // dd($request->all());
 
         $user=User::where('phoneNumber',$request->phoneNumber)->first();
+        if (!Hash::check($request->password, $user->password)) {
+            return back()->with('error', 'رمز عبور اشتباه است');
+        }
         Auth::login($user);
-        $user->load(['carts'=>function($query){$query->where('order_id',null)->get();}]);
-        // dd($products);
-        if($products!=null){
-            if(count($products)>0){
-                if(count($user->carts)>0){
-                    $cartProductsId=[];
-                    foreach ($user->carts as $cart) {
-                        $cartProductsId[]=$cart['product_id'];
-                    }
-                    if(count($user->carts)<1){
-                        foreach ($products as $product) {
-                            cart::create([
-                                'user_id'=>$user->id,
-                                'product_id'=>$product['id'],
-                                'order_id'=>null,
-                                'quantity'=>$product['quantity'],
-                            ]);
-                        }
-                    }else{
-                        foreach ($products as $product) {
-                            if(in_array($product['id'] , $cartProductsId)){
-                                foreach ($user->carts as $cart) {
-                                    if($cart->product_id == $product['id']){
-                                        $cart->quantity=$cart->quantity+$product['quantity'];
-                                        $cart->save();
-                                    }
-                                }
-                            }else{
-                                cart::create([
-                                    'user_id'=>$user->id,
-                                    'product_id'=>$product['id'],
-                                    'order_id'=>null,
-                                    'quantity'=>$product['quantity'],
-                                ]); 
-                            }
-                        }
-                    }
-                }else{
-                    foreach ($products as $product) {
-                        cart::create([
-                            'user_id'=>$user->id,
-                            'product_id'=>$product['id'],
-                            'order_id'=>null,
-                            'quantity'=>$product['quantity'],
-                        ]); 
-                    }
-                }
-                $localCash='cashClear';
-            }else{
-                $localCash='cashSave';
-            }
-        }else{
-            $localCash='cashSave';
-        }
-        $products=product::all();
 
-        $flag=false;
-        $user->load(['carts'=>function($query){$query->where('order_id',null)->get();}]);
-        if(count($user->carts)>0){
-            foreach ($user->carts as $cart) {
-                foreach ($cart->product->medias as $media) {
-                    if($media->is_main==1){
-                        $cart->product->path=$media->path;
-                    }
-                    if ($cart->product->discunt!=null ||$cart->product->discunt>0 ) {
-                        $campare = $cart->product->price - $cart->product->discunt;
-                        $x = $campare / $cart->product->price;
-                        $cart->product->percent = intval($x * 100);
-                    }
-                }
+        // $user->load(['carts'=>function($query){$query->where('order_id',null)->get();}]);
+        // dd($products);
+        // if($products!=null){
+        //     if(count($products)>0){
+        //         if(count($user->carts)>0){
+        //             $cartProductsId=[];
+        //             foreach ($user->carts as $cart) {
+        //                 $cartProductsId[]=$cart['product_id'];
+        //             }
+        //             if(count($user->carts)<1){
+        //                 foreach ($products as $product) {
+        //                     cart::create([
+        //                         'user_id'=>$user->id,
+        //                         'product_id'=>$product['id'],
+        //                         'order_id'=>null,
+        //                         'quantity'=>$product['quantity'],
+        //                     ]);
+        //                 }
+        //             }else{
+        //                 foreach ($products as $product) {
+        //                     if(in_array($product['id'] , $cartProductsId)){
+        //                         foreach ($user->carts as $cart) {
+        //                             if($cart->product_id == $product['id']){
+        //                                 $cart->quantity=$cart->quantity+$product['quantity'];
+        //                                 $cart->save();
+        //                             }
+        //                         }
+        //                     }else{
+        //                         cart::create([
+        //                             'user_id'=>$user->id,
+        //                             'product_id'=>$product['id'],
+        //                             'order_id'=>null,
+        //                             'quantity'=>$product['quantity'],
+        //                         ]); 
+        //                     }
+        //                 }
+        //             }
+        //         }else{
+        //             foreach ($products as $product) {
+        //                 cart::create([
+        //                     'user_id'=>$user->id,
+        //                     'product_id'=>$product['id'],
+        //                     'order_id'=>null,
+        //                     'quantity'=>$product['quantity'],
+        //                 ]); 
+        //             }
+        //         }
+        //         $localCash='cashClear';
+        //     }else{
+        //         $localCash='cashSave';
+        //     }
+        // }else{
+        //     $localCash='cashSave';
+        // }
+        // $products=product::all();
+
+        // $flag=false;
+        // $user->load(['carts'=>function($query){$query->where('order_id',null)->get();}]);
+        // if(count($user->carts)>0){
+        //     foreach ($user->carts as $cart) {
+        //         foreach ($cart->product->medias as $media) {
+        //             if($media->is_main==1){
+        //                 $cart->product->path=$media->path;
+        //             }
+        //             if ($cart->product->discunt!=null ||$cart->product->discunt>0 ) {
+        //                 $campare = $cart->product->price - $cart->product->discunt;
+        //                 $x = $campare / $cart->product->price;
+        //                 $cart->product->percent = intval($x * 100);
+        //             }
+        //         }
                 
                 
-            }
-        }
-        $is_mainpicture='';
-        $galleryPicture=[];
-        return $this->firstPage($localCash);
+        //     }
+        // }
+        // $is_mainpicture='';
+        // $galleryPicture=[];
+        return redirect('/');
     }
     public function list(){
         $users=User::all();

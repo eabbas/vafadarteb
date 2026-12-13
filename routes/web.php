@@ -200,7 +200,7 @@ Route::group([
 Route::group([
     'prefix' => 'category',
     'controller' => CategoryController::class,
-    'middleware' => authUser::class,
+
     'as' => 'category.',
 ], function () {
     Route::get('/create', 'create')->name('create')->middleware(checkAccess::class . ':category_create');

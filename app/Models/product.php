@@ -43,8 +43,11 @@ class product extends Model
     public function categories(){
         return $this->belongsToMany(category::class , 'product_categories' , 'product_id' , 'category_id');
     }
+    // public function attributes(){
+    //     return $this->belongsToMany(attribute::class , 'product_attributes' , 'product_id' , 'attribute_id')->withPivot(['value','id']);
+    // }
     public function attributes(){
-        return $this->belongsToMany(attribute::class , 'product_attributes' , 'product_id' , 'attribute_id')->withPivot(['value','id']);
+        return $this->hasMany(product_attributes::class, 'product_id');
     }
     public function packages(){
         return $this->hasMany(package::class);    
