@@ -1,4 +1,3 @@
-
 const totalPriceEl = document.getElementById('totalPriceEl');
 const discountEl = document.getElementById('discountEl');
 const addPackToCartBtn = document.getElementById('addPackToCartBtn');
@@ -50,7 +49,12 @@ function getProductImage(product) {
     return product.mainImg || product.img || product.image || product.media_path || '';
 }
 
+// موجودی محصول متغیر از ویژگی انتخاب‌شده خوانده می‌شود.
 function getProductStock(product) {
+    if (product.feature_value_id) {
+        return number(product.count ?? product.stock);
+    }
+
     return number(product.stock ?? product.count);
 }
 
@@ -290,7 +294,6 @@ function syncProductQuantityControls(product) {
         renderProductQuantityControl(container, product);
     });
 }
-
 // --------------------------------------------------
 // افزودن محصول به سبد خرید
 // --------------------------------------------------
@@ -385,7 +388,9 @@ function addToCart(btn) {
                 response.selected_features = selectedFeatures;
 
                 if (selectedStock !== null) {
+                    // محصول متغیر: موجودی ویژگی انتخاب‌شده
                     response.count = selectedStock;
+                    response.stock = selectedStock;
                 }
 
                 if (originalPrice !== null) {
@@ -396,6 +401,7 @@ function addToCart(btn) {
                     response.secondary_price = specialPrice;
                 }
             } else {
+                // محصول ساده: موجودی خود محصول
                 response.cart_key = cartKey;
             }
 
@@ -422,7 +428,13 @@ function addToCart(btn) {
 
                 Object.assign(existing, {
                     count: response.count,
-                    stock: response.stock ?? response.count,
+
+                    // در محصول متغیر stock نیز باید موجودی همان ویژگی باشد.
+                    // در محصول ساده موجودی پاسخ خود محصول حفظ می‌شود.
+                    stock: response.feature_value_id
+                        ? response.count
+                        : (response.stock ?? response.count),
+
                     price: response.price ?? existing.price,
                     discunt: response.discunt ?? existing.discunt,
                     primary_price: response.primary_price ?? existing.primary_price,
@@ -654,7 +666,6 @@ function addPackToCart(btn) {
         }
     });
 }
-
 function restorePackAddButton(container) {
     if (!container) return;
 

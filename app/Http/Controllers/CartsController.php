@@ -735,31 +735,7 @@ class CartsController extends Controller
         $user=Auth::user();
         $flag=false;
         $localCash='cashSave';
-        if($localCash=='cashSave'){
-            if($user){
-                $user->load(['carts'=>function($query){$query->where('order_id',null)->get();}]);
-                if(count($user->carts)>0){
-                    foreach ($user->carts as $cart) {
-                        if($cart->product->medias){
-                            foreach ($cart->product->medias as $media) {
-                                if($media->is_main==1){
-                                    $cart->product->path=$media->path;
-                                }
-                            }
-                        }
-                        if ($cart->product->discunt!=null ||$cart->product->discunt>0 ) {
-                            $campare = $cart->product->price - $cart->product->discunt;
-                            $x = $campare / $cart->product->price;
-                            $cart->product->percent = intval($x * 100);
-                        }
-                        
-                        
-                    }
-                }
-                $is_mainpicture='';
-                $galleryPicture=[];
-            }
-        }
+
         $parentCategories=category::where('parent_id',0)->get();
         $subCats=$this->recursiveCategory1();
         $brands=brand::where('show_in_home',1)->get();
