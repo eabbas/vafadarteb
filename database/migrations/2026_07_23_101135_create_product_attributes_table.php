@@ -16,7 +16,7 @@ return new class extends Migration
             $table->integer('product_id');
             // $table->string('attribute_key');
             // $table->string('attribute_value');
-            $table->integer('attribute_id')->nullable();
+            $table->integer('attribute_name')->nullable();
             $table->string('input_type')->default('text');
             $table->string('value')->nullable();
             $table->timestamps();
