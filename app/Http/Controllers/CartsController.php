@@ -450,9 +450,6 @@ class CartsController extends Controller
 
     public function list()
     {
-
-
-
         $comments = staticUser::all();
         $support_informations = support_information::all();
         $logo = headerSetting::first();
@@ -859,7 +856,6 @@ class CartsController extends Controller
             'brands'=>$brands,
         ]);
     }
-
     public function showCities(Request $request)
     {
         $request->validate([

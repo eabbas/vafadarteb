@@ -4,11 +4,6 @@
 
 @section('content')
     <style>
-        #brand_id,
-        #publication_id {
-            background-color: #f8f9fb !important;
-        }
-
         input[type=text],
         input[type=number],
         input[type=file],
@@ -385,8 +380,8 @@
 
 
         /* ==========================================
-                           طراحی بخش ویژگی‌های محصول
-                        ========================================== */
+                                   طراحی بخش ویژگی‌های محصول
+                                ========================================== */
 
         .product-form-shell #product-attributes-list,
         .product-form-shell #packages-list {
@@ -571,8 +566,8 @@
         }
 
         /* ==========================================
-                           Product Tree - diycenter
-                        ========================================== */
+                                   Product Tree - diycenter
+                                ========================================== */
 
         .product-form-shell .tree-product-intro {
             display: flex;
@@ -966,6 +961,155 @@
             border-radius: 6px;
             flex-shrink: 0;
         }
+
+        /* ===== ویژگی‌های ثابت (کومبوباکس) ===== */
+        .product-form-shell #attrs-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .product-form-shell .attr-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            border: 1px solid #E9E2D9;
+            border-radius: 14px;
+            background: #f8f9fb;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .product-form-shell .attr-row:hover {
+            border-color: #D5E2D9;
+            box-shadow: 0 4px 14px rgba(76, 107, 98, .05);
+        }
+
+        .product-form-shell .attr-combo,
+        .product-form-shell .attr-value {
+            position: relative;
+            flex: 1 1 0;
+            min-width: 0;
+        }
+
+        .product-form-shell .attr-row .attr-combo input.attr-title-input[type=text],
+        .product-form-shell .attr-row .attr-value input.attr-value-input[type=text] {
+            width: 100%;
+            min-height: 43px;
+            padding: 10px 12px !important;
+            border: 1px solid #E8E3DA !important;
+            border-radius: 10px;
+            background: #fff !important;
+            color: #465F56;
+            font-size: 13px;
+        }
+
+        /* جا برای فلش (سمت چپ چون صفحه RTL است) */
+        .product-form-shell .attr-row .attr-combo input.attr-title-input[type=text] {
+            padding-left: 40px !important;
+        }
+
+        .product-form-shell .attr-row .attr-combo input.attr-title-input[type=text]:focus,
+        .product-form-shell .attr-row .attr-value input.attr-value-input[type=text]:focus {
+            border-color: #95ADA2 !important;
+            box-shadow: 0 0 0 3px rgba(76, 107, 98, .10);
+        }
+
+        .product-form-shell .attr-row .attr-value input.attr-value-input[type=color] {
+            width: 100%;
+            height: 43px;
+            padding: 4px;
+            border: 1px solid #E8E3DA;
+            border-radius: 10px;
+            background: #fff;
+            cursor: pointer;
+        }
+
+        .product-form-shell .attr-value-input[type=color]::-webkit-color-swatch-wrapper {
+            padding: 0;
+        }
+
+        .product-form-shell .attr-value-input[type=color]::-webkit-color-swatch,
+        .product-form-shell .attr-value-input[type=color]::-moz-color-swatch {
+            border: 0;
+            border-radius: 7px;
+        }
+
+        .product-form-shell .attr-toggle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            display: flex;
+            width: 40px;
+            align-items: center;
+            justify-content: center;
+            color: #87978F;
+            cursor: pointer;
+        }
+
+        .product-form-shell .attr-toggle:hover {
+            color: #4C6B62;
+        }
+
+        .product-form-shell .attr-arrow {
+            width: 16px;
+            height: 16px;
+            transition: transform .2s;
+        }
+
+        .product-form-shell .attr-combo.is-open .attr-arrow {
+            transform: rotate(180deg);
+        }
+
+        .product-form-shell .attr-list {
+            position: absolute;
+            top: calc(100% + 6px);
+            right: 0;
+            left: 0;
+            z-index: 30;
+            max-height: 220px;
+            overflow-y: auto;
+            margin: 0;
+            padding: 6px;
+            list-style: none;
+            border: 1px solid #E8E3DA;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 12px 28px rgba(76, 107, 98, .16);
+        }
+
+        .product-form-shell .attr-list.is-hidden {
+            display: none;
+        }
+
+        .product-form-shell .attr-option {
+            padding: 9px 11px;
+            border-radius: 8px;
+            color: #465F56;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .product-form-shell .attr-option:hover,
+        .product-form-shell .attr-option.is-active {
+            background: #EDF3EF;
+            color: #3B554D;
+        }
+
+        .product-form-shell .attr-empty {
+            padding: 10px 11px;
+            color: #87978F;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 640px) {
+            .product-form-shell .attr-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
     </style>
     @if (session('message'))
         <div
@@ -974,6 +1118,8 @@
             {{ session('message') }}
         </div>
     @endif
+
+    <div id="message" class="w-10/12 lg:w-2/3 text-center fixed top-20 left-1/2 -translate-x-1/2 z-[200] transition-all duration-500 invisible opacity-0 bg-white rounded-xl shadow-lg px-5 py-3"></div>
 
     <div class="product-form-shell w-full rounded-2xl bg-blue-900/3 p-3 pb-10 sm:p-5">
         <div class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
@@ -1021,16 +1167,10 @@
                             </div>
                             <div class="pf-field">
                                 <label for="brand_id">برند</label>
-                                <select id="brand_id" name='brand_id'>
-                                    <option value="0" disabled selected>انتخاب کنید</option>
-                                    @php
-                                        $selectedBrands = old('brand_id', []);
-                                        $selectedBrands = is_array($selectedBrands) ? $selectedBrands : [];
-                                    @endphp
-
+                                <select id="brand_id" name="brand_id">
+                                    <option value="0" disabled {{ old('brand_id') ? '' : 'selected' }}>انتخاب کنید</option>
                                     @foreach ($brands as $brand)
-                                        <option value="{{ $brand->id }}"
-                                            @if (in_array($brand->id, $selectedBrands)) selected @endif>
+                                        <option value="{{ $brand->id }}" @selected((string) old('brand_id') === (string) $brand->id)>
                                             {{ $brand->title }}
                                         </option>
                                     @endforeach
@@ -1088,15 +1228,20 @@
                                         d="M9.529 9.988a2.502 2.502 0 1 1 5 .191A2.441 2.441 0 0 1 12 12.582V14m-.01 3.008H12M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                                 </svg>
                             </span>
-                            <p
-                                class="absolute text-xs w-[175px] left-1/10 invisible opacity-0 transition-all duration-300">
+                            <p class="absolute text-xs w-[175px] left-1/10 invisible opacity-0 transition-all duration-300">
                                 ویژگی‌هایی مانند رنگ، سایز، جنس یا سایر مشخصات را تعریف کنید.
                             </p>
                         </div>
-                        <div id="product-attributes-list" class="space-y-3"></div>
-                        <button type="button" id="add-product-attribute" class="pf-btn pf-btn-soft mt-4"
+                        {{-- <div id="product-attributes-list" class="space-y-3"></div>
+                        <button type="button" onclick="addAttribute(this, 'create')" id="add-product-attribute" class="pf-btn pf-btn-soft mt-4"
                             style="background-color: #f8f9fb;">＋ افزودن
-                            ویژگی</button>
+                            ویژگی</button> --}}
+                        <div id="attrs-wrapper" dir="rtl"></div>
+
+                        <button type="button" id="add-attr" style="background-color: #f8f9fb;"
+                            class="pf-btn pf-btn-soft mt-4">
+                            ＋ افزودن ویژگی
+                        </button>
                     </section>
 
                     <section class="pf-card">
@@ -1150,7 +1295,7 @@
                                     class="flex items-center justify-between border-b border-[#f8f9fb] bg-[#f8f9fb] px-3 py-2.5">
                                     <span class="text-xs font-bold text-[#465F56]">همه دسته‌بندی‌ها</span>
                                     <span id="category-result-count" class="text-[11px] text-[#87978F]">
-                                        {{ count($categories) }} دسته‌بندی
+                                        {{ $categories->count() }} دسته‌بندی
                                     </span>
                                 </div>
                                 <div id="category-options" class="max-h-64 overflow-y-auto p-2">
@@ -1225,34 +1370,18 @@
                                     value="1" id="show_in_home"
                                     @if (old('show_in_home')) checked @endif><span></span><span></span></label>
                         </div>
-                        <div class="flex items-center justify-between gap-3 rounded-xl bg-[#f8f9fb] p-3">
+                        <div class="flex items-center justify-between gap-3 rounded-xl bg-[#f8f9fb] p-3 mt-3">
                             <span class="text-sm font-semibold text-[#465F56]">فعال بودن محصول</span>
-
                             <label for="is_active" class="pf-switch mb-0">
-                                <input
-                                    type="checkbox"
-                                    name="is_active"
-                                    value="1"
-                                    id="is_active"
-                                    @checked(old('is_active', true))
-                                >
-                                <span></span>
-                                <span></span>
+                                <input type="checkbox" name="is_active" value="1" id="is_active" @checked(old('is_active', true))>
+                                <span></span><span></span>
                             </label>
                         </div>
                         <div class="flex items-center justify-between gap-3 rounded-xl bg-[#f8f9fb] p-3">
-                            <span class="text-sm font-semibold text-[#465F56]"> محصول ویژه </span>
-
+                            <span class="text-sm font-semibold text-[#465F56]">محصول ویژه</span>
                             <label for="featured" class="pf-switch mb-0">
-                                <input
-                                    type="checkbox"
-                                    name="featured"
-                                    value="1"
-                                    id="featured"
-                                    @checked(old('featured', true))
-                                >
-                                <span></span>
-                                <span></span>
+                                <input type="checkbox" name="featured" value="1" id="featured" @checked(old('featured', true))>
+                                <span></span><span></span>
                             </label>
                         </div>
                         <div class="mt-4"><label for="count">تعداد موجودی</label>
@@ -1524,6 +1653,7 @@
         }
     </script>
 
+    {{-- این فایل باید نسخه‌ای باشد که با #attrs-wrapper و #add-attr کار می‌کند. --}}
     <script src="{{ asset('assets/js/attribute.js') }}"></script>
 
     <script src="{{ asset('assets/js/product.js') }}"></script>

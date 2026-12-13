@@ -25,9 +25,7 @@
         let userId = null;
         let user = null
         let routeIsCart = "{{ Route::is('cart.list') }}"
-        let orderBasket = document.getElementById('orderBasket')
-        let localProducts = JSON.parse(localStorage.getItem('vafadarLocalStorageProducts'))
-        let localPacks = JSON.parse(localStorage.getItem('vafadarLocalStoragePacks'))
+
         if (flag) {
             userId = "{{ Auth::id() }}"
             user = "{{ Auth::user() }}"
