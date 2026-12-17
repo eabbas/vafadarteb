@@ -41,7 +41,7 @@
     </div>
 </div>
 
-<div class="w-full flex flex-col gap-6 justify-start items-center">
+<div class="w-full flex flex-col gap-15 justify-start items-center">
 
 
     <div class="w-full md:h-dvh relative  flex justify-center items-end ">
@@ -741,7 +741,7 @@
         <h2 class="font-bold text-[6vw] sm:text-[5vw] md:text-[4vw] lg:text-[3vw]">محصولات ترند</h2>
 
         <div class="w-full  lg:grid lg:grid-cols-3 gap-4 flex sm:flex-wrap max-sm:flex-col justify-center">
-        
+
 
             <div class="lg:w-full xl:h-65 lg:h-55 sm:w-46/100 w-full lg:h-full md:h-50 sm:h-45 max-sm:h-50 bg-[#FFE1E2] flex justify-between items-center p-2 rounded-xl relative">
                 <img onerror="this.onerror=null;this.src='{{ asset('assets/img/defaultPicture.jpg') }}'" src="{{asset('assets/img/baner/category_trend.webp')}}" alt="" class="w-full h-full absolute top-0 right-0 z-1 opacity-10">
@@ -764,7 +764,7 @@
             </div>
 
 
-             <div class="lg:w-full xl:h-65 lg:h-55 sm:w-46/100 w-full lg:h-full md:h-50 sm:h-45 max-sm:h-50 bg-[#D2ECFF] flex justify-between items-center p-2 rounded-xl relative">
+            <div class="lg:w-full xl:h-65 lg:h-55 sm:w-46/100 w-full lg:h-full md:h-50 sm:h-45 max-sm:h-50 bg-[#D2ECFF] flex justify-between items-center p-2 rounded-xl relative">
                 <img onerror="this.onerror=null;this.src='{{ asset('assets/img/defaultPicture.jpg') }}'" src="{{asset('assets/img/baner/category_trent2.webp')}}" alt="" class="w-full h-full absolute top-0 right-0 z-1 opacity-50">
                 <div class="w-full h-full flex justify-between items-center relative z-2">
                     <div class="w-1/2 h-full flex justify-center items-center ">
@@ -812,14 +812,14 @@
 
         <div class="max-w-full w-full lg:gap-4.5  gap-3 overflow-x-auto mt-10 flex justify-start items-ceter p-4">
             @foreach($products as $product)
-            <div class="xl:min-w-19/100 xl:max-w-19/100 lg:min-w-24/100 lg:max-w-24/100 sm:min-w-33/100 sm:max-w-33/100 min-[450px]:min-w-49/100 min-[450px]:max-w-49/100 min-w-full max-w-full xl:h-95 lg:h-90 sm:h-85 h-80 relative group  flex flex-col gap-1 shadow-[0_0_10px_3px] shadow-gray-200 rounded-xl bg-white p-0.5 " onclick="show_this_product(this)">
-                <div class="w-full h-7/12 relative  flex justify-center items-center bg-[#E0F2FE] rounded-xl">
+            <div class="xl:min-w-63 xl:max-w-63 lg:min-w-58 lg:max-w-58 sm:min-w-52 sm:max-w-52 min-w-48 max-w-48 xl:h-108 lg:h-100 sm:h-90 h-83 relative group  flex flex-col gap-1 shadow-[0_0_10px_3px] shadow-gray-200 rounded-xl bg-white p-0.5 " onclick="show_this_product(this)">
+                <div class="w-full h-58/100 relative  flex justify-center items-center bg-[#E0F2FE] rounded-xl bg-red-500">
                     <!-- <span class="w-full h-1/3 group-hover:h-2/3 group-active:h-2/3 bg-[#00ffff]/30 absolute bottom-0 right-0 z-0 transition_normal rounded-t-xl"></span> -->
                     <!-- <div class="w-full h-full relative flex j"> -->
                     @if($product->is_main_image)
-                    <img onerror="this.onerror=null;this.src='{{ asset('assets/img/defaultPicture.jpg') }}'" src="{{ asset('storage/' . ltrim($product->is_main_image, '/')) }}" alt="{{$product->title}}" class="min-w-1/2 min-h-1/2 max-w-full max-h-full rounded-xl select-none ">
+                    <img onerror="this.onerror=null;this.src='{{ asset('assets/img/defaultPicture.jpg') }}'" src="{{ asset('storage/' . ltrim($product->is_main_image, '/')) }}" alt="{{$product->title}}" class="w-full h-full rounded-xl select-none">
                     @else
-                    <img onerror="this.onerror=null;this.src='{{ asset('assets/img/defaultPicture.jpg') }}'" src="{{asset('assets/img/defaultPicture.jpg')}}" alt="{{$product->title}}" class="min-w-1/2 min-h-1/2 max-w-full max-h-full rounded-xl select-none ">
+                    <img onerror="this.onerror=null;this.src='{{ asset('assets/img/defaultPicture.jpg') }}'" src="{{asset('assets/img/defaultPicture.jpg')}}" alt="{{$product->title}}" class="w-full h-full rounded-xl select-none">
                     @endif
                     <!-- </div> -->
                     <!-- <a href="{{route('product.single',['product'=>$product->id])}}" class="px-4 py-2 rounded-full bg-(--buttom)  absolute bottom-0 translate-y-full group-hover:-translate-y-5 transition_normal z-1 text-white font-bold">مشاهده محصول</a> -->
@@ -838,14 +838,14 @@
                     </div>
                     @endif
                 </div>
-                <div class="w-full h-5/12  rounded-b-xl flex flex-col gap-2 justify-center p-3">
-                    <div class="flex flex-col gap-1">
-                        <h4 class="xl:text-lg lg:text-base max-sm:text-sm font-bold max-w-full truncate">{{$product->title}}</h4>
-                        <p class="xl:text-[13px] text-[11px] text-zinc-400 font-bold max-w-full truncate">{{$product->summary}}</p>
+                <div class="w-full h-42/100  rounded-b-xl flex flex-col gap-2 justify-start p-3">
+                    <div class="h-35/100 flex flex-col gap-1">
+                        <h4 class="h-6/10 xl:text-lg lg:text-base max-sm:text-sm font-bold max-w-full truncate">{{$product->title}}</h4>
+                        <p class="h-4/10 xl:text-[13px] text-[11px] text-zinc-400 font-bold max-w-full truncate">{{$product->summary}}</p>
                     </div>
-                    <div class="flex flex-col gap-0.5">
+                    <div class="h-60/100 flex flex-col gap-0.5">
                         @if($product->discunt !== null && $product->discunt > 0)
-                        <div class="flex gap-2 justify-start items-center">
+                        <div class="h-3/10 flex gap-2 justify-start items-center">
                             <del class="flex gap-2 justify-start items-center text-(--discription)">
                                 <div class="flex gap-1 justify-start items-center lg:text-sm sm:text-xs text-[10px]">
                                     <span>{{number_format($product->price)}}</span>
@@ -853,28 +853,31 @@
                                 </div>
                             </del>
                         </div>
-                        <div class="flex gap-1 justify-start items-center font-bold xl:text-lg max-lg:text-sm max-sm:text-xs">
+                        <div class="h-3/10 flex gap-1 justify-start items-center font-bold xl:text-lg max-lg:text-sm max-sm:text-xs">
                             <span>{{number_format($product->discunt)}}</span>
                             <span>تومان</span>
                         </div>
                         @else
-                        <div class="flex gap-1 justify-start items-center font-bold xl:text-lg max-lg:text-sm max-sm:text-xs">
+                        <div class="h-6/10 flex gap-1 justify-start items-end font-bold xl:text-lg max-lg:text-sm max-sm:text-xs">
                             <span>{{number_format($product->price)}}</span>
                             <span>تومان</span>
                         </div>
                         @endif
-                        <a href="{{route('product.single',['product'=>$product->id])}}" class="w-full px-4 py-2 rounded-full bg-[#037C77] transition_normal z-1 text-white font-bold flex gap-1 hover:gap-2 justify-center items-center text-sm max-xl:text-xs mt-0.5">
-                            <div class=" transition_normal">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" class="size-4 max-xl:size-3 fill-white">
-                                    <path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z" />
-                                </svg>
-                            </div>
-                            <span>مشاهده مخصول</span>
-                        </a>
+                        <div class="w-full h-4/10">
+                            <a href="{{route('product.single',['product'=>$product->id])}}" class="w-full px-4 py-2 rounded-full bg-[#037C77] transition_normal z-1 text-white font-bold flex gap-1 hover:gap-2 justify-center items-center text-sm max-xl:text-xs mt-0.5">
+                                <div class=" transition_normal">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" class="size-4 max-xl:size-3 fill-white">
+                                        <path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z" />
+                                    </svg>
+                                </div>
+                                <span>مشاهده محصول</span>
+                            </a>
+                        </div>
 
                     </div>
                 </div>
             </div>
+
             @endforeach
         </div>
     </section>
@@ -895,7 +898,7 @@
             @endforeach
             @else
             @for($i=0 ; $i<4 ; $i++)
-            <div class="w-full flex max-xl:flex-col max-lg:flex-row max-sm:flex-col justify-center items-center xl:gap-4 gap-3">
+                <div class="w-full flex max-xl:flex-col max-lg:flex-row max-sm:flex-col justify-center items-center xl:gap-4 gap-3">
                 <div class='xl:min-w-21 min-w-17 xl:min-h-21 min-h-17 xl:max-w-21 max-w-17 xl:max-h-21 max-h-17 rounded-full h-full bg-[#EDE0D7] flex justify-center items-center p-1 overflow-hidden'>
                     <img onerror="this.onerror=null;this.src='{{ asset('assets/img/defaultPicture.jpg') }}'" class='min-w-8/12 min-h-8/12 max-w-10/12 max-h-10/12' src="{{ asset('assets/img/defaultPicture.jpg') }}" alt="">
                 </div>
@@ -903,11 +906,11 @@
                     <h4 class="max-xl:text-sm max-sm:text-base font-bold">پیشفرض</h4>
                     <p class="xl:text-sm sm:text-xs text-sm text-[#efefef]">پیشفرض</p>
                 </div>
-            </div>
+        </div>
         @endfor
         @endif
-        </div>
-    </section>
+</div>
+</section>
 <!-- Popular Items -->
 <section class="w-11/12  flex flex-col gap-5 justify-start items-center">
     <div class="w-full flex justify-between gap-5 mt-20">
@@ -945,14 +948,17 @@
             <!-- کارت محصول قدیمی -->
             <div class="w-full flex lg:gap-4.5  gap-3 mt-5 overflow-x-auto p-4" id='category_products_list'>
                 @foreach($category_products as $product)
-                <div class="xl:min-w-33/100 xl:max-w-33/100 lg:min-w-24/100 lg:max-w-24/100 sm:min-w-33/100 sm:max-w-33/100 min-w-49/100 max-w-49/100 min-[450px]:min-w-49/100 min-[450px]:max-w-49/100 min-w-full max-w-full xl:h-100 lg:h-90 sm:h-85 h-80 relative group  flex flex-col gap-1 shadow-[0_0_10px_3px] shadow-gray-200 rounded-xl bg-white p-0.5 " onclick="show_this_product(this)">
-                    <div class="w-full h-7/12 relative  flex justify-center items-center bg-[#E0F2FE] rounded-xl">
-                        @if($product->is_main_image!=null)
-                        <img onerror="this.onerror=null;this.src='{{ asset('assets/img/defaultPicture.jpg') }}'" src="{{ asset('storage/' . ltrim($product->is_main_image, '/')) }}" alt="{{$product->title}}" class="min-w-1/2 min-h-1/2 max-w-full max-h-full rounded-xl select-none ">
+                <div class="xl:min-w-63 xl:max-w-63 lg:min-w-58 lg:max-w-58 sm:min-w-52 sm:max-w-52 min-w-48 max-w-48 xl:h-108 lg:h-100 sm:h-90 h-83 relative group  flex flex-col gap-1 shadow-[0_0_10px_3px] shadow-gray-200 rounded-xl bg-white p-0.5 " onclick="show_this_product(this)">
+                    <div class="w-full h-58/100 relative  flex justify-center items-center bg-[#E0F2FE] rounded-xl bg-red-500">
+                        <!-- <span class="w-full h-1/3 group-hover:h-2/3 group-active:h-2/3 bg-[#00ffff]/30 absolute bottom-0 right-0 z-0 transition_normal rounded-t-xl"></span> -->
+                        <!-- <div class="w-full h-full relative flex j"> -->
+                        @if($product->is_main_image)
+                        <img onerror="this.onerror=null;this.src='{{ asset('assets/img/defaultPicture.jpg') }}'" src="{{ asset('storage/' . ltrim($product->is_main_image, '/')) }}" alt="{{$product->title}}" class="w-full h-full rounded-xl select-none">
                         @else
-                        <img onerror="this.onerror=null;this.src='{{ asset('assets/img/defaultPicture.jpg') }}'" src="{{asset('assets/img/defaultPicture.jpg')}}" alt="{{$product->title}}" class="min-w-1/2 min-h-1/2 max-w-full max-h-full rounded-xl select-none ">
+                        <img onerror="this.onerror=null;this.src='{{ asset('assets/img/defaultPicture.jpg') }}'" src="{{asset('assets/img/defaultPicture.jpg')}}" alt="{{$product->title}}" class="w-full h-full rounded-xl select-none">
                         @endif
-
+                        <!-- </div> -->
+                        <!-- <a href="{{route('product.single',['product'=>$product->id])}}" class="px-4 py-2 rounded-full bg-(--buttom)  absolute bottom-0 translate-y-full group-hover:-translate-y-5 transition_normal z-1 text-white font-bold">مشاهده محصول</a> -->
                         <div class="size-7 bg-white rounded-full absolute top-3 right-3 flex justify-center items-center shadow-[0_0_12px_2px] shadow-zinc-200" onclick="like_dislike(this)">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="size-7/12 ">
                                 <path d="M225.8 468.2l-2.5-2.3L48.1 303.2C17.4 274.7 0 234.7 0 192.8v-3.3c0-70.4 50-130.8 119.2-144C158.6 37.9 198.9 47 231 69.6c9 6.4 17.4 13.8 25 22.3c4.2-4.8 8.7-9.2 13.5-13.3c3.7-3.2 7.5-6.2 11.5-9c0 0 0 0 0 0C313.1 47 353.4 37.9 392.8 45.4C462 58.6 512 119.1 512 189.5v3.3c0 41.9-17.4 81.9-48.1 110.4L288.7 465.9l-2.5 2.3c-8.2 7.6-19 11.9-30.2 11.9s-22-4.2-30.2-11.9zM239.1 145c-.4-.3-.7-.7-1-1.1l-17.8-20c0 0-.1-.1-.1-.1c0 0 0 0 0 0c-23.1-25.9-58-37.7-92-31.2C81.6 101.5 48 142.1 48 189.5v3.3c0 28.5 11.9 55.8 32.8 75.2L256 430.7 431.2 268c20.9-19.4 32.8-46.7 32.8-75.2v-3.3c0-47.3-33.6-88-80.1-96.9c-34-6.5-69 5.4-92 31.2c0 0 0 0-.1 .1s0 0-.1 .1l-17.8 20c-.3 .4-.7 .7-1 1.1c-4.5 4.5-10.6 7-16.9 7s-12.4-2.5-16.9-7z" />
@@ -968,20 +974,14 @@
                         </div>
                         @endif
                     </div>
-                    <div class="w-full h-5/12  rounded-b-xl flex flex-col gap-2 justify-center p-3">
-                        <div class="flex flex-col gap-1">
-                            <h4 class="xl:text-lg lg:text-base max-sm:text-sm font-bold max-w-full truncate">{{$product->title}}</h4>
-                            <p class="xl:text-[13px] text-[11px] text-zinc-400 font-bold max-w-full truncate">{{$product->summary}}</p>
+                    <div class="w-full h-42/100  rounded-b-xl flex flex-col gap-2 justify-start p-3">
+                        <div class="h-35/100 flex flex-col gap-1">
+                            <h4 class="h-6/10 xl:text-lg lg:text-base max-sm:text-sm font-bold max-w-full truncate">{{$product->title}}</h4>
+                            <p class="h-4/10 xl:text-[13px] text-[11px] text-zinc-400 font-bold max-w-full truncate">{{$product->summary}}</p>
                         </div>
-
-                        <div class="flex flex-col gap-0.5">
-                            @if($product->discunt==null)
-                            <div class="flex gap-1 justify-start items-center font-bold xl:text-lg max-lg:text-sm max-sm:text-xs">
-                                <span>{{number_format($product->price)}}</span>
-                                <span>تومان</span>
-                            </div>
-                            @else
-                            <div class="flex gap-2 justify-start items-center">
+                        <div class="h-60/100 flex flex-col gap-0.5">
+                            @if($product->discunt !== null && $product->discunt > 0)
+                            <div class="h-3/10 flex gap-2 justify-start items-center">
                                 <del class="flex gap-2 justify-start items-center text-(--discription)">
                                     <div class="flex gap-1 justify-start items-center lg:text-sm sm:text-xs text-[10px]">
                                         <span>{{number_format($product->price)}}</span>
@@ -989,19 +989,26 @@
                                     </div>
                                 </del>
                             </div>
-                            <div class="flex gap-1 justify-start items-center font-bold xl:text-lg max-lg:text-sm max-sm:text-xs">
+                            <div class="h-3/10 flex gap-1 justify-start items-center font-bold xl:text-lg max-lg:text-sm max-sm:text-xs">
                                 <span>{{number_format($product->discunt)}}</span>
                                 <span>تومان</span>
                             </div>
+                            @else
+                            <div class="h-6/10 flex gap-1 justify-start items-end font-bold xl:text-lg max-lg:text-sm max-sm:text-xs">
+                                <span>{{number_format($product->price)}}</span>
+                                <span>تومان</span>
+                            </div>
                             @endif
-                            <a href="{{route('product.single',['product'=>$product->id])}}" class="w-full px-4 py-2 rounded-full bg-[#037C77] transition_normal z-1 text-white font-bold flex gap-1 hover:gap-2 justify-center items-center text-sm max-xl:text-xs mt-0.5">
-                                <div class=" transition_normal">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" class="size-4 max-xl:size-3 fill-white">
-                                        <path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z" />
-                                    </svg>
-                                </div>
-                                <span>مشاهده مخصول</span>
-                            </a>
+                            <div class="w-full h-4/10">
+                                <a href="{{route('product.single',['product'=>$product->id])}}" class="w-full px-4 py-2 rounded-full bg-[#037C77] transition_normal z-1 text-white font-bold flex gap-1 hover:gap-2 justify-center items-center text-sm max-xl:text-xs mt-0.5">
+                                    <div class=" transition_normal">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" class="size-4 max-xl:size-3 fill-white">
+                                            <path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z" />
+                                        </svg>
+                                    </div>
+                                    <span>مشاهده محصول</span>
+                                </a>
+                            </div>
 
                         </div>
                     </div>
@@ -1172,209 +1179,209 @@
                     </div>
                 </div>
                 <!-- <div class="w-full flex flex-col items-center gap-5 bg-(--product) rounded-2xl py-5">
-                                    <div class="w-11/12 mx-auto">
-                                        <div class="w-full">
-                                            <span class="text-[30px]  items-end">{{$product_label->label_1}}</span>
+                                        <div class="w-11/12 mx-auto">
+                                            <div class="w-full">
+                                                <span class="text-[30px]  items-end">{{$product_label->label_1}}</span>
+                                            </div>
+                                            <div class="w-full min-h-[1px] max-h-[1px] bg-white rounded-full"></div>
                                         </div>
-                                        <div class="w-full min-h-[1px] max-h-[1px] bg-white rounded-full"></div>
+                                        <div class="w-11/12 flex flex-col gap-5 items-center ">
+                                            <div class="w-full mx-auto flex gap-1 justify-between bg-(--primary_color) rounded-lg xl:h-35 lg:h-32 sm:h-27 h-23">
+                                                <div class="w-5/12 h-full flex justify-center items-center p-2">
+                                                    <img onerror="this.onerror=null;this.src='{{ asset('assets/img/defaultPicture.jpg') }}'" src="{{asset('assets/img/silyder.producte/01.png')}}" alt=""
+                                                        class="min-w-8/12 min-h-8/12 max-w-full max-h-full">
+                                                </div>
+                                                <div class="w-7/10 flex items-center justify-start relative">
+            
+                                                    <div class="w-full rounded-b-xl flex flex-col gap-1 justify-center p-3">
+                                                        <div class="flex flex-col ">
+                                                            <h4 class="xl:text-xl lg:text-lg max-sm:text-sm font-bold max-w-full truncate">df.s</h4>
+                                                            <p class="lg:text-sm sm:text-xs text-[10px] text-gray-500 max-w-full truncate">توضیحات محصول</p>
+                                                        </div>
+                                                        <div class="flex flex-col gap-0.5">
+                                                            <div class="flex gap-2 justify-start items-center">
+                                                                <del class="flex gap-2 justify-start items-center text-gray-500">
+                                                                    <div class="flex gap-1 justify-start items-center lg:text-sm sm:text-xs text-[10px]">
+                                                                        <span>55,555,555</span>
+                                                                        <span>تومان</span>
+                                                                    </div>
+                                                                </del>
+                                                                <span class="px-2 py-1 font-bold lg:text-[10px] sm:text-[8px] text-[6px] text-white rounded-xl bg-(--buttom)">40%</span>
+                                                            </div>
+                                                            <div class="flex gap-1 justify-start items-center font-bold max-lg:text-sm max-sm:text-xs">
+                                                                <span>55,555,555</span>
+                                                                <span>تومان</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="w-full mx-auto flex gap-1 justify-between bg-(--primary_color) rounded-lg xl:h-35 lg:h-32 sm:h-27 h-23">
+                                                <div class="w-5/12 h-full flex justify-center items-center p-2">
+                                                    <img onerror="this.onerror=null;this.src='{{ asset('assets/img/defaultPicture.jpg') }}'" src="{{asset('assets/img/silyder.producte/01.png')}}" alt=""
+                                                        class="min-w-8/12 min-h-8/12 max-w-full max-h-full">
+                                                </div>
+                                                <div class="w-7/10 flex items-center justify-start relative">
+            
+                                                    <div class="w-full rounded-b-xl flex flex-col gap-1 justify-center p-3">
+                                                        <div class="flex flex-col ">
+                                                            <h4 class="xl:text-xl lg:text-lg max-sm:text-sm font-bold max-w-full truncate">df.s</h4>
+                                                            <p class="lg:text-sm sm:text-xs text-[10px] text-gray-500 max-w-full truncate">توضیحات محصول</p>
+                                                        </div>
+                                                        <div class="flex flex-col gap-0.5">
+                                                            <div class="flex gap-2 justify-start items-center">
+                                                                <del class="flex gap-2 justify-start items-center text-gray-500">
+                                                                    <div class="flex gap-1 justify-start items-center lg:text-sm sm:text-xs text-[10px]">
+                                                                        <span>55,555,555</span>
+                                                                        <span>تومان</span>
+                                                                    </div>
+                                                                </del>
+                                                                <span class="px-2 py-1 font-bold lg:text-[10px] sm:text-[8px] text-[6px] text-white rounded-xl bg-(--buttom)">40%</span>
+                                                            </div>
+                                                            <div class="flex gap-1 justify-start items-center font-bold max-lg:text-sm max-sm:text-xs">
+                                                                <span>55,555,555</span>
+                                                                <span>تومان</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="w-full mx-auto flex gap-1 justify-between bg-(--primary_color) rounded-lg xl:h-35 lg:h-32 sm:h-27 h-23">
+                                                <div class="w-5/12 h-full flex justify-center items-center p-2">
+                                                    <img onerror="this.onerror=null;this.src='{{ asset('assets/img/defaultPicture.jpg') }}'" src="{{asset('assets/img/silyder.producte/01.png')}}" alt=""
+                                                        class="min-w-8/12 min-h-8/12 max-w-full max-h-full">
+                                                </div>
+                                                <div class="w-7/10 flex items-center justify-start relative">
+            
+                                                    <div class="w-full rounded-b-xl flex flex-col gap-1 justify-center p-3">
+                                                        <div class="flex flex-col ">
+                                                            <h4 class="xl:text-xl lg:text-lg max-sm:text-sm font-bold max-w-full truncate">df.s</h4>
+                                                            <p class="lg:text-sm sm:text-xs text-[10px] text-gray-500 max-w-full truncate">توضیحات محصول</p>
+                                                        </div>
+                                                        <div class="flex flex-col gap-0.5">
+                                                            <div class="flex gap-2 justify-start items-center">
+                                                                <del class="flex gap-2 justify-start items-center text-gray-500">
+                                                                    <div class="flex gap-1 justify-start items-center lg:text-sm sm:text-xs text-[10px]">
+                                                                        <span>55,555,555</span>
+                                                                        <span>تومان</span>
+                                                                    </div>
+                                                                </del>
+                                                                <span class="px-2 py-1 font-bold lg:text-[10px] sm:text-[8px] text-[6px] text-white rounded-xl bg-(--buttom)">40%</span>
+                                                            </div>
+                                                            <div class="flex gap-1 justify-start items-center font-bold max-lg:text-sm max-sm:text-xs">
+                                                                <span>55,555,555</span>
+                                                                <span>تومان</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+            
+            
+                                        </div>
                                     </div>
-                                    <div class="w-11/12 flex flex-col gap-5 items-center ">
-                                        <div class="w-full mx-auto flex gap-1 justify-between bg-(--primary_color) rounded-lg xl:h-35 lg:h-32 sm:h-27 h-23">
-                                            <div class="w-5/12 h-full flex justify-center items-center p-2">
-                                                <img onerror="this.onerror=null;this.src='{{ asset('assets/img/defaultPicture.jpg') }}'" src="{{asset('assets/img/silyder.producte/01.png')}}" alt=""
-                                                    class="min-w-8/12 min-h-8/12 max-w-full max-h-full">
+                                    <div class="w-full flex flex-col items-center gap-5 bg-(--product) rounded-2xl py-5">
+                                        <div class="w-11/12 mx-auto">
+                                            <div class="w-full">
+                                                <span class="text-[30px]  items-end">{{$product_label->label_1}}</span>
                                             </div>
-                                            <div class="w-7/10 flex items-center justify-start relative">
-        
-                                                <div class="w-full rounded-b-xl flex flex-col gap-1 justify-center p-3">
-                                                    <div class="flex flex-col ">
-                                                        <h4 class="xl:text-xl lg:text-lg max-sm:text-sm font-bold max-w-full truncate">df.s</h4>
-                                                        <p class="lg:text-sm sm:text-xs text-[10px] text-gray-500 max-w-full truncate">توضیحات محصول</p>
-                                                    </div>
-                                                    <div class="flex flex-col gap-0.5">
-                                                        <div class="flex gap-2 justify-start items-center">
-                                                            <del class="flex gap-2 justify-start items-center text-gray-500">
-                                                                <div class="flex gap-1 justify-start items-center lg:text-sm sm:text-xs text-[10px]">
-                                                                    <span>55,555,555</span>
-                                                                    <span>تومان</span>
-                                                                </div>
-                                                            </del>
-                                                            <span class="px-2 py-1 font-bold lg:text-[10px] sm:text-[8px] text-[6px] text-white rounded-xl bg-(--buttom)">40%</span>
+                                            <div class="w-full min-h-[1px] max-h-[1px] bg-white rounded-full"></div>
+                                        </div>
+                                        <div class="w-11/12 flex flex-col gap-5 items-center">
+                                            <div class="w-full mx-auto flex gap-1 justify-between bg-(--primary_color) rounded-lg xl:h-35 lg:h-32 sm:h-27 h-23">
+                                                <div class="w-5/12 h-full flex justify-center items-center p-2">
+                                                    <img onerror="this.onerror=null;this.src='{{ asset('assets/img/defaultPicture.jpg') }}'" src="{{asset('assets/img/silyder.producte/01.png')}}" alt=""
+                                                        class="min-w-8/12 min-h-8/12 max-w-full max-h-full">
+                                                </div>
+                                                <div class="w-7/10 flex items-center justify-start relative">
+            
+                                                    <div class="w-full rounded-b-xl flex flex-col gap-1 justify-center p-3">
+                                                        <div class="flex flex-col ">
+                                                            <h4 class="xl:text-xl lg:text-lg max-sm:text-sm font-bold max-w-full truncate">df.s</h4>
+                                                            <p class="lg:text-sm sm:text-xs text-[10px] text-gray-500 max-w-full truncate">توضیحات محصول</p>
                                                         </div>
-                                                        <div class="flex gap-1 justify-start items-center font-bold max-lg:text-sm max-sm:text-xs">
-                                                            <span>55,555,555</span>
-                                                            <span>تومان</span>
+                                                        <div class="flex flex-col gap-0.5">
+                                                            <div class="flex gap-2 justify-start items-center">
+                                                                <del class="flex gap-2 justify-start items-center text-gray-500">
+                                                                    <div class="flex gap-1 justify-start items-center lg:text-sm sm:text-xs text-[10px]">
+                                                                        <span>55,555,555</span>
+                                                                        <span>تومان</span>
+                                                                    </div>
+                                                                </del>
+                                                                <span class="px-2 py-1 font-bold lg:text-[10px] sm:text-[8px] text-[6px] text-white rounded-xl bg-(--buttom)">40%</span>
+                                                            </div>
+                                                            <div class="flex gap-1 justify-start items-center font-bold max-lg:text-sm max-sm:text-xs">
+                                                                <span>55,555,555</span>
+                                                                <span>تومان</span>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                        <div class="w-full mx-auto flex gap-1 justify-between bg-(--primary_color) rounded-lg xl:h-35 lg:h-32 sm:h-27 h-23">
-                                            <div class="w-5/12 h-full flex justify-center items-center p-2">
-                                                <img onerror="this.onerror=null;this.src='{{ asset('assets/img/defaultPicture.jpg') }}'" src="{{asset('assets/img/silyder.producte/01.png')}}" alt=""
-                                                    class="min-w-8/12 min-h-8/12 max-w-full max-h-full">
-                                            </div>
-                                            <div class="w-7/10 flex items-center justify-start relative">
-        
-                                                <div class="w-full rounded-b-xl flex flex-col gap-1 justify-center p-3">
-                                                    <div class="flex flex-col ">
-                                                        <h4 class="xl:text-xl lg:text-lg max-sm:text-sm font-bold max-w-full truncate">df.s</h4>
-                                                        <p class="lg:text-sm sm:text-xs text-[10px] text-gray-500 max-w-full truncate">توضیحات محصول</p>
-                                                    </div>
-                                                    <div class="flex flex-col gap-0.5">
-                                                        <div class="flex gap-2 justify-start items-center">
-                                                            <del class="flex gap-2 justify-start items-center text-gray-500">
-                                                                <div class="flex gap-1 justify-start items-center lg:text-sm sm:text-xs text-[10px]">
-                                                                    <span>55,555,555</span>
-                                                                    <span>تومان</span>
-                                                                </div>
-                                                            </del>
-                                                            <span class="px-2 py-1 font-bold lg:text-[10px] sm:text-[8px] text-[6px] text-white rounded-xl bg-(--buttom)">40%</span>
+                                            <div class="w-full mx-auto flex gap-1 justify-between bg-(--primary_color) rounded-lg xl:h-35 lg:h-32 sm:h-27 h-23">
+                                                <div class="w-5/12 h-full flex justify-center items-center p-2">
+                                                    <img onerror="this.onerror=null;this.src='{{ asset('assets/img/defaultPicture.jpg') }}'" src="{{asset('assets/img/silyder.producte/01.png')}}" alt=""
+                                                        class="min-w-8/12 min-h-8/12 max-w-full max-h-full">
+                                                </div>
+                                                <div class="w-7/10 flex items-center justify-start relative">
+            
+                                                    <div class="w-full rounded-b-xl flex flex-col gap-1 justify-center p-3">
+                                                        <div class="flex flex-col ">
+                                                            <h4 class="xl:text-xl lg:text-lg max-sm:text-sm font-bold max-w-full truncate">df.s</h4>
+                                                            <p class="lg:text-sm sm:text-xs text-[10px] text-gray-500 max-w-full truncate">توضیحات محصول</p>
                                                         </div>
-                                                        <div class="flex gap-1 justify-start items-center font-bold max-lg:text-sm max-sm:text-xs">
-                                                            <span>55,555,555</span>
-                                                            <span>تومان</span>
+                                                        <div class="flex flex-col gap-0.5">
+                                                            <div class="flex gap-2 justify-start items-center">
+                                                                <del class="flex gap-2 justify-start items-center text-gray-500">
+                                                                    <div class="flex gap-1 justify-start items-center lg:text-sm sm:text-xs text-[10px]">
+                                                                        <span>55,555,555</span>
+                                                                        <span>تومان</span>
+                                                                    </div>
+                                                                </del>
+                                                                <span class="px-2 py-1 font-bold lg:text-[10px] sm:text-[8px] text-[6px] text-white rounded-xl bg-(--buttom)">40%</span>
+                                                            </div>
+                                                            <div class="flex gap-1 justify-start items-center font-bold max-lg:text-sm max-sm:text-xs">
+                                                                <span>55,555,555</span>
+                                                                <span>تومان</span>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                        <div class="w-full mx-auto flex gap-1 justify-between bg-(--primary_color) rounded-lg xl:h-35 lg:h-32 sm:h-27 h-23">
-                                            <div class="w-5/12 h-full flex justify-center items-center p-2">
-                                                <img onerror="this.onerror=null;this.src='{{ asset('assets/img/defaultPicture.jpg') }}'" src="{{asset('assets/img/silyder.producte/01.png')}}" alt=""
-                                                    class="min-w-8/12 min-h-8/12 max-w-full max-h-full">
-                                            </div>
-                                            <div class="w-7/10 flex items-center justify-start relative">
-        
-                                                <div class="w-full rounded-b-xl flex flex-col gap-1 justify-center p-3">
-                                                    <div class="flex flex-col ">
-                                                        <h4 class="xl:text-xl lg:text-lg max-sm:text-sm font-bold max-w-full truncate">df.s</h4>
-                                                        <p class="lg:text-sm sm:text-xs text-[10px] text-gray-500 max-w-full truncate">توضیحات محصول</p>
-                                                    </div>
-                                                    <div class="flex flex-col gap-0.5">
-                                                        <div class="flex gap-2 justify-start items-center">
-                                                            <del class="flex gap-2 justify-start items-center text-gray-500">
-                                                                <div class="flex gap-1 justify-start items-center lg:text-sm sm:text-xs text-[10px]">
-                                                                    <span>55,555,555</span>
-                                                                    <span>تومان</span>
-                                                                </div>
-                                                            </del>
-                                                            <span class="px-2 py-1 font-bold lg:text-[10px] sm:text-[8px] text-[6px] text-white rounded-xl bg-(--buttom)">40%</span>
+                                            <div class="w-full mx-auto flex gap-1 justify-between bg-(--primary_color) rounded-lg xl:h-35 lg:h-32 sm:h-27 h-23">
+                                                <div class="w-5/12 h-full flex justify-center items-center p-2">
+                                                    <img onerror="this.onerror=null;this.src='{{ asset('assets/img/defaultPicture.jpg') }}'" src="{{asset('assets/img/silyder.producte/01.png')}}" alt=""
+                                                        class="min-w-8/12 min-h-8/12 max-w-full max-h-full">
+                                                </div>
+                                                <div class="w-7/10 flex items-center justify-start relative">
+            
+                                                    <div class="w-full rounded-b-xl flex flex-col gap-1 justify-center p-3">
+                                                        <div class="flex flex-col ">
+                                                            <h4 class="xl:text-xl lg:text-lg max-sm:text-sm font-bold max-w-full truncate">df.s</h4>
+                                                            <p class="lg:text-sm sm:text-xs text-[10px] text-gray-500 max-w-full truncate">توضیحات محصول</p>
                                                         </div>
-                                                        <div class="flex gap-1 justify-start items-center font-bold max-lg:text-sm max-sm:text-xs">
-                                                            <span>55,555,555</span>
-                                                            <span>تومان</span>
+                                                        <div class="flex flex-col gap-0.5">
+                                                            <div class="flex gap-2 justify-start items-center">
+                                                                <del class="flex gap-2 justify-start items-center text-gray-500">
+                                                                    <div class="flex gap-1 justify-start items-center lg:text-sm sm:text-xs text-[10px]">
+                                                                        <span>55,555,555</span>
+                                                                        <span>تومان</span>
+                                                                    </div>
+                                                                </del>
+                                                                <span class="px-2 py-1 font-bold lg:text-[10px] sm:text-[8px] text-[6px] text-white rounded-xl bg-(--buttom)">40%</span>
+                                                            </div>
+                                                            <div class="flex gap-1 justify-start items-center font-bold max-lg:text-sm max-sm:text-xs">
+                                                                <span>55,555,555</span>
+                                                                <span>تومان</span>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
+            
+            
                                         </div>
-        
-        
-                                    </div>
-                                </div>
-                                <div class="w-full flex flex-col items-center gap-5 bg-(--product) rounded-2xl py-5">
-                                    <div class="w-11/12 mx-auto">
-                                        <div class="w-full">
-                                            <span class="text-[30px]  items-end">{{$product_label->label_1}}</span>
-                                        </div>
-                                        <div class="w-full min-h-[1px] max-h-[1px] bg-white rounded-full"></div>
-                                    </div>
-                                    <div class="w-11/12 flex flex-col gap-5 items-center">
-                                        <div class="w-full mx-auto flex gap-1 justify-between bg-(--primary_color) rounded-lg xl:h-35 lg:h-32 sm:h-27 h-23">
-                                            <div class="w-5/12 h-full flex justify-center items-center p-2">
-                                                <img onerror="this.onerror=null;this.src='{{ asset('assets/img/defaultPicture.jpg') }}'" src="{{asset('assets/img/silyder.producte/01.png')}}" alt=""
-                                                    class="min-w-8/12 min-h-8/12 max-w-full max-h-full">
-                                            </div>
-                                            <div class="w-7/10 flex items-center justify-start relative">
-        
-                                                <div class="w-full rounded-b-xl flex flex-col gap-1 justify-center p-3">
-                                                    <div class="flex flex-col ">
-                                                        <h4 class="xl:text-xl lg:text-lg max-sm:text-sm font-bold max-w-full truncate">df.s</h4>
-                                                        <p class="lg:text-sm sm:text-xs text-[10px] text-gray-500 max-w-full truncate">توضیحات محصول</p>
-                                                    </div>
-                                                    <div class="flex flex-col gap-0.5">
-                                                        <div class="flex gap-2 justify-start items-center">
-                                                            <del class="flex gap-2 justify-start items-center text-gray-500">
-                                                                <div class="flex gap-1 justify-start items-center lg:text-sm sm:text-xs text-[10px]">
-                                                                    <span>55,555,555</span>
-                                                                    <span>تومان</span>
-                                                                </div>
-                                                            </del>
-                                                            <span class="px-2 py-1 font-bold lg:text-[10px] sm:text-[8px] text-[6px] text-white rounded-xl bg-(--buttom)">40%</span>
-                                                        </div>
-                                                        <div class="flex gap-1 justify-start items-center font-bold max-lg:text-sm max-sm:text-xs">
-                                                            <span>55,555,555</span>
-                                                            <span>تومان</span>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="w-full mx-auto flex gap-1 justify-between bg-(--primary_color) rounded-lg xl:h-35 lg:h-32 sm:h-27 h-23">
-                                            <div class="w-5/12 h-full flex justify-center items-center p-2">
-                                                <img onerror="this.onerror=null;this.src='{{ asset('assets/img/defaultPicture.jpg') }}'" src="{{asset('assets/img/silyder.producte/01.png')}}" alt=""
-                                                    class="min-w-8/12 min-h-8/12 max-w-full max-h-full">
-                                            </div>
-                                            <div class="w-7/10 flex items-center justify-start relative">
-        
-                                                <div class="w-full rounded-b-xl flex flex-col gap-1 justify-center p-3">
-                                                    <div class="flex flex-col ">
-                                                        <h4 class="xl:text-xl lg:text-lg max-sm:text-sm font-bold max-w-full truncate">df.s</h4>
-                                                        <p class="lg:text-sm sm:text-xs text-[10px] text-gray-500 max-w-full truncate">توضیحات محصول</p>
-                                                    </div>
-                                                    <div class="flex flex-col gap-0.5">
-                                                        <div class="flex gap-2 justify-start items-center">
-                                                            <del class="flex gap-2 justify-start items-center text-gray-500">
-                                                                <div class="flex gap-1 justify-start items-center lg:text-sm sm:text-xs text-[10px]">
-                                                                    <span>55,555,555</span>
-                                                                    <span>تومان</span>
-                                                                </div>
-                                                            </del>
-                                                            <span class="px-2 py-1 font-bold lg:text-[10px] sm:text-[8px] text-[6px] text-white rounded-xl bg-(--buttom)">40%</span>
-                                                        </div>
-                                                        <div class="flex gap-1 justify-start items-center font-bold max-lg:text-sm max-sm:text-xs">
-                                                            <span>55,555,555</span>
-                                                            <span>تومان</span>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="w-full mx-auto flex gap-1 justify-between bg-(--primary_color) rounded-lg xl:h-35 lg:h-32 sm:h-27 h-23">
-                                            <div class="w-5/12 h-full flex justify-center items-center p-2">
-                                                <img onerror="this.onerror=null;this.src='{{ asset('assets/img/defaultPicture.jpg') }}'" src="{{asset('assets/img/silyder.producte/01.png')}}" alt=""
-                                                    class="min-w-8/12 min-h-8/12 max-w-full max-h-full">
-                                            </div>
-                                            <div class="w-7/10 flex items-center justify-start relative">
-        
-                                                <div class="w-full rounded-b-xl flex flex-col gap-1 justify-center p-3">
-                                                    <div class="flex flex-col ">
-                                                        <h4 class="xl:text-xl lg:text-lg max-sm:text-sm font-bold max-w-full truncate">df.s</h4>
-                                                        <p class="lg:text-sm sm:text-xs text-[10px] text-gray-500 max-w-full truncate">توضیحات محصول</p>
-                                                    </div>
-                                                    <div class="flex flex-col gap-0.5">
-                                                        <div class="flex gap-2 justify-start items-center">
-                                                            <del class="flex gap-2 justify-start items-center text-gray-500">
-                                                                <div class="flex gap-1 justify-start items-center lg:text-sm sm:text-xs text-[10px]">
-                                                                    <span>55,555,555</span>
-                                                                    <span>تومان</span>
-                                                                </div>
-                                                            </del>
-                                                            <span class="px-2 py-1 font-bold lg:text-[10px] sm:text-[8px] text-[6px] text-white rounded-xl bg-(--buttom)">40%</span>
-                                                        </div>
-                                                        <div class="flex gap-1 justify-start items-center font-bold max-lg:text-sm max-sm:text-xs">
-                                                            <span>55,555,555</span>
-                                                            <span>تومان</span>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-        
-        
-                                    </div>
-                                </div> -->
+                                    </div> -->
                 <div class="w-full flex flex-col items-center gap-5 bg-[#fff] rounded-2xl py-5 shadow-[0_20px_25px_-5px] shadow-zinc-300">
                     <div class="w-11/12 mx-auto">
                         <div class="w-full">
@@ -1628,9 +1635,9 @@
         $commentArray = [
             'مجید صابری' => 'بنده از جمله مغازه دارانی هستم که با اقای وفادار همکاری میکنم خیلی خوب و با کیفیت هست محصولاتشون',
             'سلماز اکبری' => 'قیمت خوب 
-                کیفیت خوب
-                تضمین کالا
-                ',
+                    کیفیت خوب
+                    تضمین کالا
+                    ',
             'فریبا شاهی' => 'منصفانه و خوب همچین پخشی ندیدم ',
             'کریم زینالی' => 'قیمت مناسب کیفیت خوب ',
         ]
@@ -2208,10 +2215,11 @@
         localStorage.removeItem('vafadarLocalStorageProducts');
     }
 
-    function show_this_product(item) {
-        console.log('sdhf.shdf')
-        item.children[0].children[2].classList.toggle('translate-y-full')
-        item.children[0].children[2].classList.toggle('-translate-y-5')
+
+    function like_dislike(item) {
+        // console.log('sdhf.shdf')
+        item.children[0].classList.toggle('hidden')
+        item.children[1].classList.toggle('hidden')
     }
 </script>
 
