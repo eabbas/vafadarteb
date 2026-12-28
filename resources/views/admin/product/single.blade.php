@@ -19,61 +19,6 @@
         $outOfStockSimple = !$isVariableProduct && ((int) ($product->count ?? 0)) < 1;
         $hasDisplayedDiscount = !$needsPriceInquiry && $primaryPrice > 0 && $finalProductPrice < $primaryPrice;
     @endphp
-<style>
-.ds{
-    --ds-navy:#031522;--ds-blue:#0B304A;--ds-blue-text:#0E2E48;
-    --ds-gold:#FBC830;--ds-gold-hover:#D99A16;--ds-surface:#F1F5F9;
-    --ds-border:#E2E8F0;--ds-muted:#64748B;--ds-gold-pale:#FFF7D6;
-    color:var(--ds-blue-text);background:#fff;overflow-x:clip;
-}
-.ds h1,.ds h2,.ds h3,.ds h4,.ds h5,.ds h6{color:var(--ds-navy)}
-.ds nav{color:var(--ds-muted)}
-.ds nav a{color:var(--ds-blue);transition:color .2s}
-.ds nav a:hover{color:var(--ds-gold-hover)}
-.ds-in{animation:dsIn .5s ease both}
-@keyframes dsIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.ds img{transition:opacity .25s,transform .3s}
-.ds .gallery:hover img{transform:scale(1.06)}
-.ds .ds-thumb{background:#fff;border-color:var(--ds-border);transition:border-color .2s,box-shadow .2s}
-.ds .ds-thumb.ring-2{--tw-ring-color:var(--ds-gold);border-color:var(--ds-gold)}
-.ds #mainImage{background:linear-gradient(145deg,#F1F5F9 0%,#fff 100%)}
-.ds [data-step]{background:var(--ds-navy)!important;color:#fff!important;border-color:#fff!important}
-.ds [data-step]:hover{background:var(--ds-blue)!important}
-.ds-cart>div{width:100%;height:4rem}
-.ds-cart>div>button:not([data-state]),.ds-cart>div>a{
-    width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:.5rem;
-    background:var(--ds-gold)!important;color:var(--ds-navy)!important;border:0;
-    border-radius:10px;font-size:20px;font-weight:700;transition:.25s
-}
-.ds-cart>div>button:not([data-state]):hover:enabled,.ds-cart>div>a:hover{
-    background:var(--ds-gold-hover)!important;transform:translateY(-2px)
-}
-.ds-cart>div>button:active:enabled{transform:scale(.97)}
-.ds-cart>div>div{width:100%;height:100%;padding:0;gap:0;background:var(--ds-surface)!important;border:1px solid var(--ds-border);border-radius:10px;overflow:hidden}
-.ds-cart [data-state],.ds-cart input{color:var(--ds-blue)!important}
-.ds-cart [data-state]{height:100%;font-size:28px;transition:.2s}
-.ds-cart [data-state]:hover:enabled{background:var(--ds-surface)}
-.ds-cart [data-state]:active{transform:scale(.9)}
-.ds-cart .animate-spin{border-color:var(--ds-blue);border-top-color:transparent}
-.ds-cart button:disabled{background:#e2e8f0!important;color:#64748b!important;opacity:1!important}
-.ds-price{transition:all .3s}
-.ds .ds-benefits{background:linear-gradient(110deg,#0B304A 0%,#031522 100%);color:#fff;border-color:#0B304A}
-.ds .ds-benefits svg{fill:var(--ds-gold)!important}
-.ds .ds-benefits span{color:#fff!important}
-.ds .ds-benefits span + span{color:#cbd5e1!important}
-.ds .ds-feature-icon{background:var(--ds-gold)!important}
-.ds .ds-feature-icon svg{fill:var(--ds-blue)!important}
-.ds .ds-feature-icon + div span:first-child{color:var(--ds-blue-text)!important}
-.ds .ds-feature-icon + div span:last-child{color:var(--ds-muted)!important}
-.ds .ds-description{background:#f8fafc;border:1px solid var(--ds-border);color:var(--ds-blue-text)}
-.ds .ds-description :where(p,span,li,strong,b,em,small,div){color:var(--ds-blue-text)!important}
-.ds .ds-description :where(h1,h2,h3,h4,h5,h6){color:var(--ds-navy)!important}
-.ds .ds-description a{color:var(--ds-blue)!important;text-decoration-color:var(--ds-gold)}
-.ds .ds-description a:hover{color:var(--ds-gold-hover)!important}
-.ds .product-tab-btn{transition:all .2s}
-.ds .product-tab-btn.border-\[\#FBC830\]{color:var(--ds-blue-text)}
-@media(prefers-reduced-motion:reduce){.ds *{animation:none!important;transition:none!important}}
-</style>
                     @php
                         // ویژگی‌های هم‌نام (مثلاً چند «رنگ») یک‌جا جمع می‌شوند: رنگ: اولی / دومی / سومی
                         $groupedAttributes = collect($product->attributes)
@@ -85,50 +30,136 @@
                                 ->values())
                             ->filter(fn($values) => $values->isNotEmpty());
                     @endphp
-<div class="ds pb-10">
-<nav class="w-11/12 max-w-[1800px] mx-auto flex flex-wrap gap-3 items-center text-[20px] max-lg:text-[12px] my-6">
- <a href="{{ route('home') }}">صفحه اصلی</a><span>‹</span>
- @if ($category)
- <form action="{{ route('search.page') }}" method="POST">@csrf<input type="hidden" name="categoryId" value="{{ $category->id }}"><button type="submit" class="cursor-pointer hover:text-[#D99A16] transition">{{ $category->title }}</button></form>
- @else <span>بدون دسته بندی</span> @endif
- <span>‹</span><a href="{{ route('product.show', $product->id) }}">{{ $product->title }}</a>
-</nav>
-<section class="w-11/12 max-w-[1800px] mx-auto flex gap-10 max-lg:flex-col">
- <div class="ds-in w-1/2 max-lg:w-full flex flex-col gap-4 min-w-0 max-lg:order-last">
-  <span class="text-[30px] text-[#0B304A]">{{ $category->title ?? '' }}</span>
-  <h1 class="text-[#031522] text-[40px] max-lg:text-[25px] leading-tight">{{ $product->title }}</h1>
-  @if ($product->summary)<div class="w-[90%] max-lg:w-full text-[22px] max-lg:text-[16px] leading-10 max-lg:leading-8 text-[#64748B]">{!! $product->summary !!}</div>@endif
-  @foreach ($groupedAttributes->except('رنگ')->take(4) as $key => $values)
-  <div class="flex gap-3 items-center text-[19px] max-lg:text-[16px] text-[#64748B]"><span class="size-[25px] shrink-0 rounded-full bg-[#FBC830] flex items-center justify-center"><svg class = "size-5 fill-[#031522] max-lg:size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M441 103c9.4 9.4 9.4 24.6 0 33.9L177 401c-9.4 9.4-24.6 9.4-33.9 0L7 265c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l119 119L407 103c9.4-9.4 24.6-9.4 33.9 0z"/></svg></span>{{ $key }}: {{ $values->implode(' / ') }}</div>
-  @endforeach
-                    @if (!empty($product->product_features))
-                        <div class="mt-5 space-y-4" id="productFeatureSelector">
-                            <div>
-                                <h3 class="font-bold text-sm">انتخاب ویژگی‌های محصول</h3>
-                                <p class="text-xs text-[#8c908e] mt-1">
-                                    برای مشاهده گزینه‌های بعدی، ابتدا یک مورد را انتخاب کنید.
-                                </p>
-                            </div>
 
-                            <div id="productFeatureLevels" class="space-y-4"></div>
+    @php $isFavorite = in_array($product->id, $favoriteProductIds ?? []); @endphp
+<style>
+.pp-page{--pastel-purple:#0F8B8D;--cream-color:#EAF5F8;overflow-x:clip}
+.pp-cart>div{width:100%;height:100%}
+.pp-cart>div>button:not([data-state]),.pp-cart>div>a{width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:.5rem;border:0;border-radius:1rem;background:#0d9488!important;color:#fff!important;font-size:1rem;font-weight:700;box-shadow:0 10px 15px -3px rgba(13,148,136,.25);transition:.2s;cursor:pointer}
+.pp-cart>div>button:not([data-state]):hover:enabled,.pp-cart>div>a:hover{background:#0f766e!important}
+.pp-cart>div>button:active:enabled{transform:scale(.96)}
+.pp-cart>div>button:disabled{opacity:.5!important;cursor:not-allowed}
+.pp-cart>div>div{width:100%;height:100%;padding:0;gap:0;overflow:hidden;border:1px solid #e2e8f0;border-radius:1rem;background:#fff!important}
+.pp-cart [data-state]{height:100%;font-size:26px;color:#0f766e!important}
+.pp-cart input{color:#0f172a!important}
+.pp-cart .animate-spin{border-color:#0d9488;border-top-color:transparent}
+@media (max-width:1023.98px){.pp-cart>div>button:not([data-state]),.pp-cart>div>a{font-size:.8rem;border-radius:.75rem}}
+.pp-desc a{color:#0d9488;text-decoration:underline}
+.pp-desc img{max-width:100%;height:auto}
+.pp-desc ul{list-style:disc;padding-inline-start:1.5rem}
+.pp-desc ol{list-style:decimal;padding-inline-start:1.5rem}
+</style>
 
-                            <p id="featureSelectionHint" class="text-xs text-[#8c908e]">
-                                لطفاً ویژگی‌های محصول را انتخاب کنید.
-                            </p>
+<div class="pp-page bg-gradient-to-b from-sky-50 via-white to-sky-50 text-slate-800 pb-28 lg:pb-12">
+    <div class="mx-auto w-11/12 max-w-[1800px] pt-6">
+
+        {{-- breadcrumb --}}
+        <nav aria-label="breadcrumb" class="mb-6 flex w-fit max-w-full items-center gap-2 rounded-xl bg-sky-50 px-4 py-2 text-xs text-slate-500 shadow-sm shadow-sky-100">
+            <a href="{{ route('home') }}" class="shrink-0 hover:text-teal-600">صفحه اصلی</a>
+            <span>/</span>
+            @if ($category)
+                <form action="{{ route('search.page') }}" method="POST" class="shrink-0">
+                    @csrf
+                    <input type="hidden" name="categoryId" value="{{ $category->id }}">
+                    <button type="submit" class="cursor-pointer hover:text-teal-600">{{ $category->title }}</button>
+                </form>
+            @else
+                <span class="shrink-0">بدون دسته بندی</span>
+            @endif
+            <span>/</span>
+            <a href="{{ route('product.show', $product->id) }}" class="truncate text-slate-700">{{ $product->title }}</a>
+        </nav>
+
+        <section id="singleProduct" class="grid items-start gap-8 lg:grid-cols-2 lg:gap-14">
+
+            {{-- گالری --}}
+            <div class="mx-auto w-full min-w-0 max-w-lg lg:order-2 lg:max-w-none">
+                <div class="group relative aspect-square overflow-hidden rounded-[2rem] bg-sky-100 shadow-lg shadow-sky-100">
+                    <img id="mainImage" src="{{ $mainImage ?: asset('storage/default.png') }}" alt="{{ $product->title }}" class="h-full w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105">
+                    @if ($product->is_best_seller ?? false)
+                        <span class="absolute right-4 top-4 rounded-full bg-amber-300 px-4 py-1.5 text-xs font-bold">پر فروش</span>
+                    @endif
+                    <button type="button" id="ppZoomBtn" aria-label="بزرگنمایی" class="absolute left-4 top-4 z-10 flex size-11 cursor-pointer items-center justify-center rounded-full bg-white shadow-md transition hover:scale-110">
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                    </button>
+                    <div class="absolute bottom-4 right-4 z-10 flex gap-2">
+                        <button type="button" data-step="-1" aria-label="تصویر قبلی" class="size-9 cursor-pointer rounded-full bg-white text-2xl shadow-md transition hover:scale-110">‹</button>
+                        <button type="button" data-step="1" aria-label="تصویر بعدی" class="size-9 cursor-pointer rounded-full bg-white text-2xl shadow-md transition hover:scale-110">›</button>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex gap-3 overflow-x-auto p-1 touch-pan-x" style="scrollbar-width:none;">
+                    <div class="gallery ds-thumb w-20 sm:w-24 aspect-square shrink-0 cursor-pointer overflow-hidden rounded-2xl border-2 border-blue-500 ring-2 ring-blue-500">
+                        <img class="size-full object-cover" src="{{ $mainImage ?: asset('storage/default.png') }}" alt="{{ $product->title }}">
+                    </div>
+                    @foreach ($galleryMedia as $media)
+                        <div class="gallery ds-thumb w-20 sm:w-24 aspect-square shrink-0 cursor-pointer overflow-hidden rounded-2xl border-2 border-transparent">
+                            <img class="size-full object-cover" loading="lazy" src="{{ asset('storage/' . ($media->media_path ?? 'default.png')) }}" alt="{{ $product->title }}">
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+
+            {{-- اطلاعات محصول --}}
+            <div class="flex min-w-0 flex-col gap-6 lg:order-1">
+                <div>
+                    @unless ($isVariableProduct)
+                        @if ($outOfStockSimple)
+                            <span class="mb-4 inline-flex items-center gap-2 rounded-full bg-rose-50 px-4 py-1.5 text-xs font-medium text-rose-700"><span class="size-2 rounded-full bg-rose-500"></span> ناموجود</span>
+                        @else
+                            <span class="mb-4 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-4 py-1.5 text-xs font-medium text-emerald-700"><span class="size-2 rounded-full bg-emerald-500"></span> موجود در انبار</span>
+                        @endif
+                    @endunless
+
+                    <h1 class="text-2xl font-extrabold leading-relaxed text-slate-900 sm:text-4xl sm:leading-snug">{{ $product->title }}</h1>
+
+                    @if ($product->brand)
+                        <div class="mt-2 flex items-center gap-3 text-sm text-slate-500">
+                            @if ($product->brand->logo_path)
+                                <img src="{{ asset('storage/' . $product->brand->logo_path) }}" alt="" class="h-8 max-w-24 object-contain">
+                            @endif
+                            <span>{{ $product->brand->title }}</span>
                         </div>
                     @endif
 
+                    @if ($product->summary)
+                        <div class="mt-4 text-sm leading-8 text-slate-500">{!! $product->summary !!}</div>
+                    @endif
 
-  <div class="ds-price flex flex-wrap items-center gap-6 {{ $needsPriceInquiry ? 'hidden' : '' }}" id="priceBox">
-   <div class="flex items-baseline gap-2"><span class="mainPrice text-[35px] max-lg:text-[20px]" id="featureMainPrice">{{ $isFreeByThirdPrice ? 'رایگان' : ($needsPriceInquiry ? '' : number_format($finalProductPrice)) }}</span><span class="text-[20px]" id="featurePriceUnit">{{ (!$isFreeByThirdPrice && !$needsPriceInquiry) ? 'تومان' : '' }}</span></div>
-   <div class="secondary-price {{ $hasDisplayedDiscount ? 'flex' : 'hidden' }} items-center gap-4" id="featureOldPriceWrap">
-    <del class="abolished text-[27px] max-lg:text-[17px] text-[#64748B]" id="featureOldPrice">{{ $hasDisplayedDiscount ? number_format($primaryPrice) : '' }}</del>
-    <span class="percent {{ $hasDisplayedDiscount ? '' : 'hidden' }} px-4 py-1 rounded-[20px] border border-[#F5D66E] bg-[#FFF7D6] text-[#0E2E48] text-[18px] max-lg:text-[15px]" id="featureDiscount">{{ $hasDisplayedDiscount ? round((1 - $finalProductPrice / $primaryPrice) * 100).'%' : '' }}</span>
-   </div>
-  </div>
-  <div class="flex gap-6 items-center">
-   <div class="ds-cart w-[380px] max-lg:w-full">
-<div class="w-full h-12 addToCartBtns" data-product-id="{{ $product->id }}"
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        @foreach ($groupedAttributes->except('رنگ')->take(4) as $key => $values)
+                            <span class="rounded-full bg-sky-50 px-3 py-1.5 text-xs text-slate-600">{{ $key }}: {{ $values->implode(' / ') }}</span>
+                        @endforeach
+                    </div>
+                </div>
+
+                @if (!empty($product->product_features))
+                    <div class="space-y-4 border-t border-slate-200 pt-5" id="productFeatureSelector">
+                        <div>
+                            <h3 class="text-sm font-bold">انتخاب ویژگی‌های محصول</h3>
+                            <p class="mt-1 text-xs text-slate-400">برای مشاهده گزینه‌های بعدی، ابتدا یک مورد را انتخاب کنید.</p>
+                        </div>
+                        <div id="productFeatureLevels" class="space-y-4"></div>
+                        <p id="featureSelectionHint" class="text-xs text-slate-400">لطفاً ویژگی‌های محصول را انتخاب کنید.</p>
+                    </div>
+                @endif
+
+                {{-- قیمت و خرید --}}
+                <div class="border-t border-slate-200 pt-5">
+                    <div class="flex flex-wrap items-baseline gap-x-6 gap-y-2 {{ $needsPriceInquiry ? 'hidden' : '' }}" id="priceBox">
+                        <div class="{{ $hasDisplayedDiscount ? 'flex' : 'hidden' }} items-center gap-2 secondary-price" id="featureOldPriceWrap">
+                            <del class="in-fa abolished text-xl text-slate-400" id="featureOldPrice">{{ $hasDisplayedDiscount ? number_format($primaryPrice) : '' }}</del>
+                            <span class="percent in-fa rounded-full bg-rose-50 px-2 py-1 text-xs font-medium text-rose-600 {{ $hasDisplayedDiscount ? '' : 'hidden' }}" id="featureDiscount">{{ $hasDisplayedDiscount ? round((1 - $finalProductPrice / $primaryPrice) * 100) . '٪' : '' }}</span>
+                        </div>
+                        <div class="flex items-baseline gap-2 text-slate-900">
+                            <span class="in-fa mainPrice text-3xl font-extrabold sm:text-4xl" id="featureMainPrice">{{ $isFreeByThirdPrice ? 'رایگان' : ($needsPriceInquiry ? '' : number_format($finalProductPrice)) }}</span>
+                            <span class="text-base font-semibold" id="featurePriceUnit">{{ (!$isFreeByThirdPrice && !$needsPriceInquiry) ? 'تومان' : '' }}</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 flex justify-end gap-3">
+                        <div class="pp-cart hidden h-14 min-w-0 flex-1 sm:h-16 lg:block">
+                            <div class="addToCartBtns" data-product-id="{{ $product->id }}"
                                      data-count="{{ $product->count ?? 0 }}" data-value-ids="[]" data-feature-value-id="" data-weight="{{ $product->weight ?? 0 }}"
                                      data-cart-key="product:{{ $product->id }}"
                                      data-original-price="{{ $product->primary_price ?? 0 }}"
@@ -137,241 +168,203 @@
                                      data-selected-features="[]">
 
                                     @if ($needsPriceInquiry)
-                                        <a href="tel:{{ $setting['footerPhone'] ?? '' }}" class="grid px-3 py-2 w-full text-xs place-items-center rounded-xl border border-[#FBC830] bg-[#FBC830] text-[#031522] font-bold">
+                                        <a href="tel:{{ $setting['footerPhone'] ?? '' }}">
                                             استعلام قیمت
                                         </a>
                                     @elseif ($outOfStockSimple)
-                                        <button type="button" disabled class="grid px-3 py-2 w-full text-xs place-items-center rounded-xl border border-[#FBC830] bg-[#FBC830] text-[#031522] font-bold opacity-50 cursor-not-allowed">
+                                        <button type="button" disabled>
                                             ناموجود
                                         </button>
                                     @else
                                         <button type="button" {{ (($product->count ?? 0) < 1) ? 'disabled' : '' }}
-                                            onclick="addToCart(this)" data-product-id="{{ $product->id }}"
-                                            class="grid px-3 py-2 w-full text-xs shrink-0 place-items-center rounded-xl border border-[#FBC830] bg-[#FBC830] !text-[#031522] font-bold shadow-[0_3px_10px_rgba(76,107,98,0.12)] transition-all duration-200 hover:brightness-110 hover:shadow-[0_5px_14px_rgba(76,107,98,0.18)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBC830] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 sm:p-2.5 p-1.5">
-                                            <svg class = "size-7 fill-current fill-[#031522]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M24 0C10.7 0 0 10.7 0 24S10.7 48 24 48H69.5c3.8 0 7.1 2.7 7.9 6.5l51.6 271c6.5 34 36.2 58.5 70.7 58.5H488c13.3 0 24-10.7 24-24s-10.7-24-24-24H199.7c-11.5 0-21.4-8.2-23.6-19.5L170.7 288H459.2c32.6 0 61.1-21.8 69.5-53.3l41-152.3C576.6 57 557.4 32 531.1 32h-411C111 12.8 91.6 0 69.5 0H24zM131.1 80H520.7L482.4 222.2c-2.8 10.5-12.3 17.8-23.2 17.8H161.6L131.1 80zM176 512a48 48 0 1 0 0-96 48 48 0 1 0 0 96zm336-48a48 48 0 1 0 -96 0 48 48 0 1 0 96 0z"/></svg><span>افزودن به سبد خرید</span>
+                                            onclick="addToCart(this)" data-product-id="{{ $product->id }}">
+                                            <svg class="size-5 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M24 0C10.7 0 0 10.7 0 24S10.7 48 24 48H69.5c3.8 0 7.1 2.7 7.9 6.5l51.6 271c6.5 34 36.2 58.5 70.7 58.5H488c13.3 0 24-10.7 24-24s-10.7-24-24-24H199.7c-11.5 0-21.4-8.2-23.6-19.5L170.7 288H459.2c32.6 0 61.1-21.8 69.5-53.3l41-152.3C576.6 57 557.4 32 531.1 32h-411C111 12.8 91.6 0 69.5 0H24zM131.1 80H520.7L482.4 222.2c-2.8 10.5-12.3 17.8-23.2 17.8H161.6L131.1 80zM176 512a48 48 0 1 0 0-96 48 48 0 1 0 0 96zm336-48a48 48 0 1 0 -96 0 48 48 0 1 0 96 0z"/></svg><span>افزودن به سبد خرید</span>
                                         </button>
                                     @endif
                                 </div>
+                        </div>
 
-                                
-   </div>
-   @php $isFavorite = in_array($product->id, $favoriteProductIds ?? []); @endphp
-   <button
-                            type="button"
-                            class="favorite-btn shrink-0 w-16 h-16 inline-flex items-center justify-center rounded-[10px] border border-[#E2E8F0] bg-white transition hover:bg-[#FFF7D6] disabled:opacity-60"
+                        <button type="button" class="favorite-btn flex size-14 shrink-0 cursor-pointer items-center justify-center rounded-2xl border border-slate-100 bg-white shadow-sm transition hover:text-rose-500 active:scale-90 disabled:opacity-60 sm:size-16"
                             data-favorited="{{ $isFavorite ? '1' : '0' }}"
                             data-add-url="{{ route('favoriteProduct.add', $product->id) }}"
                             data-remove-url="{{ route('favoriteProduct.remove', $product->id) }}"
                             aria-pressed="{{ $isFavorite ? 'true' : 'false' }}"
-                            aria-label="{{ $isFavorite ? 'حذف از پسندیده‌ها' : 'پسندیدن محصول' }}"
-                            title="{{ $isFavorite ? 'حذف از پسندیده‌ها' : 'پسندیدن محصول' }}"
-                        >
-                            <svg
-                                class="favorite-icon size-8 {{ $isFavorite ? 'text-red-500' : 'text-[#64748B]' }}"
-                                xmlns="http://www.w3.org/2000/svg"
-                                viewBox="0 0 24 24"
-                                fill="{{ $isFavorite ? 'currentColor' : 'none' }}"
-                                stroke="currentColor"
-                                stroke-width="2"
-                            >
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                            </svg>
+                            aria-label="{{ $isFavorite ? 'حذف از پسندیده‌ها' : 'پسندیدن محصول' }}">
+                            <svg class="favorite-icon size-6 {{ $isFavorite ? 'text-rose-500' : 'text-slate-700' }}" viewBox="0 0 24 24" fill="{{ $isFavorite ? 'currentColor' : 'none' }}" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                         </button>
-  </div>
-  <p class="text-xs text-rose-500 hidden" data-feature-stock-message></p>
-  <div class="w-full mt-2 mb-6">
-   <h3 class="text-[#0B304A] text-lg max-sm:text-base font-bold mb-3">توضیحات محصول</h3>
-   @if ($product->description)
-    <div class="ds-description w-full rounded-xl bg-slate-50 border border-slate-200 p-5 max-sm:p-3 text-slate-600 text-[15px] max-lg:text-sm leading-8 max-sm:leading-7">
-     {!! $product->description !!}
-    </div>
-   @elseif ($product->summary)
-    <div class="ds-description w-full rounded-xl bg-slate-50 border border-slate-200 p-5 max-sm:p-3 text-slate-600 text-[15px] max-lg:text-sm leading-8 max-sm:leading-7">
-     {!! $product->summary !!}
-    </div>
-   @else
-    <div class="w-full rounded-xl bg-slate-50 border border-slate-200 p-5 max-sm:p-3 text-sm text-slate-400">توضیحاتی برای این محصول ثبت نشده است.</div>
-   @endif
-  </div>
- </div>
- <div class="ds-in w-1/2 max-lg:w-full flex gap-5 max-lg:flex-col-reverse min-w-0 self-start">
-  <div class="w-[13%] shrink-0 flex flex-col gap-4 max-h-[560px] overflow-auto p-1 max-lg:w-full max-lg:flex-row">
-   <div class="gallery ds-thumb shrink-0 cursor-pointer rounded-[10px] overflow-hidden h-[90px] max-lg:w-[23%] border border-[#E2E8F0] ring-2 ring-[#FBC830]"><img class="size-full object-cover" src="{{ $mainImage ?: asset('storage/default.png') }}" alt="{{ $product->title }}"></div>
-   @foreach ($galleryMedia as $media)
-   <div class="gallery ds-thumb shrink-0 cursor-pointer rounded-[10px] overflow-hidden h-[90px] max-lg:w-[23%] border border-[#E2E8F0]"><img class="size-full object-cover" loading="lazy" src="{{ asset('storage/' . ($media->media_path ?? 'default.png')) }}" alt="{{ $product->title }}"></div>
-   @endforeach
-  </div>
-  <div class="relative grow min-w-0 min-h-[560px] max-lg:min-h-[300px] max-lg:h-[300px] rounded-[15px] overflow-hidden bg-[#F1F5F9] flex items-center justify-center">
-   <img id="mainImage" class="absolute inset-0 size-full object-cover" src="{{ $mainImage ?: asset('storage/default.png') }}" alt="{{ $product->title }}">
-   @if ($product->is_best_seller ?? false)<span class="absolute top-6 right-6 px-5 py-2 rounded-[10px] bg-[#FBC830]">پر فروش</span>@endif
-   <div class="absolute bottom-6 right-6 flex gap-4"><button type="button" data-step="-1" class="w-[35px] h-[35px] rounded-full bg-[#031522] text-white border border-white text-2xl cursor-pointer transition hover:scale-110">‹</button><button type="button" data-step="1" class="w-[35px] h-[35px] rounded-full bg-[#031522] text-white border border-white text-2xl cursor-pointer transition hover:scale-110">›</button></div>
-  </div>
- </div>
-</section>
-<section class = "ds-benefits w-11/12 max-w-[1800px] mx-auto mt-10 rounded-xl border">
-    <div class="ds-in w-full flex bg-transparent items-center p-5 gap-7 rounded-[10px] border-1 border-[#E2E8F0] shadow-sm max-lg:grid max-lg:grid-cols-2 max-lg:gap-3 max-lg:p-3 ">
-        <div class="w-[25%] max-lg:w-full max-lg:flex-col flex items-center gap-4 ">
-            <svg class = "size-11 fill-[#031522]" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg">
-                <title>award</title>
-                <path d="M28.641 26.578l-3.799-6.364c1.805-2.055 2.907-4.767 2.907-7.736 0-6.489-5.26-11.749-11.749-11.749s-11.749 5.26-11.749 11.749c0 2.943 1.082 5.633 2.87 7.695l-0.012-0.015-3.832 6.422c-0.111 0.183-0.176 0.404-0.176 0.64 0 0.691 0.56 1.251 1.251 1.251 0.071 0 0.14-0.006 0.207-0.017l-0.007 0.001 2.602-0.426 0.947 2.426c0.175 0.44 0.581 0.753 1.065 0.791l0.004 0c0.032 0.002 0.063 0.004 0.095 0.004 0.46-0 0.863-0.249 1.080-0.619l0.003-0.006 3.775-6.54c0.562 0.1 1.212 0.16 1.875 0.165l0.004 0c0.64-0.005 1.263-0.060 1.87-0.162l-0.069 0.010 3.769 6.526c0.22 0.376 0.622 0.625 1.082 0.625h0c0.031 0 0.063-0.002 0.094-0.004 0.488-0.037 0.896-0.35 1.067-0.783l0.003-0.008 0.947-2.426 2.602 0.426c0.060 0.010 0.129 0.016 0.2 0.016 0.691 0 1.251-0.56 1.251-1.251 0-0.236-0.065-0.457-0.179-0.645l0.003 0.006zM9.48 27.123l-0.369-0.945c-0.193-0.469-0.647-0.793-1.177-0.793-0.067 0-0.132 0.005-0.196 0.015l0.007-0.001-0.947 0.156 2.181-3.655c0.765 0.581 1.638 1.084 2.572 1.47l0.078 0.029zM6.75 12.5c0-5.109 4.141-9.25 9.25-9.25s9.25 4.141 9.25 9.25c0 5.109-4.141 9.25-9.25 9.25v0c-5.106-0.006-9.244-4.144-9.25-9.249v-0.001zM24.168 25.396c-0.060-0.010-0.129-0.016-0.199-0.016-0.527 0-0.978 0.326-1.163 0.787l-0.003 0.008-0.369 0.945-2.135-3.697c1.016-0.408 1.894-0.905 2.693-1.502l-0.031 0.022 2.155 3.609zM16 4.75c-4.28 0-7.75 3.47-7.75 7.75s3.47 7.75 7.75 7.75c4.28 0 7.75-3.47 7.75-7.75v0c-0.005-4.278-3.472-7.745-7.75-7.75h-0zM16 17.75c-2.899 0-5.25-2.351-5.25-5.25s2.351-5.25 5.25-5.25c2.899 0 5.25 2.351 5.25 5.25v0c-0.004 2.898-2.352 5.246-5.25 5.25h-0zM18.666 10.651h-1.129l-0.349-1.072c-0.208-0.459-0.662-0.772-1.188-0.772s-0.981 0.313-1.185 0.764l-0.003 0.008-0.349 1.072h-1.128c-0 0-0 0-0 0-0.69 0-1.25 0.559-1.25 1.25 0 0.414 0.201 0.781 0.512 1.009l0.004 0.002 0.912 0.664-0.349 1.071c-0.039 0.116-0.061 0.249-0.061 0.387 0 0.69 0.56 1.25 1.25 1.25 0.276 0 0.531-0.089 0.738-0.241l-0.004 0.002 0.913-0.663 0.913 0.663c0.203 0.149 0.458 0.238 0.734 0.238 0.69 0 1.25-0.56 1.25-1.25 0-0.138-0.022-0.271-0.064-0.396l0.003 0.009-0.348-1.071 0.912-0.663c0.314-0.23 0.516-0.597 0.516-1.012 0-0.69-0.56-1.25-1.25-1.25-0 0-0 0-0 0h0z"></path>
-            </svg>
-            <div class="flex flex-col gap-1 items-end justify-center  max-lg:order-1">
-                <span class = "text-[#031522] text-[20px] lg:text-nowrap max-lg:text-[17px]">تضمین اصالت کالا</span>
-                <span class = "text-[#64748B] lg:text-nowrap max-lg:text-[15px]">همراه با گارانتی معتبر</span>
-            </div>
-        </div>
-        <div class="w-[1px] h-[70px] bg-[#496174] max-lg:hidden"></div>
-        <div class="w-[25%] max-lg:w-full max-lg:flex-col flex items-center gap-4">
-            <svg class = "size-11 fill-[#031522] max-lg:order-first" viewBox="0 0 17 17" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                <g id="SVGRepo_bgCarrier" stroke-width="0"/>
-                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/>
-                <g id="SVGRepo_iconCarrier"> <path d="M15.668 6.017c-0.957-3.557-3.863-6.017-7.168-6.017-3.295 0-6.212 2.464-7.168 6.017-0.747 0.082-1.332 0.712-1.332 1.483v4c0 0.625 0.382 1.16 0.924 1.385 0.194 1.747 1.663 3.115 3.461 3.115h2.707c0.207 0.581 0.757 1 1.408 1h3c0.827 0 1.5-0.673 1.5-1.5s-0.673-1.5-1.5-1.5h-3c-0.651 0-1.201 0.419-1.408 1h-2.707c-1.208 0-2.217-0.86-2.449-2h1.064v-1h1v-5h-1v-1h-0.606c0.913-2.961 3.352-5 6.106-5 2.762 0 5.193 2.037 6.106 5h-0.606v1h-1v5h1v1h1.506c0.824 0 1.494-0.673 1.494-1.5v-4c0-0.771-0.585-1.401-1.332-1.483zM8.5 15h3c0.275 0 0.5 0.224 0.5 0.5s-0.225 0.5-0.5 0.5h-3c-0.275 0-0.5-0.224-0.5-0.5s0.225-0.5 0.5-0.5zM2 12h-0.506c-0.272 0-0.494-0.224-0.494-0.5v-4c0-0.276 0.222-0.5 0.494-0.5h0.506v5zM16 11.5c0 0.276-0.222 0.5-0.494 0.5h-0.506v-5h0.506c0.272 0 0.494 0.224 0.494 0.5v4z"/></g>
-            </svg>
-            <div class="flex flex-col gap-1 items-end justify-center">
-                <span class = "text-[#031522] text-[20px] lg:text-nowrap max-lg:text-[17px]">پشتیبانی تخصصی</span>
-                <span class = "text-[#64748B] lg:text-nowrap max-lg:text-[15px]">پاسخگویی در تمام ساعات</span>
-            </div>
-        </div>
-        <div class="w-[1px] h-[70px] bg-[#496174] max-lg:hidden"></div>
-        <div class="w-[25%] max-lg:w-full max-lg:flex-col flex items-center gap-4 ">
-            <svg class = "size-11 fill-[#031522] max-lg:order-first" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><path d="M112 0C85.5 0 64 21.5 64 48V96H16c-8.8 0-16 7.2-16 16s7.2 16 16 16H64 272c8.8 0 16 7.2 16 16s-7.2 16-16 16H64 48c-8.8 0-16 7.2-16 16s7.2 16 16 16H64 240c8.8 0 16 7.2 16 16s-7.2 16-16 16H64 16c-8.8 0-16 7.2-16 16s7.2 16 16 16H64 208c8.8 0 16 7.2 16 16s-7.2 16-16 16H64V416c0 53 43 96 96 96s96-43 96-96H384c0 53 43 96 96 96s96-43 96-96h32c17.7 0 32-14.3 32-32s-14.3-32-32-32V288 256 237.3c0-17-6.7-33.3-18.7-45.3L512 114.7c-12-12-28.3-18.7-45.3-18.7H416V48c0-26.5-21.5-48-48-48H112zM544 237.3V256H416V160h50.7L544 237.3zM160 368a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm272 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0z"/></svg>
-            <div class="flex flex-col gap-1 items-end justify-center">
-                <span class = "text-[#031522] text-[20px] lg:text-nowrap max-lg:text-[17px]">ارسال سریع</span>
-                <span  class = "text-[#64748B] lg:text-nowrap max-lg:text-[15px]">به سراسر کشور</span>
-            </div>
-        </div>
-        <div class="w-[1px] h-[70px] bg-[#496174] max-lg:hidden"></div>
-        <div class="w-[25%] max-lg:w-full max-lg:flex-col flex items-center gap-4 ">
-            <svg class = "fill-[#031522] size-11 max-lg:order-first" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M243.5 37.3c8-3.4 17-3.4 25 0l176.7 75c11.3 4.8 18.9 15.5 18.8 27.6c-.5 94-39.4 259.8-195.5 334.5c-7.9 3.8-17.2 3.8-25.1 0C87.3 399.6 48.5 233.8 48 139.8c-.1-12.1 7.5-22.8 18.8-27.6l176.7-75zM281 7.8c-16-6.8-34-6.8-50 0L54.3 82.8c-22 9.3-38.4 31-38.3 57.2c.5 99.2 41.3 280.7 213.6 363.2c16.7 8 36.1 8 52.8 0C454.7 420.7 495.5 239.2 496 140c.1-26.2-16.3-47.9-38.3-57.2L281 7.8zm82.3 195.5c6.2-6.2 6.2-16.4 0-22.6s-16.4-6.2-22.6 0L224 297.4l-52.7-52.7c-6.2-6.2-16.4-6.2-22.6 0s-6.2 16.4 0 22.6l64 64c6.2 6.2 16.4 6.2 22.6 0l128-128z"/></svg>
-            <div class="flex flex-col gap-1  items-end justify-center">
-                <span class = "text-[#031522] text-[20px] lg:text-nowrap max-lg:text-[17px]">7روز ضمانت بازگشت</span>
-                <span class = "text-[#64748B] lg:text-nowrap max-lg:text-[15px]">در صورت وجود مشکل</span>
-            </div>
-        </div>
-    </div>
-</section>
-<section class="w-11/12 max-w-[1800px] mx-auto mt-10" id="productTabs">
- <div class="ds-in bg-white border border-[#E2E8F0] shadow-sm rounded-[10px] p-8 max-lg:p-3 flex gap-8 max-lg:flex-col">
-  <div class="w-[60%] max-lg:w-full min-w-0">
-   <div class="flex gap-6 text-[20px] max-lg:text-[15px] max-lg:justify-between border-b border-[#E2E8F0] overflow-x-auto"><button type="button" class="product-tab-btn py-3 px-4 whitespace-nowrap border-b-4 transition-all cursor-pointer border-[#FBC830] text-[#0E2E48] font-bold" data-tab="specifications">مشخصات فنی</button><button type="button" class="product-tab-btn py-3 px-4 whitespace-nowrap border-b-4 transition-all cursor-pointer border-transparent text-[#64748B] font-medium" data-tab="reviews">نظرات کاربران</button></div>
-<!-- Specifications: ویژگی‌های محصول -->
-        <div class="product-tab-content py-5" id="specifications">
-            @if ($groupedAttributes->isNotEmpty())
-                <div class="w-full ">
-                    @foreach ($groupedAttributes as $attrKey => $attrValues)
-                        <div class="flex flex-row items-center border-b border-[#E2E8F0] last:border-0">
+                    </div>
 
-                            <div class="w-1/3 sm:w-1/4 text-[#0E2E48] text-[17px] lg:text-[20px] py-3 leading-[2.17]">
-                                {{ $attrKey }}
-                            </div>
+                    <p class="mt-2 hidden text-xs text-rose-500" data-feature-stock-message></p>
+                </div>
 
-                            <div class="w-2/3 sm:w-3/4 py-3 pr-3">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 rounded-2xl bg-sky-50 px-3 py-5 text-center text-xs text-slate-600">
+                    <div class="flex flex-col items-center gap-2">
+                        <svg class="size-7 text-blue-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                        ضمانت اصالت کالا
+                    </div>
+                    <div class="flex flex-col items-center gap-2">
+                        <svg class="size-7 text-blue-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></svg>
+                        ارسال سریع
+                    </div>
+                    <div class="flex flex-col items-center gap-2">
+                        <svg class="size-7 text-blue-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-7h3zM3 19a2 2 0 0 0 2 2h1v-7H3z"/></svg>
+                        پشتیبانی تخصصی
+                    </div>
+                    <div class="flex flex-col items-center gap-2">
+                        <svg class="size-7 text-blue-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                        ۷ روز ضمانت بازگشت
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {{-- تب‌ها --}}
+        <section id="productTabs" class="mt-12 overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-xl shadow-sky-100/70">
+            <div role="tablist" class="flex overflow-x-auto border-b border-slate-100 bg-sky-50/60">
+                <button type="button" role="tab" data-tab="description" aria-selected="true" class="product-tab-btn flex-1 cursor-pointer whitespace-nowrap border-b-[3px] px-3 py-4 text-xs font-semibold transition sm:flex-none sm:px-10 sm:text-sm border-teal-600 bg-white text-slate-900">توضیحات محصول</button>
+                <button type="button" role="tab" data-tab="specifications" aria-selected="false" class="product-tab-btn flex-1 cursor-pointer whitespace-nowrap border-b-[3px] px-3 py-4 text-xs font-semibold transition sm:flex-none sm:px-10 sm:text-sm border-transparent text-slate-500">مشخصات فنی</button>
+                <button type="button" role="tab" data-tab="reviews" aria-selected="false" class="product-tab-btn flex-1 cursor-pointer whitespace-nowrap border-b-[3px] px-3 py-4 text-xs font-semibold transition sm:flex-none sm:px-10 sm:text-sm border-transparent text-slate-500">نظرات کاربران</button>
+            </div>
+
+            <div class="product-tab-content pp-desc break-words p-6 text-sm leading-9 text-slate-600 sm:p-10" id="description">
+                @if ($product->description)
+                    {!! $product->description !!}
+                @elseif ($product->summary)
+                    {!! $product->summary !!}
+                @else
+                    <p class="text-slate-400">توضیحاتی برای این محصول ثبت نشده است.</p>
+                @endif
+            </div>
+
+            <div class="product-tab-content hidden p-6 sm:p-10" id="specifications">
+                <dl class="divide-y divide-slate-100 text-sm">
+                    @forelse ($groupedAttributes as $attrKey => $attrValues)
+                        <div class="flex justify-between gap-4 py-3">
+                            <dt class="text-slate-500">{{ $attrKey }}</dt>
+                            <dd class="font-medium">
                                 @if ($attrKey === 'رنگ')
-                                    <div class="flex flex-wrap items-center gap-2">
+                                    <div class="flex flex-wrap gap-2">
                                         @foreach ($attrValues as $color)
-                                            <span class="size-7 rounded-full shadow-sm border border-black/5"
-                                                  style="background-color: {{ $color }}"
-                                                  title="{{ $color }}"></span>
+                                            <span class="size-7 rounded-full border border-gray-300 shadow-sm" style="background-color: {{ $color }}" title="{{ $color }}"></span>
                                         @endforeach
                                     </div>
                                 @else
-                                    <div class="text-xs sm:text-sm leading-[2.17]">
-                                        {{ $attrValues->implode(' / ') }}
-                                    </div>
+                                    {{ $attrValues->implode(' / ') }}
                                 @endif
-                            </div>
+                            </dd>
                         </div>
-                    @endforeach
-                </div>
-            @else
-                <p class="text-sm text-[#64748B]">مشخصاتی برای این محصول ثبت نشده است.</p>
-            @endif
-        </div>
+                    @empty
+                        <p class="text-slate-400">مشخصاتی برای این محصول ثبت نشده است.</p>
+                    @endforelse
+                </dl>
+            </div>
 
-        <!-- Reviews: نظر کاربران -->
-        <div class="product-tab-content hidden py-5" id="reviews">
-            <p class="text-sm text-[#64748B]">هنوز نظری برای این محصول ثبت نشده است.</p>
-        </div>
+            <div class="product-tab-content hidden p-6 sm:p-10" id="reviews">
+                <form id="ppReviewForm" action="#" method="post" class="space-y-4 rounded-2xl bg-sky-50 p-5">
+                    <h3 class="font-bold">دیدگاه خود را ثبت کنید</h3>
+                    <select name="rating" required aria-label="امتیاز" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm">
+                        <option value="">امتیاز شما</option>
+                        @for ($i = 5; $i >= 1; $i--)
+                            <option value="{{ $i }}">{{ str_repeat('★', $i) }}</option>
+                        @endfor
+                    </select>
+                    <input type="text" name="name" required placeholder="نام شما" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm">
+                    <textarea name="text" rows="3" required placeholder="متن دیدگاه..." class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm"></textarea>
+                    <button type="submit" class="cursor-pointer rounded-xl bg-teal-600 px-8 py-3 text-sm font-semibold text-white hover:bg-teal-700">ثبت دیدگاه</button>
+                    <p id="ppReviewNotice" role="alert" class="hidden text-sm text-rose-600">ثبت دیدگاه فعلاً نمایشی است و ذخیره نمی‌شود.</p>
+                </form>
+                <p class="mt-6 text-sm text-slate-400">هنوز دیدگاهی ثبت نشده است.</p>
+            </div>
+        </section>
 
-
-  </div>
-  <div class="grow min-w-0">
-                <div class="w-full flex flex-col gap-5 ">
-                    <div class="w-full gap-7 flex items-center  ">
-                        <div class="w-[50px] h-[50px] bg-[#FBC830] flex items-center justify-center rounded-full max-lg:w-[45px] max-lg:h-[45px]">
-                            <svg class = "size-7 fill-[#0E2E48] max-lg:size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M371.1 13.1c-1-5.3-4.6-9.8-9.6-11.9s-10.7-1.5-15.2 1.6L256 65.1 165.7 2.8c-4.5-3.1-10.2-3.7-15.2-1.6s-8.6 6.6-9.6 11.9L121 121 13.1 140.8c-5.3 1-9.8 4.6-11.9 9.6s-1.5 10.7 1.6 15.2L65.1 256 2.8 346.3c-3.1 4.5-3.7 10.2-1.6 15.2s6.6 8.6 11.9 9.6L121 391l19.8 107.9c1 5.3 4.6 9.8 9.6 11.9s10.7 1.5 15.2-1.6L256 446.9l90.3 62.3c4.5 3.1 10.2 3.7 15.2 1.6s8.6-6.6 9.6-11.9L391 391l107.9-19.8c5.3-1 9.8-4.6 11.9-9.6s1.5-10.7-1.6-15.2L446.9 256l62.3-90.3c3.1-4.5 3.7-10.2 1.6-15.2s-6.6-8.6-11.9-9.6L391 121 371.1 13.1zM265.1 97.7l79.1-54.5 17.4 94.5c1.2 6.5 6.3 11.6 12.8 12.8l94.5 17.4-54.5 79.1c-3.8 5.5-3.8 12.7 0 18.2l54.5 79.1-94.5 17.4c-6.5 1.2-11.6 6.3-12.8 12.8l-17.4 94.5-79.1-54.5c-5.5-3.8-12.7-3.8-18.2 0l-79.1 54.5-17.4-94.5c-1.2-6.5-6.3-11.6-12.8-12.8L43.2 344.1l54.5-79.1c3.8-5.5 3.8-12.7 0-18.2L43.2 167.8l94.5-17.4c6.5-1.2 11.6-6.3 12.8-12.8l17.4-94.5 79.1 54.5c5.5 3.8 12.7 3.8 18.2 0zM256 384a128 128 0 1 0 0-256 128 128 0 1 0 0 256zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0z"/></svg>
+        {{-- محصولات مشابه --}}
+        @if (collect($relatedProducts ?? [])->isNotEmpty())
+        <section class="mt-14">
+            <div class="mb-6 flex items-center gap-4">
+                <span class="h-px flex-1 bg-sky-200"></span>
+                <h2 class="text-xl font-extrabold text-slate-900">محصولات مشابه</h2>
+                <span class="h-px flex-1 bg-sky-200"></span>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+                @foreach ($relatedProducts as $related)
+                    @php
+                        $relatedHasThird = $related->third_price !== null && $related->third_price !== '';
+                        $relatedPrice = (float) ($relatedHasThird ? $related->third_price : ($related->secondary_price > 0 ? $related->secondary_price : $related->primary_price));
+                    @endphp
+                    <a href="{{ route('product.show', $related->id) }}" class="group overflow-hidden rounded-2xl bg-white shadow-lg shadow-sky-100/80 transition hover:-translate-y-1">
+                        <div class="overflow-hidden bg-sky-50">
+                            <img src="{{ asset('storage/' . ($related->image ?? 'default.png')) }}" alt="{{ $related->title }}" loading="lazy" class="aspect-[10/7] w-full object-cover transition duration-500 group-hover:scale-105">
                         </div>
-                        <div class="flex flex-col gap-1">
-                            <span class = "text-[#0E2E48] text-[19px] max-lg:text-[16px]">کیفیت ساخت بالا</span>
-                            <span class = "text-[16px] max-lg:text-[13px]">با استاندارد های جهانی</span>
+                        <div class="p-4 text-center">
+                            <h3 class="font-medium">{{ $related->title }}</h3>
+                            <p class="mt-3 font-bold">
+                                @if (count($related->product_features ?? []) > 0)
+                                    مشاهده قیمت
+                                @elseif ($relatedPrice > 0)
+                                    <span class="in-fa">{{ number_format($relatedPrice) }}</span> <span class="text-sm">تومان</span>
+                                @elseif ($relatedHasThird)
+                                    رایگان
+                                @else
+                                    استعلام قیمت
+                                @endif
+                            </p>
                         </div>
-                    </div>
-                    <div class="w-full gap-7 flex items-center  ">
-                        <div class="w-[50px] h-[50px] bg-[#FBC830] flex items-center justify-center rounded-full max-lg:w-[45px] max-lg:h-[45px]">
-                                <svg class = "size-8  fill-[#0E2E48] max-lg:size-5" version="1.1" id="Uploaded to svgrepo.com" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-                                     viewBox="0 0 32 32" xml:space="preserve">
-                                    <path  d="M12,18.209c-1.354,0.196-3.01,0.559-3.657,1.206c-1.172,1.172-1.172,3.071,0,4.243
-                                    c1.172,1.172,3.071,1.172,4.243,0c0.647-0.647,1.01-2.302,1.206-3.657h4.417c0.196,1.354,0.559,3.01,1.206,3.657
-                                    c1.172,1.172,3.071,1.172,4.243,0c1.172-1.172,1.172-3.071,0-4.243c-0.647-0.647-2.302-1.01-3.657-1.206v-4.417
-                                    c1.354-0.196,3.01-0.559,3.657-1.206c1.172-1.172,1.172-3.071,0-4.243c-1.171-1.172-3.071-1.172-4.243,0
-                                    c-0.647,0.647-1.01,2.302-1.206,3.657h-4.417c-0.196-1.354-0.559-3.01-1.206-3.657c-1.172-1.172-3.071-1.172-4.243,0
-                                    c-1.172,1.172-1.172,3.071,0,4.243c0.647,0.647,2.302,1.01,3.657,1.206V18.209z M11.149,22.265
-                                    c-0.388,0.366-1.006,0.363-1.391-0.022c-0.382-0.382-0.39-1-0.022-1.392c0.28-0.195,1.048-0.408,1.987-0.575
-                                    C11.554,21.214,11.341,21.988,11.149,22.265z M22.265,20.851c0.368,0.391,0.36,1.009-0.022,1.391
-                                    c-0.385,0.385-1.003,0.388-1.391,0.022c-0.195-0.28-0.408-1.048-0.575-1.987C21.214,20.446,21.988,20.659,22.265,20.851z
-                                     M20.851,9.735c0.387-0.364,1.005-0.365,1.391,0.022c0.382,0.382,0.39,1,0.022,1.392c-0.28,0.195-1.048,0.408-1.986,0.575
-                                    C20.446,10.786,20.659,10.012,20.851,9.735z M9.735,11.149c-0.368-0.391-0.36-1.009,0.022-1.391
-                                    c0.388-0.388,1.006-0.385,1.392-0.022c0.195,0.28,0.408,1.048,0.575,1.987C10.786,11.554,10.012,11.341,9.735,11.149z M18,14v4h-4
-                                    v-4H18z M26,4H6C4.9,4,4,4.9,4,6v20c0,1.1,0.9,2,2,2h20c1.1,0,2-0.9,2-2V6C28,4.9,27.1,4,26,4z M26,26H6V6h20V26z"/>
-                                    </svg>
-                        </div>
-                        <div class="flex flex-col gap-1">
-                            <span class = "text-[#0E2E48] text-[19px] max-lg:text-[16px]">طراحی و مدرن مقاومت</span>
-                            <span class = "text-[16px] max-lg:text-[13px]">مناسب برای محیط های کاری</span>
-                        </div>
-                    </div>
-                    <div class="w-full flex items-start justify-between -mb-3 max-lg:flex-col">
-                        <div class="w-[70%] flex items-center gap-8 max-lg:w-full ">
-                            <div class="w-[50px] h-[50px] bg-[#FBC830] flex items-center justify-center rounded-full max-lg:w-[45px] max-lg:h-[45px]">
-                                <svg class = "size-7 fill-[#0E2E48] max-lg:size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M464 256A208 208 0 1 1 48 256a208 208 0 1 1 416 0zM0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM232 120V256c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2V120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/></svg>
-                            </div>
-                                <div class="flex flex-col gap-1 ">
-                                    <span class = "text-[#0E2E48] text-[19px] max-lg:text-[16px]">دقت و رسرعت بالا</span>
-                                    <span class = "text-[16px] max-lg:text-[13px]">در اندازه گیری و وزن</span>
-                                </div>
-                        </div>
-                        <div class=" flex items-center justify-start text-[50px] text-[#0E2E48] max-lg:order-1  max-lg:self-center max-lg:mt-4">
-                            <!-- <span>{{ $product->brand->title ?? '' }}</span> -->
-                             @if($product->brand)
-                             <img src="{{asset('/storage/' . $product->brand->logo_path ?? '')}}" alt="">
-                             @endif
-                        </div>
-                    </div>
-                </div>
-  </div>
- </div>
-</section>
-@if (collect($relatedProducts ?? [])->isNotEmpty())
-<div class="w-11/12 max-w-[1800px] mx-auto flex items-center gap-2 my-10"><span class="text-[25px]">محصولات مشابه</span><div class="w-[70px] h-1 bg-[#F2CE56]"></div></div>
-<section class="w-11/12 max-w-[1800px] mx-auto flex gap-4 overflow-x-auto snap-x py-2">
- @foreach ($relatedProducts as $related)
- <a href="{{ route('product.show', $related->id) }}" class="ds-card snap-start shrink-0 w-[19%] max-lg:w-full flex flex-col justify-between gap-5 p-7 bg-white border border-[#E2E8F0] shadow-sm rounded-[10px]">
-  <img class="w-full h-[250px] object-contain" loading="lazy" src="{{ asset('storage/' . ($related->image ?? 'default.png')) }}" alt="{{ $related->title }}">
-  <span class="text-[20px]">{{ $related->title }}</span>
-  <span class="h-[40px] flex items-center justify-center rounded-[20px] bg-[#FBC830]">مشاهده و خرید</span>
- </a>
- @endforeach
-</section>
-@endif
+                    </a>
+                @endforeach
+            </div>
+        </section>
+        @endif
+    </div>
 </div>
+
+<div id="ppLightbox" class="invisible fixed inset-0 z-[22223] flex items-center justify-center bg-slate-900/80 p-4 opacity-0 transition-all duration-300">
+    <button type="button" id="ppLightboxClose" aria-label="بستن" class="absolute right-4 top-4 flex size-11 cursor-pointer items-center justify-center rounded-full bg-white text-2xl">×</button>
+    <img id="ppLightboxImg" alt="{{ $product->title }}" class="max-h-[85vh] max-w-full rounded-3xl">
+</div>
+
+{{-- نوار خرید موبایل --}}
+<div class="fixed bottom-0 right-0 z-40 w-full border-t border-slate-100 bg-white px-3 py-3 text-slate-800 shadow-2xl lg:hidden">
+    <div class="flex items-center justify-between gap-3">
+        <div id="mobileCartControl" class="pp-cart h-12 {{ $needsPriceInquiry ? 'w-full' : 'w-1/2' }}">
+            <div class="addToCartBtns" data-product-id="{{ $product->id }}"
+                                     data-count="{{ $product->count ?? 0 }}" data-value-ids="[]" data-feature-value-id="" data-weight="{{ $product->weight ?? 0 }}"
+                                     data-cart-key="product:{{ $product->id }}"
+                                     data-original-price="{{ $product->primary_price ?? 0 }}"
+                                     data-special-price="{{ $product->secondary_price ?? '' }}"
+                                     data-third-price="{{ $product->third_price ?? '' }}"
+                                     data-selected-features="[]">
+
+                                    @if ($needsPriceInquiry)
+                                        <a href="tel:{{ $setting['footerPhone'] ?? '' }}">
+                                            استعلام قیمت
+                                        </a>
+                                    @elseif ($outOfStockSimple)
+                                        <button type="button" disabled>
+                                            ناموجود
+                                        </button>
+                                    @else
+                                        <button type="button" {{ (($product->count ?? 0) < 1) ? 'disabled' : '' }}
+                                            onclick="addToCart(this)" data-product-id="{{ $product->id }}">
+                                            <svg class="size-5 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M24 0C10.7 0 0 10.7 0 24S10.7 48 24 48H69.5c3.8 0 7.1 2.7 7.9 6.5l51.6 271c6.5 34 36.2 58.5 70.7 58.5H488c13.3 0 24-10.7 24-24s-10.7-24-24-24H199.7c-11.5 0-21.4-8.2-23.6-19.5L170.7 288H459.2c32.6 0 61.1-21.8 69.5-53.3l41-152.3C576.6 57 557.4 32 531.1 32h-411C111 12.8 91.6 0 69.5 0H24zM131.1 80H520.7L482.4 222.2c-2.8 10.5-12.3 17.8-23.2 17.8H161.6L131.1 80zM176 512a48 48 0 1 0 0-96 48 48 0 1 0 0 96zm336-48a48 48 0 1 0 -96 0 48 48 0 1 0 96 0z"/></svg><span>افزودن به سبد خرید</span>
+                                        </button>
+                                    @endif
+                                </div>
+        </div>
+        <div class="{{ $needsPriceInquiry ? 'hidden' : 'flex' }} items-center gap-2 text-sm" id="footer-price">
+            <del class="in-fa text-xs font-bold text-gray-400 {{ $hasDisplayedDiscount ? '' : 'hidden' }}" id="mobileOldPrice">{{ $hasDisplayedDiscount ? number_format($primaryPrice) : '' }}</del>
+            <span class="in-fa mainPrice font-bold" id="mobileMainPrice">{{ $isFreeByThirdPrice ? 'رایگان' : ($needsPriceInquiry ? '' : number_format($finalProductPrice)) }}</span>
+            <span class="text-xs font-medium" id="mobilePriceUnit">{{ (!$isFreeByThirdPrice && !$needsPriceInquiry) ? 'تومان' : '' }}</span>
+        </div>
+    </div>
+</div>
+
 <script>
 document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{
  const t=[...document.querySelectorAll('.ds-thumb')];if(!t.length)return;
  const i=Math.max(0,t.findIndex(x=>x.classList.contains('ring-2')));
  t[(i+Number(b.dataset.step)+t.length)%t.length].click();}));
 document.querySelectorAll('.ds-thumb').forEach(x=>x.addEventListener('click',()=>{
- document.querySelectorAll('.ds-thumb').forEach(y=>y.classList.remove('ring-2','ring-[#FBC830]'));x.classList.add('ring-2','ring-[#FBC830]');}));
+ document.querySelectorAll('.ds-thumb').forEach(y=>{y.classList.remove('ring-2','ring-blue-500','border-blue-500');y.classList.add('border-transparent');});x.classList.remove('border-transparent');x.classList.add('ring-2','ring-blue-500','border-blue-500');}));
 </script>
     <script>
         window.productId = @json((string) $product->id);
@@ -403,7 +396,7 @@ document.querySelectorAll('.ds-thumb').forEach(x=>x.addEventListener('click',()=
             const CART_ICON = `افزودن به سبد خرید`;
 
             const ADD_BTN_CLASS =
-                'grid w-full h-full px-3 py-1.5 text-white font-bold text-xs shrink-0 place-items-center rounded-xl border border-[#0E2E48] bg-[#0E2E48] shadow-[0_3px_10px_rgba(76,107,98,0.12)] transition-all duration-200 hover:brightness-110 hover:shadow-[0_5px_14px_rgba(76,107,98,0.18)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E2E48] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 sm:p-2.5 p-1.5';
+                'grid w-full h-full place-items-center rounded-2xl bg-teal-600 px-3 text-base font-bold text-white transition disabled:cursor-not-allowed disabled:opacity-50';
 
             const money = value => Number(value || 0).toLocaleString('fa-IR');
             const getValues = feature => Array.isArray(feature?.values) ? feature.values : [];
@@ -532,12 +525,12 @@ document.querySelectorAll('.ds-thumb').forEach(x=>x.addEventListener('click',()=
                 const siblings = option.parentElement?.children || [];
 
                 [...siblings].forEach(element => {
-                    element.classList.remove('ring-3', 'ring-[#FBC830]');
-                    element.classList.add('ring-1', 'ring-[#D5DFE4]');
+                    element.classList.remove('ring-3', 'ring-blue-500');
+                    element.classList.add('ring-1', 'ring-gray-400');
                 });
 
-                option.classList.remove('ring-1', 'ring-[#D5DFE4]');
-                option.classList.add('ring-3', 'ring-[#FBC830]');
+                option.classList.remove('ring-1', 'ring-gray-400');
+                option.classList.add('ring-3', 'ring-blue-500');
             }
 
             function updatePrice(value) {
@@ -738,10 +731,10 @@ document.querySelectorAll('.ds-thumb').forEach(x=>x.addEventListener('click',()=
 
                     if (feature.name == 'رنگ') {
                         option.className =
-                            `rounded-full border-2 border-white size-7 bg-[${value.name}] text-xs shadow-[0_2px_7px_rgba(76,107,98,0.18)] transition hover:shadow-[0_3px_10px_rgba(76,107,98,0.24)] ring-1 ring-offset-2 ring-[#0E2E48] featureButtons`;
+                            `rounded-full border border-gray-800 size-7 bg-[${value.name}] text-xs transition ring-1 ring-offset-2 ring-gray-400 featureButtons`;
                     } else {
                         option.className =
-                            'rounded-xl border border-[#0E2E48] bg-[#0E2E48] text-white in-fa px-4 py-2 text-xs font-semibold shadow-[0_2px_8px_rgba(76,107,98,0.10)] transition-all duration-200 hover:brightness-110 hover:shadow-[0_4px_12px_rgba(76,107,98,0.18)] ring-1 ring-offset-2 ring-[#D5DFE4] featureButtons';
+                            'rounded-lg border border-gray-800 bg-white in-fa px-3 py-2 text-xs transition hover:border-teal-600 ring-1 ring-offset-2 ring-gray-400 featureButtons';
 
                         option.textContent = value.name || value.title || '—';
                     }
@@ -975,8 +968,8 @@ document.querySelectorAll('.ds-thumb').forEach(x=>x.addEventListener('click',()=
                             `;
 
                             favoriteIcon.setAttribute('fill', newState ? 'currentColor' : 'none');
-                            favoriteIcon.classList.toggle('text-red-500', newState);
-                            favoriteIcon.classList.toggle('text-[#64748B]', !newState);
+                            favoriteIcon.classList.toggle('text-rose-500', newState);
+                            favoriteIcon.classList.toggle('text-slate-700', !newState);
                         });
                     } else {
                         icon.innerHTML = previousIcon;
@@ -1020,12 +1013,14 @@ document.querySelectorAll('.ds-thumb').forEach(x=>x.addEventListener('click',()=
                     const target = this.dataset.tab;
 
                     tabs.forEach(item => {
-                        item.classList.remove('border-[#FBC830]', 'text-[#0E2E48]', 'font-bold');
-                        item.classList.add('border-transparent', 'text-[#64748B]', 'font-medium');
+                        item.classList.remove('border-teal-600', 'bg-white', 'text-slate-900');
+                        item.classList.add('border-transparent', 'text-slate-500');
+                        item.setAttribute('aria-selected', 'false');
                     });
 
-                    this.classList.add('border-[#FBC830]', 'text-[#0E2E48]', 'font-bold');
-                    this.classList.remove('border-transparent', 'text-[#64748B]', 'font-medium');
+                    this.classList.add('border-teal-600', 'bg-white', 'text-slate-900');
+                    this.classList.remove('border-transparent', 'text-slate-500');
+                    this.setAttribute('aria-selected', 'true');
 
                     contents.forEach(content => {
                         content.classList.toggle('hidden', content.id !== target);
@@ -1036,4 +1031,25 @@ document.querySelectorAll('.ds-thumb').forEach(x=>x.addEventListener('click',()=
 
         });
     </script>
+<script>
+    (() => {
+        const reviewForm = document.getElementById('ppReviewForm');
+        reviewForm?.addEventListener('submit', e => {
+            e.preventDefault();
+            document.getElementById('ppReviewNotice').classList.remove('hidden');
+        });
+
+        const box = document.getElementById('ppLightbox');
+        const boxImg = document.getElementById('ppLightboxImg');
+        const main = document.querySelector('#mainImage');
+        if (!main) return;
+        const open = () => { boxImg.src = main.src; box.classList.remove('invisible', 'opacity-0'); };
+        const close = () => box.classList.add('invisible', 'opacity-0');
+
+        main.addEventListener('click', open);
+        document.getElementById('ppZoomBtn').addEventListener('click', open);
+        box.addEventListener('click', e => { if (e.target !== boxImg) close(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    })();
+</script>
 @endsection
