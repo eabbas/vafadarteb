@@ -79,6 +79,7 @@
                                 انتخاب لوگو
                                 <input type="file" class="hidden" name="setting[logo]" accept="image/*" onchange="previewLogo(event)">
                             </label>
+                            <button type="button" onclick="clearImage('logo', 'logoPreview', 'logoPlaceholder')" class="px-3 py-2 bg-red-50 text-red-600 rounded-lg text-sm font-medium hover:bg-red-100 transition">حذف عکس</button>
                         </div>
                         <p class="text-xs text-gray-500 mt-2">فرمت PNG یا SVG - حداکثر ۵۰۰ کیلوبایت</p>
                     </div>
@@ -130,10 +131,30 @@
                                 انتخاب تصویر
                                 <input type="file" class="hidden" name="setting[heroBanner]" accept="image/*" onchange="previewHero(event)">
                             </label>
+                            <button type="button" onclick="clearImage('heroBanner', 'heroPreview')" class="px-3 py-2 bg-red-50 text-red-600 rounded-lg text-sm font-medium hover:bg-red-100 transition">حذف عکس</button>
                             <p class="text-xs text-gray-500 mt-2">JPG, PNG - حداکثر ۲ مگابایت</p>
                         </div>
                     </div>
                 </div>
+                <!-- تصویر داخلی هیرو -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
+                    <label class="text-sm font-medium text-gray-700 md:pt-2.5">تصویر داخلی هیرو</label>
+                    <div class="md:col-span-2">
+                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-indigo-400 transition">
+                            <img id="heroInnerImage" src="{{ $heroInnerImage ? asset('storage/'.($heroInnerImage->meta_value ?? 'default.png')) : asset('storage/default.png') }}" alt="" class="w-full h-40 object-cover rounded-lg mb-3">
+                            <svg class="w-10 h-10 mx-auto text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                            <label class="cursor-pointer inline-block px-4 py-2 bg-indigo-50 text-indigo-700 rounded-lg text-sm font-medium hover:bg-indigo-100 transition">
+                                انتخاب تصویر
+                                <input type="file" class="hidden" name="setting[heroInnerImage]" accept="image/*" onchange="previewHeroInnerImage(event)">
+                            </label>
+                            <button type="button" onclick="clearImage('heroInnerImage', 'heroInnerImage')" class="px-3 py-2 bg-red-50 text-red-600 rounded-lg text-sm font-medium hover:bg-red-100 transition">حذف عکس</button>
+                            <p class="text-xs text-gray-500 mt-2"> حداکثر ۲ مگابایت</p>
+                        </div>
+                    </div>
+                </div>
+
 
                 <!-- متن دکمه -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
@@ -243,6 +264,7 @@
                                         class="hidden"
                                         onchange="previewValuePropositionImage(event, {{ $i }})">
                                 </label>
+                                <button type="button" onclick="clearImage('heroValuePropositionIcon{{ $i }}', 'valuePropositionPreview{{ $i }}', 'valuePropositionPlaceholder{{ $i }}')" class="px-3 py-2 bg-red-50 text-red-600 rounded-lg text-sm font-medium hover:bg-red-100 transition">حذف عکس</button>
 
                             </div>
                         </div>
@@ -300,6 +322,18 @@
             reader.readAsDataURL(file)
         }
     }
+    function previewHeroInnerImage(event) {
+        const file = event.target.files[0]
+        if (file) {
+            const reader = new FileReader()
+            reader.onload = e => {
+                const img = document.getElementById('heroInnerImage')
+                img.src = e.target.result
+                img.classList.remove('hidden')
+            }
+            reader.readAsDataURL(file)
+        }
+    }
 
     // همگام‌سازی رنگ هدر
     const headerColor = document.getElementById('headerColor')
@@ -314,6 +348,20 @@
         setTimeout(() => {
             successMessage.classList.add('invisible', 'opacity-0', '-translate-y-4')
         }, 3000)
+    }
+
+    // حذف پیش‌نمایش و خالی‌کردن ورودی فایل، بدون تغییر نام‌ها و شناسه‌های موجود
+    function clearImage(inputName, previewId, placeholderId = null) {
+        const input = document.querySelector(`input[name="setting[${inputName}]"]`);
+        const preview = document.getElementById(previewId);
+        const placeholder = placeholderId ? document.getElementById(placeholderId) : null;
+
+        if (input) input.value = '';
+        if (preview) {
+            preview.src = '';
+            preview.classList.add('hidden');
+        }
+        if (placeholder) placeholder.classList.remove('hidden');
     }
 
     function previewValuePropositionImage(event, index) {

@@ -144,6 +144,7 @@ class SettingController extends Controller
     {
         $logo = setting::where('meta_key', 'logo')->first();
         $heroBanner = setting::where('meta_key', 'heroBanner')->first();
+        $heroInnerImage = setting::where('meta_key', 'heroInnerImage')->first();
         $heroTitle = setting::where('meta_key', 'heroTitle')->first();
         $heroSubtitle = setting::where('meta_key', 'heroSubtitle')->first();
         $heroPrimaryButton = setting::where('meta_key', 'heroPrimaryButton')->first();
@@ -161,6 +162,7 @@ class SettingController extends Controller
             'setting' => $setting,
             'logo' => $logo,
             'heroBanner' => $heroBanner,
+            'heroInnerImage' => $heroInnerImage,
             'heroTitle' => $heroTitle,
             'heroSubtitle' => $heroSubtitle,
             'heroPrimaryButton' => $heroPrimaryButton,
@@ -200,7 +202,7 @@ class SettingController extends Controller
         // dd($request->all());
         $settings = $request->setting;
         foreach ($settings as $key => $value) {
-            if ($key == 'logo' || $key == 'heroBanner' ||$key=='heroValuePropositionIcon1'||$key=='heroValuePropositionIcon2'||$key=='heroValuePropositionIcon3') {
+            if ($key == 'logo' || $key == 'heroBanner'||$key=='heroInnerImage' ||$key=='heroValuePropositionIcon1'||$key=='heroValuePropositionIcon2'||$key=='heroValuePropositionIcon3') {
                 $name = $value->getClientOriginalName();
                 $fullName = time() . '_' . $name;
                 $path = $value->storeAs('settings', $fullName, 'public');

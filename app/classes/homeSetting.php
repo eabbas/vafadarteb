@@ -15,6 +15,7 @@ class homeSetting{
         $setting = [];
         $logo = setting::where('meta_key', 'logo')->first();
         $heroBanner = setting::where('meta_key', 'heroBanner')->first();
+        $heroInnerImage = setting::where('meta_key', 'heroInnerImage')->first();
         $heroTitle = setting::where('meta_key', 'heroTitle')->first();
         $heroSubtitle = setting::where('meta_key', 'heroSubtitle')->first();
         $heroPrimaryButton = setting::where('meta_key', 'heroPrimaryButton')->first();
@@ -150,6 +151,7 @@ class homeSetting{
         
         $setting['logo'] = $logo ? $logo->meta_value : null;
         $setting['heroBanner'] = $heroBanner ? $heroBanner->meta_value : null;
+        $setting['heroInnerImage'] = $heroInnerImage ? $heroInnerImage->meta_value : null;
         $setting['heroTitle'] = $heroTitle ? $heroTitle->meta_value : null;
         $setting['heroSubtitle'] = $heroSubtitle ? $heroSubtitle->meta_value : null;
         $setting['heroPrimaryButton'] = $heroPrimaryButton ? $heroPrimaryButton->meta_value : null;
@@ -289,8 +291,8 @@ class homeSetting{
         self::checkThirdPrices();
         $setting = [];
         $logo = setting::where('meta_key', 'logo')->first();
-
         $footerBrandName = setting::where('meta_key', 'footerBrandName')->first();
+        $heroInnerImage = setting::where('meta_key', 'heroInnerImage')->first();
         $footerBrandDescription = setting::where('meta_key', 'footerBrandDescription')->first();
         $footerServicesTitle = setting::where('meta_key', 'footerServicesTitle')->first();
         $footerCategoriesTitle = setting::where('meta_key', 'footerCategoriesTitle')->first();
@@ -334,6 +336,7 @@ class homeSetting{
         $setting['topBanner']=$topBanner ? $topBanner->meta_value : null;
         $setting['topBannerLink']=$topBannerLink ? $topBannerLink->meta_value : null;
         $setting['footerBrandName'] = $footerBrandName ? $footerBrandName->meta_value : null;
+        $setting['heroInnerImage'] = $heroInnerImage ? $heroInnerImage->meta_value : null;
         $setting['footerBrandDescription'] = $footerBrandDescription ? $footerBrandDescription->meta_value : null;
         $setting['footerServicesTitle'] = $footerServicesTitle ? $footerServicesTitle->meta_value : null;
         $setting['footerCategoriesTitle'] = $footerCategoriesTitle ? $footerCategoriesTitle->meta_value : null;
