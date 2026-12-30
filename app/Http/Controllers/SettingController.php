@@ -184,41 +184,55 @@ class SettingController extends Controller
         return view('admin.setting.categorys' , ['setting' => $setting]);
     }
 
-    public function sroresettingCategory(Request $request)
-    {
-        $settings = $request->setting ?? [];
+public function sroresettingCategory(Request $request)
+{
+    $settings = $request->setting ?? [];
+    $removeImages = $request->remove ?? [];
 
-        foreach ($settings as $key => $value) {
+    foreach ($removeImages as $key => $value) {
+        if ($value == '1') {
+            $settings[$key] = '';
+        }
+    }
 
-            if (
-                in_array($key, [
-                    'categoryImg1',
-                    'categoryImg2',
-                    'categoryImg3',
-                    'categoryImg4',
-                    'categoryImg5'
-                ]) && $value instanceof \Illuminate\Http\UploadedFile
-            ) {
-                $name = $value->getClientOriginalName();
-                $fullName = time() . '_' . $name;
+    foreach ($settings as $key => $value) {
 
-                $path = $value->storeAs('settings', $fullName, 'public');
-
-                $value = $path;
-            }
-
-            setting::upsert(
-                [
-                    'meta_key' => $key,
-                    'meta_value' => $value ?? ''
-                ],
-                ['meta_key'],
-                ['meta_value']
-            );
+        // اگر مقدار خالی بود، از دیتابیس حذف شود
+        if (empty($value) && $value !== '0') {
+            setting::where('meta_key', $key)->delete();
+            continue;
         }
 
-        return redirect()->back()->with('success', 'اطلاعات با موفقیت ثبت شدند');
+        // آپلود تصاویر
+        if (
+            in_array($key, [
+                'categoryImg1',
+                'categoryImg2',
+                'categoryImg3',
+                'categoryImg4',
+                'categoryImg5'
+            ]) && $value instanceof \Illuminate\Http\UploadedFile
+        ) {
+            $name = $value->getClientOriginalName();
+            $fullName = time() . '_' . $name;
+
+            $path = $value->storeAs('settings', $fullName, 'public');
+
+            $value = $path;
+        }
+
+        setting::upsert(
+            [
+                'meta_key' => $key,
+                'meta_value' => $value
+            ],
+            ['meta_key'],
+            ['meta_value']
+        );
     }
+
+    return redirect()->back()->with('success', 'اطلاعات با موفقیت ثبت شدند');
+}
     public function storeHeaderSetting(Request $request)
     {
         // dd($request->all());

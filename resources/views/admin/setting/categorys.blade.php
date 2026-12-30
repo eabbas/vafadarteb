@@ -64,14 +64,19 @@
                     <label class="text-sm font-medium text-gray-700 md:pt-2.5">تصویر دسته بندی</label>
                     <div class="md:col-span-2">
                         <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-indigo-400 transition">
-                            <img id="topBannerPreview1" src="{{ $setting['categoryImg1'] ? asset('storage/'.($setting['categoryImg1'] ?? 'default.png')) : '' }}" alt=""
-                                class="w-full h-32 object-contain rounded-lg mb-3 {{ isset($setting['categoryImg1']) ? '' : 'hidden' }}">
+                            <img id="topBannerPreview1" src="{{ !empty($setting['categoryImg1']) ? asset('storage/'.$setting['categoryImg1']) : '' }}" alt=""
+                                class="w-full h-32 object-contain rounded-lg mb-3 {{ !empty($setting['categoryImg1']) ? '' : 'hidden' }}">
+                            <button type="button" onclick="removeCategoryImage(1)"
+                                class="mb-3 px-3 py-1.5 rounded-lg bg-red-50 text-red-600 text-xs hover:bg-red-100 transition">
+                                حذف عکس
+                            </button>
+                            <input type="hidden" name="remove[categoryImg1]" id="removeCategoryImg1" value="0">
                             <svg class="w-10 h-10 mx-auto text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                             </svg>
                             <label class="cursor-pointer inline-block px-4 py-2 bg-indigo-50 text-indigo-700 rounded-lg text-sm font-medium hover:bg-indigo-100 transition">
                                 انتخاب تصویر
-                                <input type="file" name="setting[categoryImg1]" class="hidden" accept="image/*" onchange="previewImage(event, 'topBannerPreview1')">
+                                <input type="file" name="setting[categoryImg1]" class="hidden" accept="image/*" onchange="previewImage(event, 'topBannerPreview1'); document.getElementById('removeCategoryImg1').value = '0'">
                             </label>
                             <p class="text-xs text-gray-500 mt-2">فرمت JPG, PNG, GIF - حداکثر ۱ مگابایت</p>
                         </div>
@@ -117,14 +122,19 @@
                     <label class="text-sm font-medium text-gray-700 md:pt-2.5">تصویر دسته بندی</label>
                     <div class="md:col-span-2">
                         <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-indigo-400 transition">
-                            <img id="topBannerPreview2" src="{{ $setting['categoryImg2'] ? asset('storage/'.($setting['categoryImg2'] ?? 'default.png')) : '' }}" alt=""
-                                class="w-full h-32 object-contain rounded-lg mb-3 {{ isset($setting['categoryImg2']) ? '' : 'hidden' }}">
+                            <img id="topBannerPreview2" src="{{ !empty($setting['categoryImg2']) ? asset('storage/'.$setting['categoryImg2']) : '' }}" alt=""
+                                class="w-full h-32 object-contain rounded-lg mb-3 {{ !empty($setting['categoryImg2']) ? '' : 'hidden' }}">
+                            <button type="button" onclick="removeCategoryImage(2)"
+                                class="mb-3 px-3 py-1.5 rounded-lg bg-red-50 text-red-600 text-xs hover:bg-red-100 transition">
+                                حذف عکس
+                            </button>
+                            <input type="hidden" name="remove[categoryImg2]" id="removeCategoryImg2" value="0">
                             <svg class="w-10 h-10 mx-auto text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                             </svg>
                             <label class="cursor-pointer inline-block px-4 py-2 bg-indigo-50 text-indigo-700 rounded-lg text-sm font-medium hover:bg-indigo-100 transition">
                                 انتخاب تصویر
-                                <input type="file" name="setting[categoryImg2]" class="hidden" accept="image/*" onchange="previewImage(event, 'topBannerPreview2')">
+                                <input type="file" name="setting[categoryImg2]" class="hidden" accept="image/*" onchange="previewImage(event, 'topBannerPreview2'); document.getElementById('removeCategoryImg2').value = '0'">
                             </label>
                             <p class="text-xs text-gray-500 mt-2">فرمت JPG, PNG, GIF - حداکثر ۱ مگابایت</p>
                         </div>
@@ -171,14 +181,19 @@
                     <label class="text-sm font-medium text-gray-700 md:pt-2.5">تصویر دسته بندی</label>
                     <div class="md:col-span-2">
                         <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-indigo-400 transition">
-                            <img id="topBannerPreview3" src="{{ $setting['categoryImg3'] ? asset('storage/'.($setting['categoryImg3'] ?? 'default.png')) : '' }}" alt=""
-                                class="w-full h-32 object-contain rounded-lg mb-3 {{ isset($setting['categoryImg3']) ? '' : 'hidden' }}">
+                            <img id="topBannerPreview3" src="{{ !empty($setting['categoryImg3']) ? asset('storage/'.$setting['categoryImg3']) : '' }}" alt=""
+                                class="w-full h-32 object-contain rounded-lg mb-3 {{ !empty($setting['categoryImg3']) ? '' : 'hidden' }}">
+                            <button type="button" onclick="removeCategoryImage(3)"
+                                class="mb-3 px-3 py-1.5 rounded-lg bg-red-50 text-red-600 text-xs hover:bg-red-100 transition">
+                                حذف عکس
+                            </button>
+                            <input type="hidden" name="remove[categoryImg3]" id="removeCategoryImg3" value="0">
                             <svg class="w-10 h-10 mx-auto text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                             </svg>
                             <label class="cursor-pointer inline-block px-4 py-2 bg-indigo-50 text-indigo-700 rounded-lg text-sm font-medium hover:bg-indigo-100 transition">
                                 انتخاب تصویر
-                                <input type="file" name="setting[categoryImg3]" class="hidden" accept="image/*" onchange="previewImage(event, 'topBannerPreview3')">
+                                <input type="file" name="setting[categoryImg3]" class="hidden" accept="image/*" onchange="previewImage(event, 'topBannerPreview3'); document.getElementById('removeCategoryImg3').value = '0'">
                             </label>
                             <p class="text-xs text-gray-500 mt-2">فرمت JPG, PNG, GIF - حداکثر ۱ مگابایت</p>
                         </div>
@@ -225,14 +240,19 @@
                     <label class="text-sm font-medium text-gray-700 md:pt-2.5">تصویر دسته بندی</label>
                     <div class="md:col-span-2">
                         <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-indigo-400 transition">
-                            <img id="topBannerPreview4" src="{{ $setting['categoryImg4'] ? asset('storage/'.($setting['categoryImg4'] ?? 'default.png')) : '' }}" alt=""
-                                class="w-full h-32 object-contain rounded-lg mb-3 {{ isset($setting['categoryImg4']) ? '' : 'hidden' }}">
+                            <img id="topBannerPreview4" src="{{ !empty($setting['categoryImg4']) ? asset('storage/'.$setting['categoryImg4']) : '' }}" alt=""
+                                class="w-full h-32 object-contain rounded-lg mb-3 {{ !empty($setting['categoryImg4']) ? '' : 'hidden' }}">
+                            <button type="button" onclick="removeCategoryImage(4)"
+                                class="mb-3 px-3 py-1.5 rounded-lg bg-red-50 text-red-600 text-xs hover:bg-red-100 transition">
+                                حذف عکس
+                            </button>
+                            <input type="hidden" name="remove[categoryImg4]" id="removeCategoryImg4" value="0">
                             <svg class="w-10 h-10 mx-auto text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                             </svg>
                             <label class="cursor-pointer inline-block px-4 py-2 bg-indigo-50 text-indigo-700 rounded-lg text-sm font-medium hover:bg-indigo-100 transition">
                                 انتخاب تصویر
-                                <input type="file" name="setting[categoryImg4]" class="hidden" accept="image/*" onchange="previewImage(event, 'topBannerPreview4')">
+                                <input type="file" name="setting[categoryImg4]" class="hidden" accept="image/*" onchange="previewImage(event, 'topBannerPreview4'); document.getElementById('removeCategoryImg4').value = '0'">
                             </label>
                             <p class="text-xs text-gray-500 mt-2">فرمت JPG, PNG, GIF - حداکثر ۱ مگابایت</p>
                         </div>
@@ -278,14 +298,19 @@
                     <label class="text-sm font-medium text-gray-700 md:pt-2.5">تصویر دسته بندی</label>
                     <div class="md:col-span-2">
                         <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-indigo-400 transition">
-                            <img id="topBannerPreview5" src="{{ $setting['categoryImg5'] ? asset('storage/'.($setting['categoryImg5'] ?? 'default.png')) : '' }}" alt=""
-                                class="w-full h-32 object-contain rounded-lg mb-3 {{ isset($setting['categoryImg5']) ? '' : 'hidden' }}">
+                            <img id="topBannerPreview5" src="{{ !empty($setting['categoryImg5']) ? asset('storage/'.$setting['categoryImg5']) : '' }}" alt=""
+                                class="w-full h-32 object-contain rounded-lg mb-3 {{ !empty($setting['categoryImg5']) ? '' : 'hidden' }}">
+                            <button type="button" onclick="removeCategoryImage(5)"
+                                class="mb-3 px-3 py-1.5 rounded-lg bg-red-50 text-red-600 text-xs hover:bg-red-100 transition">
+                                حذف عکس
+                            </button>
+                            <input type="hidden" name="remove[categoryImg5]" id="removeCategoryImg5" value="0">
                             <svg class="w-10 h-10 mx-auto text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                             </svg>
                             <label class="cursor-pointer inline-block px-4 py-2 bg-indigo-50 text-indigo-700 rounded-lg text-sm font-medium hover:bg-indigo-100 transition">
                                 انتخاب تصویر
-                                <input type="file" name="setting[categoryImg5]" class="hidden" accept="image/*" onchange="previewImage(event, 'topBannerPreview5')">
+                                <input type="file" name="setting[categoryImg5]" class="hidden" accept="image/*" onchange="previewImage(event, 'topBannerPreview5'); document.getElementById('removeCategoryImg5').value = '0'">
                             </label>
                             <p class="text-xs text-gray-500 mt-2">فرمت JPG, PNG, GIF - حداکثر ۱ مگابایت</p>
                         </div>
@@ -525,7 +550,7 @@
 --}}
         <!-- ==================== دکمه‌های عملیات ==================== -->
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 bg-white rounded-xl shadow-sm border border-gray-200 p-4 sticky bottom-4">
-            <button type="reset"
+            <button type="button" onclick="resetCategoryForm()"
                 class="px-6 py-2.5 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 transition">
                 بازنشانی
             </button>
@@ -542,27 +567,63 @@
 </div>
 
 <script>
-    // پیش‌نمایش عمومی تصاویر
+    // پیش‌نمایش تصاویر
     function previewImage(event, previewId) {
-        const file = event.target.files[0]
+        const file = event.target.files[0];
+
         if (file) {
-            const reader = new FileReader()
-            reader.onload = e => {
-                const img = document.getElementById(previewId)
-                img.src = e.target.result
-                img.classList.remove('hidden')
-            }
-            reader.readAsDataURL(file)
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                const img = document.getElementById(previewId);
+                img.src = e.target.result;
+                img.classList.remove('hidden');
+            };
+
+            reader.readAsDataURL(file);
         }
     }
 
-    const successMessage = document.getElementById('successMessage')
-    let timeout
+    // حذف تصویر انتخاب‌شده یا تصویر قبلی
+    function removeCategoryImage(number) {
+        const input = document.querySelector('input[name="setting[categoryImg' + number + ']"]');
+        const preview = document.getElementById('topBannerPreview' + number);
+        const removeInput = document.getElementById('removeCategoryImg' + number);
+
+        input.value = '';
+        preview.src = '';
+        preview.classList.add('hidden');
+        removeInput.value = '1';
+    }
+
+    // خالی کردن تمام فیلدها و تصاویر
+    function resetCategoryForm() {
+        const form = document.querySelector('form');
+
+        form.querySelectorAll('input[type="text"], textarea').forEach(function(input) {
+            input.value = '';
+        });
+
+        form.querySelectorAll('input[type="file"]').forEach(function(input) {
+            input.value = '';
+        });
+
+        for (let i = 1; i <= 5; i++) {
+            const preview = document.getElementById('topBannerPreview' + i);
+            const removeInput = document.getElementById('removeCategoryImg' + i);
+
+            preview.src = '';
+            preview.classList.add('hidden');
+            removeInput.value = '1';
+        }
+    }
+
+    const successMessage = document.getElementById('successMessage');
 
     if (successMessage && !successMessage.classList.contains('invisible')) {
         setTimeout(() => {
-            successMessage.classList.add('invisible', 'opacity-0', '-translate-y-4')
-        }, 3000)
+            successMessage.classList.add('invisible', 'opacity-0', '-translate-y-4');
+        }, 3000);
     }
 </script>
 @endsection

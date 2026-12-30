@@ -264,54 +264,82 @@
     </div>
 
     {{-- CATEGORY GRID --}}
-        <section class="r-apps w-11/12 mx-auto xl:h-105 lg:h-85 sm:h-100 h-200 grid gap-3 sm:grid-cols-6 grid-cols-1 lg:grid-rows-2 sm:grid-rows-3 grid-rows-5">
-            @for($i=1; $i<=5; $i++)
-                <div class="w-full h-full min-h-0 lg:col-span-2 sm:col-span-3 rounded-xl bg-[#D2ECFF] flex justify-between items-center p-2 relative">
-                    <div class="w-full h-full min-h-0 flex justify-between items-center relative z-2">
+        @php
+            $showCategorySection = false;
 
-                        <div class="w-1/2 h-full min-h-0 flex justify-center items-center">
-                            <img
-                                src="{{ asset('storage/'.$setting['categoryImg'.$i]) }}"
-                                @if($setting['categoryTitle'.$i])
-                                    alt="{{ $setting['categoryTitle'.$i] }}"
-                                @else
-                                    alt="دسته بندی"
-                                @endif
-                                loading="lazy"
-                                class="w-full h-full min-h-0 object-cover rounded-lg"
-                            >
+            for ($i = 1; $i <= 5; $i++) {
+                if (
+                    !empty($setting['categoryImg'.$i]) ||
+                    !empty($setting['categoryTitle'.$i]) ||
+                    !empty($setting['categoryLinkTitle'.$i]) ||
+                    !empty($setting['categoryLink'.$i])
+                ) {
+                    $showCategorySection = true;
+                }
+            }
+        @endphp
+
+        @if($showCategorySection)
+
+            <section class="r-apps w-11/12 mx-auto xl:h-105 lg:h-85 sm:h-100 h-200 grid gap-3 sm:grid-cols-6 grid-cols-1 lg:grid-rows-2 sm:grid-rows-3 grid-rows-5">
+
+                @for($i = 1; $i <= 5; $i++)
+
+                    @if(
+                        !empty($setting['categoryImg'.$i]) ||
+                        !empty($setting['categoryTitle'.$i]) ||
+                        !empty($setting['categoryLinkTitle'.$i]) ||
+                        !empty($setting['categoryLink'.$i])
+                    )
+
+                        <div class="w-full h-full min-h-0 lg:col-span-2 sm:col-span-3 rounded-xl bg-[#D2ECFF] flex justify-between items-center p-2 relative">
+
+                            <div class="w-full h-full min-h-0 flex justify-between items-center relative z-2">
+
+                                <div class="w-1/2 h-full min-h-0 flex justify-center items-center">
+
+                                    @if(!empty($setting['categoryImg'.$i]))
+                                        <img
+                                            src="{{ asset('storage/'.$setting['categoryImg'.$i]) }}"
+                                            alt="{{ $setting['categoryTitle'.$i] ?? 'دسته بندی' }}"
+                                            loading="lazy"
+                                            class="w-full h-full min-h-0 object-cover rounded-lg"
+                                        >
+                                    @endif
+
+                                </div>
+
+                                <div class="w-1/2 h-full flex flex-col gap-2 justify-center items-center text-center">
+
+                                    @if(!empty($setting['categoryTitle'.$i]))
+                                        <h3 class="xl:text-2xl text-xl font-bold text-(--title)">
+                                            {{ $setting['categoryTitle'.$i] }}
+                                        </h3>
+                                    @endif
+
+                                    @if(!empty($setting['categoryLinkTitle'.$i]) && !empty($setting['categoryLink'.$i]))
+                                        <a
+                                            href="{{ url($setting['categoryLink'.$i]) }}"
+                                            class="xl:text-sm text-xs text-(--discription)"
+                                        >
+                                            {{ $setting['categoryLinkTitle'.$i] }}
+                                        </a>
+                                    @endif
+
+                                </div>
+
+                            </div>
+
                         </div>
 
-                        <div class="w-1/2 h-full flex flex-col gap-2 justify-center items-center text-center">
-                            <h3 class="xl:text-2xl text-xl font-bold text-(--title)">
-                                @if($setting['categoryTitle'.$i])
-                                    {{ $setting['categoryTitle'.$i] }}
-                                @else
-                                    دسته بندی
-                                @endif
-                            </h3>
+                    @endif
 
-                            <a
-                                @if($setting['categoryLink'.$i])
-                                    href="{{ url($setting['categoryLink'.$i]) }}"
-                                @else
-                                    href="{{ route('product.index') }}"
-                                @endif
-                                class="xl:text-sm text-xs text-(--discription)"
-                            >
-                                @if($setting['categoryLinkTitle'.$i])
-                                    {{ $setting['categoryLinkTitle'.$i] }}
-                                @else
-                                    مشاهده محصول
-                                @endif
-                            </a>
-                        </div>
+                @endfor
 
-                    </div>
-                </div>
-            @endfor
-        </section>
+            </section>
 
+        @endif
+        
     {{-- TRENDS --}}
     <section class="w-11/12 mx-auto flex flex-col gap-5 items-center">
         <h2 class="font-bold text-[6vw] sm:text-[5vw] md:text-[4vw] lg:text-[3vw]">محصولات ترند</h2>
