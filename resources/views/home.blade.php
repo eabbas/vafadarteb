@@ -339,44 +339,74 @@
             </section>
 
         @endif
-        
-    {{-- TRENDS --}}
-    <section class="w-11/12 mx-auto flex flex-col gap-5 items-center">
-        <h2 class="font-bold text-[6vw] sm:text-[5vw] md:text-[4vw] lg:text-[3vw]">محصولات ترند</h2>
-        <div class="w-full lg:grid lg:grid-cols-3 gap-4 flex sm:flex-wrap max-sm:flex-col justify-center">
-            <div class="lg:w-full xl:h-65 lg:h-55 sm:w-[46%] w-full h-48 bg-[#FFE1E2] flex justify-between items-center p-2 rounded-xl">
-                <div class="w-1/2 h-full flex justify-center items-center">
-                    <img src="{{ asset('img/8.jpg') }}" alt="لجستیک" loading="lazy" class="w-full h-full object-cover rounded-lg">
-                </div>
-                <div class="w-1/2 flex flex-col gap-2 justify-center items-center">
-                    <p class="py-1 px-5 bg-green-400 rounded-2xl max-lg:text-sm">لجستیک</p>
-                    <h3 class="text-center font-bold text-[1.2rem] sm:text-[1.9vw] lg:text-[1.8vw]">حمل و نقل<br>و لجستیک</h3>
-                    <a href="{{ route('category.relatedProducts', 7) }}" class="px-3 py-1.5 bg-white rounded-xl"><span class="max-lg:text-sm font-bold text-slate-600">مشاهده</span></a>
-                </div>
-            </div>
-            <div class="lg:w-full xl:h-65 lg:h-55 sm:w-[46%] w-full h-48 bg-[#D2ECFF] flex justify-between items-center p-2 rounded-xl">
-                <div class="w-1/2 h-full flex justify-center items-center">
-                    <img src="{{ asset('img/2.png') }}" alt="فروشگاه" loading="lazy" class="w-full h-full object-cover rounded-lg">
-                </div>
-                <div class="w-1/2 flex flex-col gap-2 justify-center items-center">
-                    <p class="py-1 px-5 bg-green-400 rounded-2xl max-lg:text-sm">فروشگاه</p>
-                    <h3 class="text-center font-bold text-[1.2rem] sm:text-[1.9vw] lg:text-[1.8vw]">همه<br>محصولات</h3>
-                    <a href="{{ route('product.index') }}" class="px-3 py-1.5 bg-white rounded-xl"><span class="max-lg:text-sm font-bold text-slate-600">مشاهده</span></a>
-                </div>
-            </div>
-            <div class="lg:w-full xl:h-65 lg:h-55 sm:w-[46%] w-full h-48 bg-[#FEEDDA] flex justify-between items-center p-2 rounded-xl">
-                <div class="w-1/2 h-full flex justify-center items-center">
-                    <img src="{{ asset('img/6.jpg') }}" alt="کاربردها" loading="lazy" class="w-full h-full object-cover rounded-lg">
-                </div>
-                <div class="w-1/2 flex flex-col gap-2 justify-center items-center">
-                    <p class="py-1 px-5 bg-green-400 rounded-2xl max-lg:text-sm">کاربردها</p>
-                    <h3 class="text-center font-bold text-[1.2rem] sm:text-[1.9vw] lg:text-[1.8vw]">مناسب برای<br>همه صنایع</h3>
-                    <a href="{{ route('category.index') }}" class="px-3 py-1.5 bg-white rounded-xl"><span class="max-lg:text-sm font-bold text-slate-600">مشاهده</span></a>
-                </div>
-            </div>
-        </div>
-    </section>
+{{-- TRENDS --}}
+<section class="w-11/12 mx-auto flex flex-col gap-5 items-center">
 
+    <h2 class="font-bold text-[6vw] sm:text-[5vw] md:text-[4vw] lg:text-[3vw]">
+        محصولات ترند
+    </h2>
+
+    <div class="w-full lg:grid lg:grid-cols-3 gap-4 flex sm:flex-wrap max-sm:flex-col justify-center">
+
+        @for ($i = 1; $i <= 3; $i++)
+
+            @if (!empty($setting['trenTitleProduct' . $i]) || !empty($setting['trendProductImage' . $i]))
+
+                <div class="lg:w-full xl:h-65 lg:h-55 sm:w-[46%] w-full h-48 flex justify-between items-center p-2 rounded-xl
+                    @if($i == 1) bg-[#FFE1E2]
+                    @elseif($i == 2) bg-[#D2ECFF]
+                    @else bg-[#FEEDDA]
+                    @endif">
+
+                    {{-- تصویر محصول --}}
+                    <div class="w-1/2 h-full flex justify-center items-center">
+
+                        @if (!empty($setting['trendProductImage' . $i]))
+                            <img
+                                src="{{ asset('storage/' . $setting['trendProductImage' . $i]) }}"
+                                alt="{{ $setting['trenTitleProduct' . $i] }}"
+                                loading="lazy"
+                                class="w-full h-full object-cover rounded-lg"
+                            >
+                        @endif
+
+                    </div>
+
+                    {{-- اطلاعات محصول --}}
+                    <div class="w-1/2 flex flex-col gap-2 justify-center items-center">
+
+                        @if (!empty($setting['trenSubTitleProduct' . $i]))
+                            <p class="py-1 px-5 bg-green-400 rounded-2xl max-lg:text-sm">
+                                {{ $setting['trenSubTitleProduct' . $i] }}
+                            </p>
+                        @endif
+
+                        <h3 class="text-center font-bold text-[1.2rem] sm:text-[1.9vw] lg:text-[1.8vw]">
+                            {{ $setting['trenTitleProduct' . $i] }}
+                        </h3>
+
+                        @if (!empty($setting['trenLinkProduct' . $i]))
+                            <a
+                                href="{{ $setting['trenLinkProduct' . $i] }}"
+                                class="px-3 py-1.5 bg-white rounded-xl"
+                            >
+                                <span class="max-lg:text-sm font-bold text-slate-600">
+                                    {{ $setting['trenLinkTitleProduct' . $i] ?? 'مشاهده' }}
+                                </span>
+                            </a>
+                        @endif
+
+                    </div>
+
+                </div>
+
+            @endif
+
+        @endfor
+
+    </div>
+
+</section>
     {{-- PRODUCTS --}}
     @if(count($newProducts) > 0)
     <section id="products" class="w-11/12 mx-auto flex flex-col gap-2 items-center">

@@ -169,6 +169,8 @@ Route::group([
     Route::post('/storeLogin_singupPageSetting', 'storeLogin_singupPageSetting')->name('storeLogin_singupPageSetting')->middleware(checkAccess::class . ':setting');
     Route::get('/contactUsSetting', 'contactUsSetting')->name('contactUsSetting')->middleware(checkAccess::class . ':setting');
     Route::post('/storeContactUsSetting', 'storeContactUsSetting')->name('storeContactUsSetting')->middleware(checkAccess::class . ':setting');
+    Route::get('/createTrendProducts', 'createTrendProducts')->name('createTrendProducts')->middleware(checkAccess::class . ':setting');
+    Route::post('/storeTrendProducts', 'storeTrendProducts')->name('storeTrendProducts')->middleware(checkAccess::class . ':setting');
 });
 
 Route::group([

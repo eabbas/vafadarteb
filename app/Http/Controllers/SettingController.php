@@ -184,55 +184,125 @@ class SettingController extends Controller
         return view('admin.setting.categorys' , ['setting' => $setting]);
     }
 
-public function sroresettingCategory(Request $request)
-{
-    $settings = $request->setting ?? [];
-    $removeImages = $request->remove ?? [];
+    public function sroresettingCategory(Request $request)
+    {
+        $settings = $request->setting ?? [];
+        $removeImages = $request->remove ?? [];
 
-    foreach ($removeImages as $key => $value) {
-        if ($value == '1') {
-            $settings[$key] = '';
+        foreach ($removeImages as $key => $value) {
+            if ($value == '1') {
+                $settings[$key] = '';
+            }
         }
+
+        foreach ($settings as $key => $value) {
+
+            // اگر مقدار خالی بود، از دیتابیس حذف شود
+            if (empty($value) && $value !== '0') {
+                setting::where('meta_key', $key)->delete();
+                continue;
+            }
+
+            // آپلود تصاویر
+            if (
+                in_array($key, [
+                    'categoryImg1',
+                    'categoryImg2',
+                    'categoryImg3',
+                    'categoryImg4',
+                    'categoryImg5'
+                ]) && $value instanceof \Illuminate\Http\UploadedFile
+            ) {
+                $name = $value->getClientOriginalName();
+                $fullName = time() . '_' . $name;
+
+                $path = $value->storeAs('settings', $fullName, 'public');
+
+                $value = $path;
+            }
+
+            setting::upsert(
+                [
+                    'meta_key' => $key,
+                    'meta_value' => $value
+                ],
+                ['meta_key'],
+                ['meta_value']
+            );
+        }
+
+        return redirect()->back()->with('success', 'اطلاعات با موفقیت ثبت شدند');
     }
 
-    foreach ($settings as $key => $value) {
+    
+    public function createTrendProducts(){
+        $setting = homeSetting::all();
+        // dd($setting['categoryImg1']);    
+        $products = product::with('media')->get();
 
-        // اگر مقدار خالی بود، از دیتابیس حذف شود
-        if (empty($value) && $value !== '0') {
-            setting::where('meta_key', $key)->delete();
-            continue;
+        foreach ($products as $product) {
+            $mainMedia = $product->media->firstWhere('is_main', true);
+
+            $product->image = $mainMedia
+                ? $mainMedia->media_path
+                : 'default.jpg';
         }
+        $setting = homeSetting::document();
+        $categories = category::where('parent_id', 0)
+            ->with('children')
+            ->get();
 
-        // آپلود تصاویر
-        if (
-            in_array($key, [
-                'categoryImg1',
-                'categoryImg2',
-                'categoryImg3',
-                'categoryImg4',
-                'categoryImg5'
-            ]) && $value instanceof \Illuminate\Http\UploadedFile
-        ) {
-            $name = $value->getClientOriginalName();
-            $fullName = time() . '_' . $name;
-
-            $path = $value->storeAs('settings', $fullName, 'public');
-
-            $value = $path;
-        }
-
-        setting::upsert(
-            [
-                'meta_key' => $key,
-                'meta_value' => $value
-            ],
-            ['meta_key'],
-            ['meta_value']
-        );
+        $brands = brand::all();
+        return view('admin.setting.trendProducts' , ['setting' => $setting,'products'=>$products,'categories'=>$categories,'brands'=>$brands]);
     }
 
-    return redirect()->back()->with('success', 'اطلاعات با موفقیت ثبت شدند');
-}
+    public function storeTrendProducts(Request $request)
+    {
+        $settings = $request->setting ?? [];
+        $removeImages = $request->remove ?? [];
+
+        foreach ($removeImages as $key => $value) {
+            if ($value == '1') {
+                $settings[$key] = '';
+            }
+        }
+
+        foreach ($settings as $key => $value) {
+
+            // اگر مقدار خالی بود، رکورد حذف شود
+            if (empty($value) && $value !== '0') {
+                setting::where('meta_key', $key)->delete();
+                continue;
+            }
+
+            // آپلود تصویر در صورت ارسال فایل جدید
+            if (
+                in_array($key, [
+                    'trendProductImage1',
+                    'trendProductImage2',
+                    'trendProductImage3',
+                ]) && $value instanceof \Illuminate\Http\UploadedFile
+            ) {
+                $name = time() . '_' . $value->getClientOriginalName();
+
+                $value = $value->storeAs('settings', $name, 'public');
+            }
+
+            setting::upsert(
+                [
+                    'meta_key' => $key,
+                    'meta_value' => $value
+                ],
+                ['meta_key'],
+                ['meta_value']
+            );
+        }
+
+        return redirect()->back()->with('success', 'اطلاعات با موفقیت ثبت شدند');
+    }
+
+
+
     public function storeHeaderSetting(Request $request)
     {
         // dd($request->all());

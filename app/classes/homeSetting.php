@@ -262,7 +262,41 @@ class homeSetting{
         $setting['contactUsSubTitle'] = $contactUsSubTitle ? $contactUsSubTitle->meta_value : null;
         $setting['contactUsPhoneNumber'] = $contactUsPhoneNumber ? $contactUsPhoneNumber->meta_value : null;
         $setting['contactUsEmail'] = $contactUsEmail ? $contactUsEmail->meta_value : null;
-        
+
+        // Trend Products
+        for ($i = 1; $i <= 3; $i++) {
+
+            $setting['trendProductId' . $i] = setting::where(
+                'meta_key',
+                'trendProductId' . $i
+            )->value('meta_value');
+
+            $setting['trendProductImage' . $i] = setting::where(
+                'meta_key',
+                'trendProductImage' . $i
+            )->value('meta_value');
+
+            $setting['trenTitleProduct' . $i] = setting::where(
+                'meta_key',
+                'trenTitleProduct' . $i
+            )->value('meta_value');
+
+            $setting['trenSubTitleProduct' . $i] = setting::where(
+                'meta_key',
+                'trenSubTitleProduct' . $i
+            )->value('meta_value');
+
+            $setting['trenLinkTitleProduct' . $i] = setting::where(
+                'meta_key',
+                'trenLinkTitleProduct' . $i
+            )->value('meta_value');
+
+            $setting['trenLinkProduct' . $i] = setting::where(
+                'meta_key',
+                'trenLinkProduct' . $i
+            )->value('meta_value');
+
+        }
         return $setting;
     }
     public static function document(){
@@ -352,7 +386,40 @@ class homeSetting{
         $setting['contactUsSubTitle'] = $contactUsSubTitle ? $contactUsSubTitle->meta_value : null;
         $setting['contactUsPhoneNumber'] = $contactUsPhoneNumber ? $contactUsPhoneNumber->meta_value : null;
         $setting['contactUsEmail'] = $contactUsEmail ? $contactUsEmail->meta_value : null;
-        
+        // Trend Products
+        for ($i = 1; $i <= 3; $i++) {
+
+            $setting['trendProductId' . $i] = setting::where(
+                'meta_key',
+                'trendProductId' . $i
+            )->value('meta_value');
+
+            $setting['trendProductImage' . $i] = setting::where(
+                'meta_key',
+                'trendProductImage' . $i
+            )->value('meta_value');
+
+            $setting['trenTitleProduct' . $i] = setting::where(
+                'meta_key',
+                'trenTitleProduct' . $i
+            )->value('meta_value');
+
+            $setting['trenSubTitleProduct' . $i] = setting::where(
+                'meta_key',
+                'trenSubTitleProduct' . $i
+            )->value('meta_value');
+
+            $setting['trenLinkTitleProduct' . $i] = setting::where(
+                'meta_key',
+                'trenLinkTitleProduct' . $i
+            )->value('meta_value');
+
+            $setting['trenLinkProduct' . $i] = setting::where(
+                'meta_key',
+                'trenLinkProduct' . $i
+            )->value('meta_value');
+
+        }
         return $setting;
     }
     public static function staticUsers(){
