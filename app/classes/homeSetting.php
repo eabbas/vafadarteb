@@ -21,6 +21,13 @@ class homeSetting{
         $heroPrimaryButtonLink = setting::where('meta_key', 'heroPrimaryButtonLink')->first();
         $heroSecondaryButton = setting::where('meta_key', 'heroSecondaryButton')->first();
         $heroSecondaryButtonLink = setting::where('meta_key', 'heroSecondaryButtonLink')->first();
+        $heroValuePropositionTitle1 = setting::where('meta_key', 'heroValuePropositionTitle1')->first();
+        $heroValuePropositionIcon1 = setting::where('meta_key', 'heroValuePropositionIcon1')->first();
+        $heroValuePropositionTitle2 = setting::where('meta_key', 'heroValuePropositionTitle2')->first();
+        $heroValuePropositionIcon2 = setting::where('meta_key', 'heroValuePropositionIcon2')->first();
+        $heroValuePropositionTitle3 = setting::where('meta_key', 'heroValuePropositionTitle3')->first();
+        $heroValuePropositionIcon3 = setting::where('meta_key', 'heroValuePropositionIcon3')->first();
+
         $topBanner = setting::where('meta_key', 'topBanner')->first();
         $topBannerLink = setting::where('meta_key', 'topBannerLink')->first();
         $secondBanner = setting::where('meta_key', 'secondBanner')->first();
@@ -149,6 +156,12 @@ class homeSetting{
         $setting['heroPrimaryButtonLink'] = $heroPrimaryButtonLink ? $heroPrimaryButtonLink->meta_value : null;
         $setting['heroSecondaryButton'] = $heroSecondaryButton ? $heroSecondaryButton->meta_value : null;
         $setting['heroSecondaryButtonLink'] = $heroSecondaryButtonLink ? $heroSecondaryButtonLink->meta_value : null;
+        $setting['heroValuePropositionTitle1'] = $heroValuePropositionTitle1 ? $heroValuePropositionTitle1->meta_value : null;
+        $setting['heroValuePropositionIcon1'] = $heroValuePropositionIcon1 ? $heroValuePropositionIcon1->meta_value : null;
+        $setting['heroValuePropositionTitle2'] = $heroValuePropositionTitle2 ? $heroValuePropositionTitle2->meta_value : null;
+        $setting['heroValuePropositionIcon2'] = $heroValuePropositionIcon2 ? $heroValuePropositionIcon2->meta_value : null;
+        $setting['heroValuePropositionTitle3'] = $heroValuePropositionTitle3 ? $heroValuePropositionTitle3->meta_value : null;
+        $setting['heroValuePropositionIcon3'] = $heroValuePropositionIcon3 ? $heroValuePropositionIcon3->meta_value : null;
 
         $setting['topBanner']=$topBanner ? $topBanner->meta_value : null;
         $setting['topBannerLink']=$topBannerLink ? $topBannerLink->meta_value : null;

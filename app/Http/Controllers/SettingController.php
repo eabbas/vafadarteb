@@ -150,6 +150,12 @@ class SettingController extends Controller
         $heroPrimaryButtonLink = setting::where('meta_key', 'heroPrimaryButtonLink')->first();
         $heroSecondaryButton = setting::where('meta_key', 'heroSecondaryButton')->first();
         $heroSecondaryButtonLink = setting::where('meta_key', 'heroSecondaryButtonLink')->first();
+        $heroValuePropositionTitle1 = setting::where('meta_key', 'heroValuePropositionTitle1')->first();
+        $heroValuePropositionIcon1 = setting::where('meta_key', 'heroValuePropositionIcon1')->first();
+        $heroValuePropositionTitle2 = setting::where('meta_key', 'heroValuePropositionTitle2')->first();
+        $heroValuePropositionIcon2 = setting::where('meta_key', 'heroValuePropositionIcon2')->first();
+        $heroValuePropositionTitle3 = setting::where('meta_key', 'heroValuePropositionTitle3')->first();
+        $heroValuePropositionIcon3 = setting::where('meta_key', 'heroValuePropositionIcon3')->first();
         $setting = homeSetting::document();
         return view('admin.setting.header', [
             'setting' => $setting,
@@ -160,7 +166,13 @@ class SettingController extends Controller
             'heroPrimaryButton' => $heroPrimaryButton,
             'heroPrimaryButtonLink' => $heroPrimaryButtonLink,
             'heroSecondaryButton' => $heroSecondaryButton,
-            'heroSecondaryButtonLink' => $heroSecondaryButtonLink
+            'heroSecondaryButtonLink' => $heroSecondaryButtonLink,
+            'heroValuePropositionTitle1' => $heroValuePropositionTitle1,
+            'heroValuePropositionIcon1' => $heroValuePropositionIcon1,
+            'heroValuePropositionTitle2' => $heroValuePropositionTitle2,
+            'heroValuePropositionIcon2' => $heroValuePropositionIcon2,
+            'heroValuePropositionTitle3' => $heroValuePropositionTitle3,
+            'heroValuePropositionIcon3' => $heroValuePropositionIcon3,
         ]);
     }
     
@@ -185,9 +197,10 @@ class SettingController extends Controller
     }
     public function storeHeaderSetting(Request $request)
     {
+        // dd($request->all());
         $settings = $request->setting;
         foreach ($settings as $key => $value) {
-            if ($key == 'logo' || $key == 'heroBanner') {
+            if ($key == 'logo' || $key == 'heroBanner' ||$key=='heroValuePropositionIcon1'||$key=='heroValuePropositionIcon2'||$key=='heroValuePropositionIcon3') {
                 $name = $value->getClientOriginalName();
                 $fullName = time() . '_' . $name;
                 $path = $value->storeAs('settings', $fullName, 'public');
