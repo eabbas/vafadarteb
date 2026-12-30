@@ -77,39 +77,22 @@
                         </div>
                     </div>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
-                    <label class="text-sm font-medium text-gray-700 md:pt-2.5">ایکون دسته بندی</label>
-                    <div class="md:col-span-2">
-                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-indigo-400 transition">
-                            <img id="svg1" src="{{ $setting['svgCategory1'] ? asset('storage/'.($setting['svgCategory1'] ?? 'default.png')) : '' }}" alt=""
-                                class="w-full h-32 object-contain rounded-lg mb-3 {{ isset($setting['svgCategory1']) ? '' : 'hidden' }}">
-                            <svg class="w-10 h-10 mx-auto text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                            </svg>
-                            <label class="cursor-pointer inline-block px-4 py-2 bg-indigo-50 text-indigo-700 rounded-lg text-sm font-medium hover:bg-indigo-100 transition">
-                                انتخاب تصویر
-                                <input type="file" name="setting[svgCategory1]" class="hidden" accept="image/*" onchange="previewImage(event, 'svg1')">
-                            </label>
-                            <p class="text-xs text-gray-500 mt-2">فرمت JPG, PNG, GIF - حداکثر ۱ مگابایت</p>
-                        </div>
-                    </div>
-                </div>
 
                 <!-- لینک تبلیغ بالا -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-                    <label for="categroyTitle1" class="text-sm font-medium text-gray-700">عنوان دسته</label>
+                    <label for="categoryTitle1" class="text-sm font-medium text-gray-700">عنوان دسته</label>
                     <div class="md:col-span-2">
-                        <input type="text" id="categroyTitle1" name="setting[categroyTitle1]"
-                            value="{{ $setting['categroyTitle1'] ?? '' }}"
+                        <input type="text" id="categoryTitle1" name="setting[categoryTitle1]"
+                            value="{{ $setting['categoryTitle1'] ?? '' }}"
                             placeholder="کارخانه های تولیدی ها"
                             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition" dir="ltr">
                     </div>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-                    <label for="subTitleCategory1" class="text-sm font-medium text-gray-700">زیر دسته</label>
+                    <label for="categoryLinkTitle1" class="text-sm font-medium text-gray-700">عنوان لینک</label>
                     <div class="md:col-span-2">
-                        <input type="text" id="subTitleCategory1" name="setting[subTitleCategory1]"
-                            value="{{ $setting['subTitleCategory1'] ?? '' }}"
+                        <input type="text" id="categoryLinkTitle1" name="setting[categoryLinkTitle1]"
+                            value="{{ $setting['categoryLinkTitle1'] ?? '' }}"
                             placeholder="ترازو های صنعتی و دقیق"
                             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition" dir="ltr">
                     </div>
@@ -147,39 +130,23 @@
                         </div>
                     </div>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
-                    <label class="text-sm font-medium text-gray-700 md:pt-2.5">ایکون دسته بندی</label>
-                    <div class="md:col-span-2">
-                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-indigo-400 transition">
-                            <img id="svg2" src="{{ $setting['svgCategory2'] ? asset('storage/'.($setting['svgCategory2'] ?? 'default.png')) : '' }}" alt=""
-                                class="w-full h-32 object-contain rounded-lg mb-3 {{ isset($setting['svgCategory2']) ? '' : 'hidden' }}">
-                            <svg class="w-10 h-10 mx-auto text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                            </svg>
-                            <label class="cursor-pointer inline-block px-4 py-2 bg-indigo-50 text-indigo-700 rounded-lg text-sm font-medium hover:bg-indigo-100 transition">
-                                انتخاب تصویر
-                                <input type="file" name="setting[svgCategory2]" class="hidden" accept="image/*" onchange="previewImage(event, 'svg2')">
-                            </label>
-                            <p class="text-xs text-gray-500 mt-2">فرمت JPG, PNG, GIF - حداکثر ۱ مگابایت</p>
-                        </div>
-                    </div>
-                </div>
+
 
                 <!-- لینک تبلیغ بالا -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-                    <label for="categroyTitle2" class="text-sm font-medium text-gray-700">عنوان دسته</label>
+                    <label for="categoryTitle2" class="text-sm font-medium text-gray-700">عنوان دسته</label>
                     <div class="md:col-span-2">
-                        <input type="text" id="categroyTitle2" name="setting[categroyTitle2]"
-                            value="{{ $setting['categroyTitle2'] ?? '' }}"
+                        <input type="text" id="categoryTitle2" name="setting[categoryTitle2]"
+                            value="{{ $setting['categoryTitle2'] ?? '' }}"
                             placeholder="کارخانه های تولیدی ها"
                             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition" dir="ltr">
                     </div>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-                    <label for="subTitleCategory2" class="text-sm font-medium text-gray-700">زیر دسته</label>
+                    <label for="categoryLinkTitle2" class="text-sm font-medium text-gray-700">عنوان لینک</label>
                     <div class="md:col-span-2">
-                        <input type="text" id="subTitleCategory2" name="setting[subTitleCategory2]"
-                            value="{{ $setting['subTitleCategory2'] ?? '' }}"
+                        <input type="text" id="categoryLinkTitle2" name="setting[categoryLinkTitle2]"
+                            value="{{ $setting['categoryLinkTitle2'] ?? '' }}"
                             placeholder="ترازو های صنعتی و دقیق"
                             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition" dir="ltr">
                     </div>
@@ -217,39 +184,23 @@
                         </div>
                     </div>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
-                    <label class="text-sm font-medium text-gray-700 md:pt-2.5">ایکون دسته بندی</label>
-                    <div class="md:col-span-2">
-                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-indigo-400 transition">
-                            <img id="svg3" src="{{ $setting['svgCategory3'] ? asset('storage/'.($setting['svgCategory3'] ?? 'default.png')) : '' }}" alt=""
-                                class="w-full h-32 object-contain rounded-lg mb-3 {{ isset($setting['svgCategory3']) ? '' : 'hidden' }}">
-                            <svg class="w-10 h-10 mx-auto text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                            </svg>
-                            <label class="cursor-pointer inline-block px-4 py-2 bg-indigo-50 text-indigo-700 rounded-lg text-sm font-medium hover:bg-indigo-100 transition">
-                                انتخاب تصویر
-                                <input type="file" name="setting[svgCategory3]" class="hidden" accept="image/*" onchange="previewImage(event, 'svg3')">
-                            </label>
-                            <p class="text-xs text-gray-500 mt-2">فرمت JPG, PNG, GIF - حداکثر ۱ مگابایت</p>
-                        </div>
-                    </div>
-                </div>
+
 
                 <!-- لینک تبلیغ بالا -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-                    <label for="categroyTitle3" class="text-sm font-medium text-gray-700">عنوان دسته</label>
+                    <label for="categoryTitle3" class="text-sm font-medium text-gray-700">عنوان دسته</label>
                     <div class="md:col-span-2">
-                        <input type="text" id="categroyTitle3" name="setting[categroyTitle3]"
-                            value="{{ $setting['categroyTitle3'] ?? '' }}"
+                        <input type="text" id="categoryTitle3" name="setting[categoryTitle3]"
+                            value="{{ $setting['categoryTitle3'] ?? '' }}"
                             placeholder="کارخانه های تولیدی ها"
                             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition" dir="ltr">
                     </div>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-                    <label for="subTitleCategory3" class="text-sm font-medium text-gray-700">زیر دسته</label>
+                    <label for="categoryLinkTitle3" class="text-sm font-medium text-gray-700">عنوان لینک</label>
                     <div class="md:col-span-2">
-                        <input type="text" id="subTitleCategory3" name="setting[subTitleCategory3]"
-                            value="{{ $setting['subTitleCategory3'] ?? '' }}"
+                        <input type="text" id="categoryLinkTitle3" name="setting[categoryLinkTitle3]"
+                            value="{{ $setting['categoryLinkTitle3'] ?? '' }}"
                             placeholder="ترازو های صنعتی و دقیق"
                             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition" dir="ltr">
                     </div>
@@ -287,39 +238,23 @@
                         </div>
                     </div>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
-                    <label class="text-sm font-medium text-gray-700 md:pt-2.5">ایکون دسته بندی</label>
-                    <div class="md:col-span-2">
-                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-indigo-400 transition">
-                            <img id="svg4" src="{{ $setting['svgcategory4'] ? asset('storage/'.($setting['svgcategory4'] ?? 'default.png')) : '' }}" alt=""
-                                class="w-full h-32 object-contain rounded-lg mb-3 {{ isset($setting['svgcategory4']) ? '' : 'hidden' }}">
-                            <svg class="w-10 h-10 mx-auto text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                            </svg>
-                            <label class="cursor-pointer inline-block px-4 py-2 bg-indigo-50 text-indigo-700 rounded-lg text-sm font-medium hover:bg-indigo-100 transition">
-                                انتخاب تصویر
-                                <input type="file" name="setting[svgcategory4]" class="hidden" accept="image/*" onchange="previewImage(event, 'svg4')">
-                            </label>
-                            <p class="text-xs text-gray-500 mt-2">فرمت JPG, PNG, GIF - حداکثر ۱ مگابایت</p>
-                        </div>
-                    </div>
-                </div>
+
 
                 <!-- لینک تبلیغ بالا -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-                    <label for="categroyTitle4" class="text-sm font-medium text-gray-700">عنوان دسته</label>
+                    <label for="categoryTitle4" class="text-sm font-medium text-gray-700">عنوان دسته</label>
                     <div class="md:col-span-2">
-                        <input type="text" id="categroyTitle4" name="setting[categroyTitle4]"
-                            value="{{ $setting['categroyTitle4'] ?? '' }}"
+                        <input type="text" id="categoryTitle4" name="setting[categoryTitle4]"
+                            value="{{ $setting['categoryTitle4'] ?? '' }}"
                             placeholder="کارخانه های تولیدی ها"
                             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition" dir="ltr">
                     </div>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-                    <label for="subTitleCategory4" class="text-sm font-medium text-gray-700">زیر دسته</label>
+                    <label for="categoryLinkTitle4" class="text-sm font-medium text-gray-700">عنوان لینک</label>
                     <div class="md:col-span-2">
-                        <input type="text" id="subTitleCategory4" name="setting[subTitleCategory4]"
-                            value="{{ $setting['subTitleCategory4'] ?? '' }}"
+                        <input type="text" id="categoryLinkTitle4" name="setting[categoryLinkTitle4]"
+                            value="{{ $setting['categoryLinkTitle4'] ?? '' }}"
                             placeholder="ترازو های صنعتی و دقیق"
                             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition" dir="ltr">
                     </div>
@@ -356,39 +291,23 @@
                         </div>
                     </div>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
-                    <label class="text-sm font-medium text-gray-700 md:pt-2.5">ایکون دسته بندی</label>
-                    <div class="md:col-span-2">
-                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-indigo-400 transition">
-                            <img id="svg5" src="{{ $setting['svgCategory5'] ? asset('storage/'.($setting['svgCategory5'] ?? 'default.png')) : '' }}" alt=""
-                                class="w-full h-32 object-contain rounded-lg mb-3 {{ isset($setting['svgCategory5']) ? '' : 'hidden' }}">
-                            <svg class="w-10 h-10 mx-auto text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                            </svg>
-                            <label class="cursor-pointer inline-block px-4 py-2 bg-indigo-50 text-indigo-700 rounded-lg text-sm font-medium hover:bg-indigo-100 transition">
-                                انتخاب تصویر
-                                <input type="file" name="setting[svgCategory5]" class="hidden" accept="image/*" onchange="previewImage(event, 'svg5')">
-                            </label>
-                            <p class="text-xs text-gray-500 mt-2">فرمت JPG, PNG, GIF - حداکثر ۱ مگابایت</p>
-                        </div>
-                    </div>
-                </div>
+
 
                 <!-- لینک تبلیغ بالا -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-                    <label for="categroyTitle5" class="text-sm font-medium text-gray-700">عنوان دسته</label>
+                    <label for="categoryTitle5" class="text-sm font-medium text-gray-700">عنوان دسته</label>
                     <div class="md:col-span-2">
-                        <input type="text" id="categroyTitle5" name="setting[categroyTitle5]"
-                            value="{{ $setting['categroyTitle5'] ?? '' }}"
+                        <input type="text" id="categoryTitle5" name="setting[categoryTitle5]"
+                            value="{{ $setting['categoryTitle5'] ?? '' }}"
                             placeholder="کارخانه های تولیدی ها"
                             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition" dir="ltr">
                     </div>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-                    <label for="subTitleCategory5" class="text-sm font-medium text-gray-700">زیر دسته</label>
+                    <label for="categoryLinkTitle5" class="text-sm font-medium text-gray-700">عنوان لینک</label>
                     <div class="md:col-span-2">
-                        <input type="text" id="subTitleCategory5" name="setting[subTitleCategory5]"
-                            value="{{ $setting['subTitleCategory5'] ?? '' }}"
+                        <input type="text" id="categoryLinkTitle5" name="setting[categoryLinkTitle5]"
+                            value="{{ $setting['categoryLinkTitle5'] ?? '' }}"
                             placeholder="ترازو های صنعتی و دقیق"
                             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition" dir="ltr">
                     </div>
@@ -406,73 +325,7 @@
 
 
 
-            <div class="p-6 space-y-5">
-                <!-- تصویر تبلیغ بالا -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
-                    <label class="text-sm font-medium text-gray-700 md:pt-2.5">تصویر دسته بندی</label>
-                    <div class="md:col-span-2">
-                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-indigo-400 transition">
-                            <img id="topBannerPreview6" src="{{ $setting['categoryImg6'] ? asset('storage/'.($setting['categoryImg6'] ?? 'default.png')) : '' }}" alt=""
-                                class="w-full h-32 object-contain rounded-lg mb-3 {{ isset($setting['categoryImg6']) ? '' : 'hidden' }}">
-                            <svg class="w-10 h-10 mx-auto text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                            </svg>
-                            <label class="cursor-pointer inline-block px-4 py-2 bg-indigo-50 text-indigo-700 rounded-lg text-sm font-medium hover:bg-indigo-100 transition">
-                                انتخاب تصویر
-                                <input type="file" name="setting[categoryImg6]" class="hidden" accept="image/*" onchange="previewImage(event, 'topBannerPreview6')">
-                            </label>
-                            <p class="text-xs text-gray-500 mt-2">فرمت JPG, PNG, GIF - حداکثر ۱ مگابایت</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
-                    <label class="text-sm font-medium text-gray-700 md:pt-2.5">ایکون دسته بندی</label>
-                    <div class="md:col-span-2">
-                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-indigo-400 transition">
-                            <img id="svg6" src="{{ $setting['svgCategory6'] ? asset('storage/'.($setting['svgCategory6'] ?? 'default.png')) : '' }}" alt=""
-                                class="w-full h-32 object-contain rounded-lg mb-3 {{ isset($setting['svgCategory6']) ? '' : 'hidden' }}">
-                            <svg class="w-10 h-10 mx-auto text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                            </svg>
-                            <label class="cursor-pointer inline-block px-4 py-2 bg-indigo-50 text-indigo-700 rounded-lg text-sm font-medium hover:bg-indigo-100 transition">
-                                انتخاب تصویر
-                                <input type="file" name="setting[svgCategory6]" class="hidden" accept="image/*" onchange="previewImage(event, 'svg6')">
-                            </label>
-                            <p class="text-xs text-gray-500 mt-2">فرمت JPG, PNG, GIF - حداکثر ۱ مگابایت</p>
-                        </div>
-                    </div>
-                </div>
 
-                <!-- لینک تبلیغ بالا -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-                    <label for="categroyTitle6" class="text-sm font-medium text-gray-700">عنوان دسته</label>
-                    <div class="md:col-span-2">
-                        <input type="text" id="categroyTitle6" name="setting[categroyTitle6]"
-                            value="{{ $setting['categroyTitle6'] ?? '' }}"
-                            placeholder="https://example.com"
-                            class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition" dir="ltr">
-                    </div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-                    <label for="subTitleCategory6" class="text-sm font-medium text-gray-700">زیر دسته</label>
-                    <div class="md:col-span-2">
-                        <input type="text" id="subTitleCategory6" name="setting[subTitleCategory6]"
-                            value="{{ $setting['subTitleCategory6'] ?? '' }}"
-                            placeholder="ترازو های صنعتی و دقیق"
-                            class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition" dir="ltr">
-                    </div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-                    <label for="categoryLink6" class="text-sm font-medium text-gray-700">لینک دسته</label>
-                    <div class="md:col-span-2">
-                        <input type="text" id="categoryLink6" name="setting[categoryLink6]"
-                            value="{{ $setting['categoryLink6'] ?? '' }}"
-                            placeholder="https://example.com"
-                            class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition" dir="ltr">
-                    </div>
-                </div>
-            </div>
-        </div>
 {{--
         <!-- ==================== بنر دوم (Second Ads) ==================== -->
         <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">

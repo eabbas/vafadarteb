@@ -45,41 +45,30 @@ class homeSetting{
         $leftBannerButtonLink = setting::where('meta_key', 'leftBannerButtonLink')->first();
 
         $categoryImg1 = setting::where('meta_key', 'categoryImg1')->first();
-        $svgCategory1 = setting::where('meta_key', 'svgCategory1')->first();
-        $categroyTitle1 = setting::where('meta_key', 'categroyTitle1')->first();
-        $subTitleCategory1 = setting::where('meta_key', 'subTitleCategory1')->first();
+        $categoryTitle1 = setting::where('meta_key', 'categoryTitle1')->first();
+        $categoryLinkTitle1 = setting::where('meta_key', 'categoryLinkTitle1')->first();
         $categoryLink1 = setting::where('meta_key', 'categoryLink1')->first();
         
         $categoryImg2 = setting::where('meta_key', 'categoryImg2')->first();
-        $svgCategory2 = setting::where('meta_key', 'svgCategory2')->first();
-        $categroyTitle2 = setting::where('meta_key', 'categroyTitle2')->first();
-        $subTitleCategory2 = setting::where('meta_key', 'subTitleCategory2')->first();
+        $categoryTitle2 = setting::where('meta_key', 'categoryTitle2')->first();
+        $categoryLinkTitle2 = setting::where('meta_key', 'categoryLinkTitle2')->first();
         $categoryLink2 = setting::where('meta_key', 'categoryLink2')->first();
         
         $categoryImg3 = setting::where('meta_key', 'categoryImg3')->first();
-        $svgCategory3 = setting::where('meta_key', 'svgCategory3')->first();
-        $categroyTitle3 = setting::where('meta_key', 'categroyTitle3')->first();
-        $subTitleCategory3 = setting::where('meta_key', 'subTitleCategory3')->first();
+        $categoryTitle3 = setting::where('meta_key', 'categoryTitle3')->first();
+        $categoryLinkTitle3 = setting::where('meta_key', 'categoryLinkTitle3')->first();
         $categoryLink3 = setting::where('meta_key', 'categoryLink3')->first();
         
         $categoryImg4 = setting::where('meta_key', 'categoryImg4')->first();
-        $svgcategory4 = setting::where('meta_key', 'svgcategory4')->first();
-        $categroyTitle4 = setting::where('meta_key', 'categroyTitle4')->first();
-        $subTitleCategory4 = setting::where('meta_key', 'subTitleCategory4')->first();
+        $categoryTitle4 = setting::where('meta_key', 'categoryTitle4')->first();
+        $categoryLinkTitle4 = setting::where('meta_key', 'categoryLinkTitle4')->first();
         $categoryLink4 = setting::where('meta_key', 'categoryLink4')->first();
         
         $categoryImg5 = setting::where('meta_key', 'categoryImg5')->first();
-        $svgCategory5 = setting::where('meta_key', 'svgCategory5')->first();
-        $categroyTitle5 = setting::where('meta_key', 'categroyTitle5')->first();
-        $subTitleCategory5 = setting::where('meta_key', 'subTitleCategory5')->first();
+        $categoryTitle5 = setting::where('meta_key', 'categoryTitle5')->first();
+        $categoryLinkTitle5 = setting::where('meta_key', 'categoryLinkTitle5')->first();
         $categoryLink5 = setting::where('meta_key', 'categoryLink5')->first();
         
-        $categoryImg6 = setting::where('meta_key', 'categoryImg6')->first();
-        $svgCategory6 = setting::where('meta_key', 'svgCategory6')->first();
-        $categroyTitle6 = setting::where('meta_key', 'categroyTitle6')->first();
-        $subTitleCategory6 = setting::where('meta_key', 'subTitleCategory6')->first();
-        $categoryLink6 = setting::where('meta_key', 'categoryLink6')->first();
-
         $twoCardsSectionTitle = setting::where('meta_key', 'twoCardsSectionTitle')->first();
         $twoCardsSectionLinkUrl = setting::where('meta_key', 'twoCardsSectionLinkUrl')->first();
         $twoCardsSectionLinkText = setting::where('meta_key', 'twoCardsSectionLinkText')->first();
@@ -181,41 +170,30 @@ class homeSetting{
         $setting['leftBannerButtonLink']=$leftBannerButtonLink ? $leftBannerButtonLink->meta_value : null;
         
         $setting['categoryImg1']=$categoryImg1 ? $categoryImg1->meta_value : null;
-        $setting['svgCategory1']=$svgCategory1 ? $svgCategory1->meta_value : null;
-        $setting['categroyTitle1']=$categroyTitle1 ? $categroyTitle1->meta_value : null;
-        $setting['subTitleCategory1']=$subTitleCategory1 ? $subTitleCategory1->meta_value : null;
-        $setting['categoryLink1']=$categoryLink1 ? $categoryLink1->meta_value1 : null;
+        $setting['categoryTitle1']=$categoryTitle1 ? $categoryTitle1->meta_value : null;
+        $setting['categoryLinkTitle1']=$categoryLinkTitle1 ? $categoryLinkTitle1->meta_value : null;
+        $setting['categoryLink1']=$categoryLink1 ? $categoryLink1->meta_value : null;
         
         $setting['categoryImg2']=$categoryImg2 ? $categoryImg2->meta_value : null;
-        $setting['svgCategory2']=$svgCategory2 ? $svgCategory2->meta_value : null;
-        $setting['categroyTitle2']=$categroyTitle2 ? $categroyTitle2->meta_value : null;
-        $setting['subTitleCategory2']=$subTitleCategory2 ? $subTitleCategory2->meta_value : null;
+        $setting['categoryTitle2']=$categoryTitle2 ? $categoryTitle2->meta_value : null;
+        $setting['categoryLinkTitle2']=$categoryLinkTitle2 ? $categoryLinkTitle2->meta_value : null;
         $setting['categoryLink2']=$categoryLink2 ? $categoryLink2->meta_value : null;
         
         $setting['categoryImg3']=$categoryImg3 ? $categoryImg3->meta_value : null;
-        $setting['svgCategory3']=$svgCategory3 ? $svgCategory3->meta_value : null;
-        $setting['categroyTitle3']=$categroyTitle3 ? $categroyTitle3->meta_value : null;
-        $setting['subTitleCategory3']=$subTitleCategory3 ? $subTitleCategory3->meta_value : null;
+        $setting['categoryTitle3']=$categoryTitle3 ? $categoryTitle3->meta_value : null;
+        $setting['categoryLinkTitle3']=$categoryLinkTitle3 ? $categoryLinkTitle3->meta_value : null;
         $setting['categoryLink3']=$categoryLink3 ? $categoryLink3->meta_value : null;
         
         $setting['categoryImg4']=$categoryImg4 ? $categoryImg4->meta_value : null;
-        $setting['svgcategory4']=$svgcategory4 ? $svgcategory4->meta_value : null;
-        $setting['categroyTitle4']=$categroyTitle4 ? $categroyTitle4->meta_value : null;
-        $setting['subTitleCategory4']=$subTitleCategory4 ? $subTitleCategory4->meta_value : null;
+        $setting['categoryTitle4']=$categoryTitle4 ? $categoryTitle4->meta_value : null;
+        $setting['categoryLinkTitle4']=$categoryLinkTitle4 ? $categoryLinkTitle4->meta_value : null;
         $setting['categoryLink4']=$categoryLink4 ? $categoryLink4->meta_value : null;
         
         $setting['categoryImg5']=$categoryImg5 ? $categoryImg5->meta_value : null;
-        $setting['svgCategory5']=$svgCategory5 ? $svgCategory5->meta_value : null;
-        $setting['categroyTitle5']=$categroyTitle5 ? $categroyTitle5->meta_value : null;
-        $setting['subTitleCategory5']=$subTitleCategory5 ? $subTitleCategory5->meta_value : null;
+        $setting['categoryTitle5']=$categoryTitle5 ? $categoryTitle5->meta_value : null;
+        $setting['categoryLinkTitle5']=$categoryLinkTitle5 ? $categoryLinkTitle5->meta_value : null;
         $setting['categoryLink5']=$categoryLink5 ? $categoryLink5->meta_value : null;
         
-        $setting['categoryImg6']=$categoryImg6 ? $categoryImg6->meta_value : null;
-        $setting['svgCategory6']=$svgCategory6 ? $svgCategory6->meta_value : null;
-        $setting['categroyTitle6']=$categroyTitle6 ? $categroyTitle6->meta_value : null;
-        $setting['subTitleCategory6']=$subTitleCategory6 ? $subTitleCategory6->meta_value : null;
-        $setting['categoryLink6']=$categoryLink6 ? $categoryLink6->meta_value : null;
-
         $setting['twoCardsSectionTitle'] =  $twoCardsSectionTitle ? $twoCardsSectionTitle->meta_value : null;
         $setting['twoCardsSectionLinkUrl'] =  $twoCardsSectionLinkUrl ? $twoCardsSectionLinkUrl->meta_value : null;
         $setting['twoCardsSectionLinkText'] =  $twoCardsSectionLinkText ? $twoCardsSectionLinkText->meta_value : null;

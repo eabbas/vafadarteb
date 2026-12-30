@@ -264,80 +264,53 @@
     </div>
 
     {{-- CATEGORY GRID --}}
-    <section class="r-apps w-11/12 mx-auto xl:h-105 lg:h-85 sm:h-100 h-200 grid gap-3 sm:grid-cols-6 grid-cols-1 lg:grid-rows-2 sm:grid-rows-3 grid-rows-5">
-        <div class="w-full h-full min-h-0 lg:col-span-2 sm:col-span-3 rounded-xl bg-[#D2ECFF] flex justify-between items-center p-2 relative">
-            @if(file_exists(public_path('assets/img/baner/category_trent2.webp')))
-                <img src="{{ asset('assets/img/baner/category_trent2.webp') }}" alt="" class="w-full h-full absolute top-0 right-0 z-1 opacity-50">
-            @endif
-            <div class="w-full h-full min-h-0 flex justify-between items-center relative z-2">
-                <div class="w-1/2 h-full min-h-0 flex justify-center items-center">
-                    <img src="{{ asset('img/2.png') }}" alt="سوپرمارکت ها" loading="lazy" class="w-full h-full min-h-0 object-cover rounded-lg">
+        <section class="r-apps w-11/12 mx-auto xl:h-105 lg:h-85 sm:h-100 h-200 grid gap-3 sm:grid-cols-6 grid-cols-1 lg:grid-rows-2 sm:grid-rows-3 grid-rows-5">
+            @for($i=1; $i<=5; $i++)
+                <div class="w-full h-full min-h-0 lg:col-span-2 sm:col-span-3 rounded-xl bg-[#D2ECFF] flex justify-between items-center p-2 relative">
+                    <div class="w-full h-full min-h-0 flex justify-between items-center relative z-2">
+
+                        <div class="w-1/2 h-full min-h-0 flex justify-center items-center">
+                            <img
+                                src="{{ asset('storage/'.$setting['categoryImg'.$i]) }}"
+                                @if($setting['categoryTitle'.$i])
+                                    alt="{{ $setting['categoryTitle'.$i] }}"
+                                @else
+                                    alt="دسته بندی"
+                                @endif
+                                loading="lazy"
+                                class="w-full h-full min-h-0 object-cover rounded-lg"
+                            >
+                        </div>
+
+                        <div class="w-1/2 h-full flex flex-col gap-2 justify-center items-center text-center">
+                            <h3 class="xl:text-2xl text-xl font-bold text-(--title)">
+                                @if($setting['categoryTitle'.$i])
+                                    {{ $setting['categoryTitle'.$i] }}
+                                @else
+                                    دسته بندی
+                                @endif
+                            </h3>
+
+                            <a
+                                @if($setting['categoryLink'.$i])
+                                    href="{{ url($setting['categoryLink'.$i]) }}"
+                                @else
+                                    href="{{ route('product.index') }}"
+                                @endif
+                                class="xl:text-sm text-xs text-(--discription)"
+                            >
+                                @if($setting['categoryLinkTitle'.$i])
+                                    {{ $setting['categoryLinkTitle'.$i] }}
+                                @else
+                                    مشاهده محصول
+                                @endif
+                            </a>
+                        </div>
+
+                    </div>
                 </div>
-                <div class="w-1/2 h-full flex flex-col gap-2 justify-center items-center text-center">
-                    <h3 class="xl:text-2xl text-xl font-bold text-(--title)">سوپرمارکت ها</h3>
-                    <a href="{{ route('category.relatedProducts', 2) }}" class="xl:text-sm text-xs text-(--discription)">مشاهده بیشتر</a>
-                </div>
-            </div>
-        </div>
-<div class="w-full h-full min-h-0 lg:col-span-2 sm:col-span-3 rounded-xl bg-[#D2ECFF] flex justify-between items-center p-2 relative">
-            @if(file_exists(public_path('assets/img/baner/category_trent2.webp')))
-                <img src="{{ asset('assets/img/baner/category_trent2.webp') }}" alt="" class="w-full h-full absolute top-0 right-0 z-1 opacity-50">
-            @endif
-            <div class="w-full h-full min-h-0 flex justify-between items-center relative z-2">
-                <div class="w-1/2 h-full min-h-0 flex justify-center items-center">
-                    <img src="{{ asset('img/6.jpg') }}" alt="کارخانه های تولیدی" loading="lazy" class="w-full h-full min-h-0 object-cover rounded-lg">
-                </div>
-                <div class="w-1/2 h-full flex flex-col gap-2 justify-center items-center text-center">
-                    <h3 class="xl:text-2xl text-xl font-bold text-(--title)">کارخانه های تولیدی</h3>
-                    <a href="{{ route('category.relatedProducts', 3) }}" class="xl:text-sm text-xs text-(--discription)">مشاهده بیشتر</a>
-                </div>
-            </div>
-        </div>
-<div class="w-full h-full min-h-0 lg:col-span-2 sm:col-span-6 sm:row-span-1 flex justify-center items-center">
-<div class="w-full h-full min-h-0 sm:w-4/6 lg:w-full rounded-xl bg-[#D2ECFF] flex justify-between items-center p-2 relative">
-            @if(file_exists(public_path('assets/img/baner/category_trent2.webp')))
-                <img src="{{ asset('assets/img/baner/category_trent2.webp') }}" alt="" class="w-full h-full absolute top-0 right-0 z-1 opacity-50">
-            @endif
-            <div class="w-full h-full min-h-0 flex justify-between items-center relative z-2">
-                <div class="w-1/2 h-full min-h-0 flex justify-center items-center">
-                    <img src="{{ asset('img/5.png') }}" alt="صنایع غذایی و رستوران ها" loading="lazy" class="w-full h-full min-h-0 object-cover rounded-lg">
-                </div>
-                <div class="w-1/2 h-full flex flex-col gap-2 justify-center items-center text-center">
-                    <h3 class="xl:text-2xl text-xl font-bold text-(--title)">صنایع غذایی و رستوران ها</h3>
-                    <a href="{{ route('category.relatedProducts', 4) }}" class="xl:text-sm text-xs text-(--discription)">مشاهده بیشتر</a>
-                </div>
-            </div>
-        </div>
-</div>
-<div class="w-full h-full min-h-0 sm:col-span-3 sm:row-span-1 rounded-xl bg-[#FFE1E2] flex justify-between items-center p-2 relative">
-            @if(file_exists(public_path('assets/img/baner/category_trend.webp')))
-                <img src="{{ asset('assets/img/baner/category_trend.webp') }}" alt="" class="w-full h-full absolute top-0 right-0 z-1 opacity-10">
-            @endif
-            <div class="w-full h-full min-h-0 flex justify-between items-center relative z-2">
-                <div class="w-1/2 h-full min-h-0 flex justify-center items-center">
-                    <img src="{{ asset('img/1.png') }}" alt="انبارها و مراکز توزیع" loading="lazy" class="w-full h-full min-h-0 object-cover rounded-lg">
-                </div>
-                <div class="w-1/2 h-full flex flex-col gap-2 justify-center items-center text-center">
-                    <h3 class="xl:text-2xl text-xl font-bold text-(--title)">انبارها و مراکز توزیع</h3>
-                    <a href="{{ route('category.relatedProducts', 5) }}" class="xl:text-sm text-xs text-(--discription)">مشاهده بیشتر</a>
-                </div>
-            </div>
-        </div>
-<div class="w-full h-full min-h-0 sm:col-span-3 sm:row-span-1 rounded-xl bg-[#FFE1E2] flex justify-between items-center p-2 relative">
-            @if(file_exists(public_path('assets/img/baner/category_trend.webp')))
-                <img src="{{ asset('assets/img/baner/category_trend.webp') }}" alt="" class="w-full h-full absolute top-0 right-0 z-1 opacity-10">
-            @endif
-            <div class="w-full h-full min-h-0 flex justify-between items-center relative z-2">
-                <div class="w-1/2 h-full min-h-0 flex justify-center items-center">
-                    <img src="{{ asset('img/3.png') }}" alt="کشاورزی و دامداری" loading="lazy" class="w-full h-full min-h-0 object-cover rounded-lg">
-                </div>
-                <div class="w-1/2 h-full flex flex-col gap-2 justify-center items-center text-center">
-                    <h3 class="xl:text-2xl text-xl font-bold text-(--title)">کشاورزی و دامداری</h3>
-                    <a href="{{ route('category.relatedProducts', 6) }}" class="xl:text-sm text-xs text-(--discription)">مشاهده بیشتر</a>
-                </div>
-            </div>
-        </div>
-    </section>
+            @endfor
+        </section>
 
     {{-- TRENDS --}}
     <section class="w-11/12 mx-auto flex flex-col gap-5 items-center">

@@ -184,18 +184,40 @@ class SettingController extends Controller
         return view('admin.setting.categorys' , ['setting' => $setting]);
     }
 
-    public function sroresettingCategory(Request $request){
-        // dd($request->all());
-        $settings = $request->setting;
+    public function sroresettingCategory(Request $request)
+    {
+        $settings = $request->setting ?? [];
+
         foreach ($settings as $key => $value) {
-            if ($key == 'svg1' || $key == 'svg2' || $key == 'svg3' || $key == 'svg4' || $key == 'svg5' || $key == 'svg6' || $key == 'categoryImg1' || $key == 'categoryImg2' || $key == 'categoryImg3' || $key == 'categoryImg4' || $key == 'categoryImg5' || $key == 'categoryImg6') {
+
+            if (
+                in_array($key, [
+                    'categoryImg1',
+                    'categoryImg2',
+                    'categoryImg3',
+                    'categoryImg4',
+                    'categoryImg5'
+                ]) && $value instanceof \Illuminate\Http\UploadedFile
+            ) {
                 $name = $value->getClientOriginalName();
                 $fullName = time() . '_' . $name;
+
                 $path = $value->storeAs('settings', $fullName, 'public');
+
                 $value = $path;
             }
-            $value && setting::upsert(['meta_key' => $key, 'meta_value' => $value], ['meta_key'], ['meta_value']);
+
+            setting::upsert(
+                [
+                    'meta_key' => $key,
+                    'meta_value' => $value ?? ''
+                ],
+                ['meta_key'],
+                ['meta_value']
+            );
         }
+
+        return redirect()->back()->with('success', 'اطلاعات با موفقیت ثبت شدند');
     }
     public function storeHeaderSetting(Request $request)
     {
