@@ -689,7 +689,11 @@
     @if(count($packs) > 0 || count($categories) > 0)
     <section id="category" class="w-11/12 mx-auto flex justify-between gap-5 mt-20">
         <div class="xl:w-6/24 max-xl:hidden max-h-135 overflow-hidden rounded-xl">
-            <img src="{{ asset('img/5.png') }}" alt="ترازوی درختی" loading="lazy" class="w-full h-full object-cover">
+        @if($setting['packsBanner'])
+            <img src="{{ asset('storage/'.$setting['packsBanner']) }}" alt="پک های محصول" loading="lazy" class="w-full h-full object-cover">
+        @else
+            <img src="{{ asset('storage/default.jpg') }}" alt="پک های محصول" loading="lazy" class="w-full h-full object-cover">
+        @endif
         </div>
         <div class="xl:w-18/24 w-full min-w-0 flex flex-col gap-3">
             <div class="w-full flex justify-between items-center">
@@ -726,209 +730,238 @@
     @endif
 
     {{-- BANNER --}}
-    <section class="w-11/12 mx-auto">
-        <div class="relative w-full lg:h-85 sm:h-75 min-h-72 overflow-hidden rounded-2xl">
-            <img src="{{ asset('img/file_00000000151c82439a17a7e2cf35e05d.png') }}" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
-            <div class="absolute inset-0 bg-white/70 flex flex-col justify-center items-center gap-4 text-center px-4">
-                <h6 class="lg:text-xl text-sm text-[#023350]">محصولات پرطرفدار</h6>
-                <h2 class="text-[#023350] lg:text-5xl sm:text-4xl text-2xl font-bold">ترازوهای فروشگاهی و صنعتی</h2>
-                <p class="lg:text-lg text-sm px-4 py-1 border-y">از ترازوهای فروشگاهی تا مدل های صنعتی، همه آنچه کسب و کار شما لازم دارد</p>
-                <a href="{{ route('product.index') }}" class="px-4 py-2 bg-[#03a297] text-white rounded-4xl max-lg:text-sm">مشاهده محصولات</a>
+    @if ($setting['secondBanner'] )
+
+        <section class="w-11/12 mx-auto">
+            <div class="relative w-full lg:h-85 sm:h-75 min-h-72 overflow-hidden rounded-2xl">
+
+                <img src="{{ asset('storage/' . $setting['secondBanner']) }}"
+                    alt=""
+                    loading="lazy"
+                    class="absolute inset-0 w-full h-full object-cover">
+
+                <div class="absolute inset-0 bg-white/70 flex flex-col justify-center items-center gap-4 text-center px-4">
+
+                    @if ($setting['secondBannerTitle1'] )
+                        <h6 class="lg:text-xl text-sm text-[#023350]">
+                            {{ $setting['secondBannerTitle1'] }}
+                        </h6>
+                    @endif
+
+                    @if ($setting['secondBannerTitle2'] )
+                        <h2 class="text-[#023350] lg:text-5xl sm:text-4xl text-2xl font-bold">
+                            {{ $setting['secondBannerTitle2'] }}
+                        </h2>
+                    @endif
+
+                    @if ($setting['secondBannerSubtitle'] )
+                        <p class="lg:text-lg text-sm px-4 py-1 border-y">
+                            {{ $setting['secondBannerSubtitle'] }}
+                        </p>
+                    @endif
+
+                    @if ($setting['secondBannerButton'] )
+                        <a href="{{ $secondBannerButtonLink ?? '#' }}"
+                            class="px-4 py-2 bg-[#03a297] text-white rounded-4xl max-lg:text-sm">
+                            {{ $setting['secondBannerButton'] }}
+                        </a>
+                    @endif
+
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+    @endif
 
 
     {{-- BRANDS --}}
-    <section class="r-brands w-11/12 mx-auto flex flex-col gap-5 items-center">
-        <div class="w-full flex justify-between items-center">
-            <span class="text-[17px] md:text-[25px] font-bold text-[#023350]">برند ها</span>
-            <a href="{{ route('brand.index') }}" class="flex gap-2 items-center text-[#54ab9a] hover:text-[#fd6a6a] transition_normal">
-                <span>همه برند ها</span>
-                <svg class="w-4 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M7.4 273.4C2.7 268.8 0 262.6 0 256s2.7-12.8 7.4-17.4l176-168c9.6-9.2 24.8-8.8 33.9 .8s8.8 24.8-.8 33.9L83.9 232 424 232c13.3 0 24 10.7 24 24s-10.7 24-24 24L83.9 280 216.6 406.6c9.6 9.2 9.9 24.3 .8 33.9s-24.3 9.9-33.9 .8l-176-168z"/></svg>
-            </a>
-        </div>
-        <div class="w-full py-2 flex lg:gap-2 gap-2.5 items-center overflow-x-auto">
-            @foreach($brands as $brand)
-                <div class="shrink-0 lg:w-[12%] sm:w-[15%] w-[22%] lg:h-15 sm:h-13 h-10 flex justify-center items-center group bg-zinc-300 rounded-md">
-                    <img src="{{ asset('/storage/' . $brand->logo_path) }}" alt="{{ $brand->name ?? 'برند' }}" class="w-full h-full object-contain p-1 lg:opacity-40 lg:group-hover:opacity-100 transition_normal">
-                </div>
-            @endforeach
-        </div>
-    </section>
-
-    {{-- PRODUCT LABEL (طرح جدید) --}}
-    @php
-        $labelColumns = $newProducts->take(9)->values();
-    @endphp
-    <section class="w-11/12 mx-auto flex flex-col gap-5 justify-start items-center">
-        <div class="w-full mx-auto">
-            <img src="{{ asset('img/file_00000000e7948243afb2f2c8987fa0cb.png') }}" alt="" loading="lazy" class="w-full h-60 lg:h-80 object-cover rounded-2xl">
-            <div class="relative -top-20 w-full flex justify-center">
-                <div class="w-98/100 grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 items-center gap-2">
-                    @for ($column = 0; $column < 3; $column++)
-                        <div class="w-full min-w-0 flex flex-col items-center gap-5 bg-[#fff] rounded-2xl py-5 shadow-[0_20px_25px_-5px] shadow-zinc-300">
-                            <div class="w-11/12 mx-auto">
-                                <div class="w-full">
-                                    <span class="text-[30px] items-end">محصولات منتخب</span>
-                                </div>
-                                <div class="w-full min-h-[1px] max-h-[1px] bg-white rounded-full"></div>
-                            </div>
-                            <div class="w-11/12 flex flex-col gap-5 items-center">
-                                @for ($row = 0; $row < 3; $row++)
-                                    @php $product = $labelColumns->get($column * 3 + $row); @endphp
-
-                                    @if ($product)
-    @php
-        $defaultValueIds = $product->default_value_ids ?? [];
-
-        $defaultFeatureValueId = !empty($defaultValueIds) ? end($defaultValueIds) : null;
-
-        // قیمت‌ها و موجودی (برای محصول ساده: خود محصول)
-        $displayPrimaryPrice = $product->primary_price;
-        $displaySpecialPrice = $product->secondary_price;
-        $displayThirdPrice = $product->third_price;
-        $displayCount = $product->count;
-
-        // محصول متغیر: قیمت و موجودی از خود ترکیب پیش‌فرض خوانده می‌شود
-        $featureTree = json_decode(json_encode($product->product_features ?? []), true) ?: [];
-        $defaultLeaf = null;
-        $defaultSelectedFeatures = [];
-
-        // مسیر کامل ویژگی‌های ترکیب پیش‌فرض را دقیقاً با ساختار سینگل می‌سازیم.
-        // cart.js این آرایه را از data-selected-features می‌خواند.
-        if (!empty($featureTree) && $defaultFeatureValueId) {
-            $findLeafWithPath = function ($features, $selectedPath = []) use (&$findLeafWithPath, $defaultFeatureValueId) {
-                foreach ($features as $feature) {
-                    foreach (($feature['values'] ?? []) as $value) {
-                        $currentPath = $selectedPath;
-                        $currentPath[] = [
-                            'feature' => $feature['name'] ?? $feature['title'] ?? '',
-                            'value' => $value['name'] ?? $value['title'] ?? '',
-                            'id' => $value['id'] ?? null,
-                        ];
-
-                        $children = $value['children'] ?? [];
-
-                        if (empty($children)) {
-                            if ((string) ($value['id'] ?? '') === (string) $defaultFeatureValueId) {
-                                return [
-                                    'leaf' => $value,
-                                    'path' => $currentPath,
-                                ];
-                            }
-                        } else {
-                            $found = $findLeafWithPath($children, $currentPath);
-                            if ($found) return $found;
-                        }
-                    }
-                }
-
-                return null;
-            };
-
-            $defaultResult = $findLeafWithPath($featureTree);
-            if ($defaultResult) {
-                $defaultLeaf = $defaultResult['leaf'];
-                $defaultSelectedFeatures = $defaultResult['path'];
-            }
-        }
-
-        if ($defaultLeaf) {
-            $displayPrimaryPrice = $defaultLeaf['original_price'] ?? null;
-            $displaySpecialPrice = $defaultLeaf['special_price'] ?? null;
-            $displayThirdPrice = $defaultLeaf['third_price'] ?? null;
-            $displayCount = $defaultLeaf['count'] ?? 0;
-        }
-
-        // محصول متغیر بدون ترکیب پیش‌فرض: قیمتش مشخص نیست و مستقیم قابل خرید نیست
-        $needsSelection = !empty($featureTree) && !$defaultLeaf;
-
-        // قیمت نهایی قابل پرداخت
-        $hasThirdPrice = $displayThirdPrice !== null && $displayThirdPrice !== '';
-        $isFreeByThirdPrice = $hasThirdPrice && (float) $displayThirdPrice === 0.0;
-        $displayFinalPrice = $hasThirdPrice
-            ? (float) $displayThirdPrice
-            : (((float) $displaySpecialPrice > 0) ? $displaySpecialPrice : $displayPrimaryPrice);
-        $needsPriceInquiry = !$hasThirdPrice && (float) $displayFinalPrice <= 0;
-        // قیمت اصلی هر وقت قیمت ویژه (حتی رایگان) کمتر از آن باشد خط می‌خورد
-        $hasDiscountedPrice = !$needsPriceInquiry && (float) $displayPrimaryPrice > 0 && (float) $displayFinalPrice < (float) $displayPrimaryPrice;
-
-        // ویژه بودن محصول
-        $isFeatured = !empty($product->featured) && (int) $product->featured === 1;
-
-        // اولویت: قیمت ویژه > محصول ویژه
-        $hasSpecialPrice = $hasThirdPrice && $hasDiscountedPrice;
-        $ribbonText = $hasSpecialPrice
-            ? 'قیمت ویژه'
-            : ($isFeatured ? 'محصول ویژه' : null);
-
-        // رنگ نوار بر اساس نوع
-        $ribbonGradient = $hasSpecialPrice
-            ? 'from-[#991B1B] via-[#7F1D1D] to-[#991B1B]'   // قرمز یاقوتی
-            : 'from-[#6D28D9] via-[#5B21B6] to-[#6D28D9]';  // بنفش
-        $ribbonRing = $hasSpecialPrice
-            ? 'ring-[#FDE68A]/50'
-            : 'ring-[#E9D5FF]/50';
-    @endphp
-
-                                        <a href="{{ route('product.show', $product->id) }}" class="w-full mx-auto flex gap-1 justify-between bg-[#7FFEFF] rounded-lg xl:h-35 lg:h-32 sm:h-27 h-23">
-                                            <div class="w-5/12 h-full flex justify-center items-center p-2">
-                                                <img src="{{ asset('storage/' . ($product->image ?? 'default.png')) }}" alt="{{ $product->title }}" loading="lazy" class="min-w-8/12 min-h-8/12 max-w-full max-h-full object-contain">
-                                            </div>
-                                            <div class="w-7/10 min-w-0 flex items-center justify-start relative">
-                                                <div class="w-full rounded-b-xl flex flex-col gap-1 justify-center p-3">
-                                                    <div class="flex flex-col">
-                                                        <h4 class="xl:text-xl lg:text-lg max-sm:text-sm font-bold max-w-full truncate">{{ $product->title }}</h4>
-                                                        <p class="lg:text-sm sm:text-xs text-[10px] text-gray-500 max-w-full truncate">{{ $product->summary }}</p>
-                                                    </div>
-                                                    <div class="flex flex-col gap-0.5">
-                                                        @if ($hasDiscountedPrice)
-                                                            <div class="flex gap-2 justify-start items-center">
-                                                                <del class="flex gap-1 items-center text-gray-500 lg:text-sm sm:text-xs text-[10px]">
-                                                                    <span>{{ number_format($displayPrimaryPrice) }}</span>
-                                                                    <span>تومان</span>
-                                                                </del>
-                                                                <span class="px-2 py-1 font-bold lg:text-[10px] sm:text-[8px] text-[6px] text-white rounded-xl bg-(--buttom)">{{ number_format((($displayPrimaryPrice - $displayFinalPrice) / $displayPrimaryPrice) * 100) }}%</span>
-                                                            </div>
-                                                        @endif
-                                                        <div class="flex gap-1 justify-start items-center font-bold max-lg:text-sm max-sm:text-xs">
-                                                            @if ($needsSelection)
-                                                                <span>انتخاب ویژگی</span>
-                                                            @elseif ($isFreeByThirdPrice)
-                                                                <span>رایگان</span>
-                                                            @elseif ($needsPriceInquiry)
-                                                                <span>استعلام قیمت</span>
-                                                            @else
-                                                                <span>{{ number_format($displayFinalPrice) }}</span>
-                                                                <span>تومان</span>
-                                                            @endif
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </a>
-                                    @else
-                                        {{-- جای خالی: کارت استاتیک --}}
-                                        <div class="w-full mx-auto flex gap-1 justify-between bg-[#7FFEFF] rounded-lg xl:h-35 lg:h-32 sm:h-27 h-23">
-                                            <div class="w-5/12 h-full flex justify-center items-center p-2">
-                                                <img src="{{ asset('img/scale.png') }}" alt="" loading="lazy" class="min-w-8/12 min-h-8/12 max-w-full max-h-full object-contain">
-                                            </div>
-                                            <div class="w-7/10 flex flex-col gap-1 justify-center p-3">
-                                                <h4 class="xl:text-xl lg:text-lg max-sm:text-sm font-bold">ترازوی درختی</h4>
-                                                <p class="lg:text-sm sm:text-xs text-[10px] text-gray-500">توضیحات محصول</p>
-                                            </div>
-                                        </div>
-                                    @endif
-                                @endfor
-                            </div>
-                        </div>
-                    @endfor
-                </div>
+    @if(count($brands)>0)
+        <section class="r-brands w-11/12 mx-auto flex flex-col gap-5 items-center">
+            <div class="w-full flex justify-between items-center">
+                <span class="text-[17px] md:text-[25px] font-bold text-[#023350]">برند ها</span>
+                <a href="{{ route('brand.index') }}" class="flex gap-2 items-center text-[#54ab9a] hover:text-[#fd6a6a] transition_normal">
+                    <span>همه برند ها</span>
+                    <svg class="w-4 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M7.4 273.4C2.7 268.8 0 262.6 0 256s2.7-12.8 7.4-17.4l176-168c9.6-9.2 24.8-8.8 33.9 .8s8.8 24.8-.8 33.9L83.9 232 424 232c13.3 0 24 10.7 24 24s-10.7 24-24 24L83.9 280 216.6 406.6c9.6 9.2 9.9 24.3 .8 33.9s-24.3 9.9-33.9 .8l-176-168z"/></svg>
+                </a>
             </div>
-        </div>
-    </section>
+            <div class="w-full py-2 flex lg:gap-2 gap-2.5 items-center overflow-x-auto">
+                @foreach($brands as $brand)
+                    <div class="shrink-0 lg:w-[12%] sm:w-[15%] w-[22%] lg:h-15 sm:h-13 h-10 flex justify-center items-center group bg-zinc-300 rounded-md">
+                        <img src="{{ asset('/storage/' . $brand->logo_path) }}" alt="{{ $brand->name ?? 'برند' }}" class="w-full h-full object-contain p-1 lg:opacity-40 lg:group-hover:opacity-100 transition_normal">
+                    </div>
+                @endforeach
+            </div>
+        </section>
+    @endif
 
+    {{-- ویترین محصولات --}}
+@php
+    $states = [
+        'new' => 'جدیدترین محصولات',
+        'cheap' => 'ارزان‌ترین محصولات',
+        'expensive' => 'گران‌ترین محصولات',
+        'discounted' => 'محصولات تخفیف‌دار',
+        'special' => 'محصولات ویژه',
+    ];
+@endphp
+
+<section class="w-11/12 mx-auto flex flex-col gap-5 justify-start items-center">
+    <div class="w-full mx-auto">
+
+        <img
+            src="{{ !empty($setting['showCaseBanner']) ? asset('storage/' . $setting['showCaseBanner']) : asset('img/file_00000000e7948243afb2f2c8987fa0cb.png') }}"
+            alt=""
+            loading="lazy"
+            class="w-full h-60 lg:h-80 object-cover rounded-2xl"
+        >
+
+        <div class="relative -top-20 w-full flex justify-center">
+
+            <div class="w-98/100 grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 items-start gap-3">
+
+                @for ($column = 1; $column <= 3; $column++)
+
+                    @php
+                        $state = $setting['showCaseProductState' . $column] ?? null;
+                        $title = $states[$state] ?? 'محصولات منتخب';
+
+                        $products = collect($setting['showCaseProducts'][$column] ?? []);
+                    @endphp
+
+                    @if ($products->count() > 0)
+
+                        <div class="w-full min-w-0 flex flex-col items-center gap-5 bg-white rounded-2xl py-5 shadow-[0_20px_25px_-5px] shadow-zinc-300">
+
+                            {{-- عنوان و تعداد محصولات --}}
+                            <div class="w-11/12 mx-auto flex justify-between items-center gap-2">
+
+                                <span class="text-xl sm:text-2xl font-bold">
+                                    {{ $title }}
+                                </span>
+
+                                <span class="text-xs text-gray-500 whitespace-nowrap">
+                                    {{ $products->count() }} محصول
+                                </span>
+
+                            </div>
+
+                            {{-- لیست محصولات --}}
+                            <div class="w-11/12 flex flex-col gap-3 items-center max-h-[850px] overflow-y-auto pr-1">
+
+                                @foreach ($products as $product)
+
+                                    @php
+                                        $primaryPrice = $product->primary_price;
+                                        $secondaryPrice = $product->secondary_price;
+                                        $thirdPrice = $product->third_price;
+
+                                        $finalPrice = $primaryPrice;
+
+                                        if ($secondaryPrice > 0) {
+                                            $finalPrice = $secondaryPrice;
+                                        }
+
+                                        if ($thirdPrice !== null && $thirdPrice !== '') {
+                                            $finalPrice = $thirdPrice;
+                                        }
+
+                                        $hasDiscount = $primaryPrice > 0 && $finalPrice < $primaryPrice;
+
+                                        $isFree = $thirdPrice !== null
+                                            && $thirdPrice !== ''
+                                            && (float) $thirdPrice == 0;
+
+                                        $needsPriceInquiry = !$isFree && (float) $finalPrice <= 0;
+                                    @endphp
+
+                                    <a
+                                        href="{{ route('product.show', $product->id) }}"
+                                        class="w-full flex gap-1 justify-between bg-[#7FFEFF] rounded-lg xl:h-35 lg:h-32 sm:h-27 h-23 shrink-0"
+                                    >
+
+                                        <div class="w-5/12 h-full flex justify-center items-center p-2">
+
+                                            <img
+                                                src="{{ asset('storage/' . ($product->image ?? 'default.png')) }}"
+                                                alt="{{ $product->title }}"
+                                                loading="lazy"
+                                                class="min-w-8/12 min-h-8/12 max-w-full max-h-full object-contain"
+                                            >
+
+                                        </div>
+
+                                        <div class="w-7/10 min-w-0 flex items-center justify-start">
+
+                                            <div class="w-full flex flex-col gap-1 justify-center p-3">
+
+                                                <div class="flex flex-col">
+
+                                                    <h4 class="xl:text-xl lg:text-lg max-sm:text-sm font-bold max-w-full truncate">
+                                                        {{ $product->title }}
+                                                    </h4>
+
+                                                    <p class="lg:text-sm sm:text-xs text-[10px] text-gray-500 max-w-full truncate">
+                                                        {{ $product->summary }}
+                                                    </p>
+
+                                                </div>
+
+                                                <div class="flex flex-col gap-0.5">
+
+                                                    @if ($hasDiscount)
+
+                                                        <div class="flex gap-2 justify-start items-center">
+
+                                                            <del class="text-gray-500 lg:text-sm sm:text-xs text-[10px]">
+                                                                {{ number_format($primaryPrice) }} تومان
+                                                            </del>
+
+                                                            <span class="px-2 py-1 font-bold text-white rounded-xl bg-(--buttom) text-[10px]">
+                                                                {{ number_format((($primaryPrice - $finalPrice) / $primaryPrice) * 100) }}%
+                                                            </span>
+
+                                                        </div>
+
+                                                    @endif
+
+                                                    <div class="flex gap-1 items-center font-bold max-lg:text-sm max-sm:text-xs">
+
+                                                        @if ($isFree)
+                                                            <span>رایگان</span>
+
+                                                        @elseif ($needsPriceInquiry)
+                                                            <span>استعلام قیمت</span>
+
+                                                        @else
+                                                            <span>{{ number_format($finalPrice) }}</span>
+                                                            <span>تومان</span>
+                                                        @endif
+
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </a>
+
+                                @endforeach
+
+                            </div>
+
+                        </div>
+
+                    @endif
+
+                @endfor
+
+            </div>
+
+        </div>
+    </div>
+</section>
     {{-- CUSTOMER REVIEWS --}}
     @if(count($staticUsers) > 0)
     <section id="reviews" class="w-full bg-[#023350] xl:p-10 lg:p-8 p-6 flex flex-col gap-10 items-center">
@@ -954,89 +987,6 @@
     @endif
     </main>
 
-    {{-- FOOTER --}}
-    <div class="fp">
-<footer class="w-full bg-[#172230] mt-7 flex justify-center items-start relative">
-    @if(file_exists(public_path('assets/img/baner/gallery/06.webp')))
-        <img src="{{ asset('assets/img/baner/gallery/06.webp') }}" alt="" class="absolute inset-0 w-full h-full object-cover">
-    @endif
-    <div class="w-full h-full absolute top-0 right-0 bg-[#172230]/90"></div>
-    <div class="w-11/12 h-full z-1 flex max-md:flex-col max-md:gap-8 justify-between items-start py-7">
-        <div class="md:w-3/12 w-full flex">
-            <div class="w-full h-full flex flex-col lg:gap-6 gap-4 justify-start max-lg:items-center items-start">
-                <div class="lw-full flex flex-col lg:gap-6 gap-4 justify-start items-center ">
-                    <div class="w-7/12 max-h-20 flex justify-center items-center">
-                        @if(file_exists(public_path('assets/img/header/logo.png')))
-                            <img src="{{ asset('assets/img/header/logo.png') }}" alt="ترازوی درختی" class="min-w-8/12 min-h-8/12 max-w-10/12 max-h-10/12">
-                        @else
-                            <span class="text-2xl font-bold text-white">ترازوی درختی</span>
-                        @endif
-                    </div>
-                    <p class="w-full xl:text-sm lg:text-xs text-[11px] font-bold text-[#f4f1ff] max-lg:text-center ">تامین و فروش انواع ترازوهای فروشگاهی، پزشکی و آزمایشگاهی با بهترین کیفیت و قیمت مناسب</p>
-                    <div class="w-full flex items-center justify-center xl:gap-8 gap-6">
-                        <a href="#" class="p-1.5 bg-white rounded-full">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="xl:size-5 size-4 fill-[#D99A16]">
-                                <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z">
-                                </path>
-                            </svg>
-                        </a>
-                        <a href="#" class="p-1.5 bg-white rounded-full">
-                            <svg viewBox="0 0 1792 1792" xmlns="http://www.w3.org/2000/svg" class="xl:size-5 size-4 fill-[#D99A16]">
-                                <path d="M1764 11q33 24 27 64l-256 1536q-5 29-32 45-14 8-31 8-11 0-24-5l-527-215-298 327q-18 21-47 21-14 0-23-4-19-7-30-23.5t-11-36.5v-452l-472-193q-37-14-40-55-3-39 32-59l1664-960q35-21 68 2zm-342 1499l221-1323-1434 827 336 137 863-639-478 797z">
-                                </path>
-                            </svg>
-                        </a>
-                        <a href="#" class="p-1.5 bg-white rounded-full">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="xl:size-5 size-4 fill-[#D99A16]">
-                                <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z">
-                                </path>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-        <div class="md:w-8/12 w-full h-full flex flex-col gap-4 justify-start items-start">
-            <div class="w-full flex justify-start items-start">
-                <div class="w-1/3 flex flex-col gap-2 justify-start md:items-start items-center">
-                    <h4 class="lg:text-lg max-md:text-sm text-white font-bold">دسترسی سریع</h4>
-                    <ul class="max-lg:text-sm max-md:text-xs flex flex-col gap-1 justify-start md:items-start items-center text-[#cbd5e1] font-bold">
-                        <li><a href="{{ route('product.index') }}">محصولات</a></li>
-                        <li><a href="{{ route('category.index') }}">دسته‌بندی‌ها</a></li>
-                        <li><a href="{{ route('brand.index') }}">برند ها</a></li>
-                        <li><a href="#reviews">نظرات مشتریان</a></li>
-                    </ul>
-                </div>
-                <div class="w-1/3 flex flex-col gap-2 justify-start md:items-start items-center">
-                    <h4 class="lg:text-lg text-white font-bold">خدمات ما</h4>
-                    <ul class="max-lg:text-sm flex flex-col gap-1 justify-start md:items-start items-center text-[#cbd5e1] font-bold">
-                        <li>ترازوی فروشگاهی</li>
-                        <li>ترازوی پزشکی</li>
-                        <li>ترازوی آزمایشگاهی</li>
-                        <li>باسکول</li>
-                    </ul>
-                </div>
-                <div class="w-1/3 flex flex-col gap-2 justify-start md:items-start items-center">
-                    <h4 class="lg:text-lg text-white font-bold">کمک</h4>
-                    <ul class="max-lg:text-sm flex flex-col gap-1 justify-start md:items-start items-center text-[#cbd5e1] font-bold">
-                        <li>پشتیبانی تخصصی</li>
-                        <li>گارانتی</li>
-                        <li>ارسال سریع</li>
-                        <li>مشاوره</li>
-                    </ul>
-                </div>
-
-            </div>
-            <span class="w-full h-0.5 bg-white/50 rounded-full"></span>
-            <div class="w-full flex max-sm:flex-col max-md:gap-2 justify-between items-center max-lg:text-sm max-md:text-xs">
-                <p class="text-[#cbd5e1]">طراحی و توسعه شرکت اندیشه گران طراحان دیجیتال <span class="text-white font-bold">(فائوس)</span></p>
-                <span class=" text-white font-bold">{{ $setting['footerPhone'] ?? '' }}</span>
-            </div>
-        </div>
-    </div>
-</footer>
-    </div>
     <script>
         const contactMessage = document.getElementById('contactMessage')
         let timeout

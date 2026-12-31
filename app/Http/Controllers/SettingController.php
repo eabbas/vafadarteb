@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+use Illuminate\Support\Facades\Storage;
 
 use App\classes\homeSetting;
 use App\Models\category;
@@ -324,52 +325,213 @@ class SettingController extends Controller
         $topBanner = setting::where('meta_key', 'topBanner')->first();
         $topBannerLink = setting::where('meta_key', 'topBannerLink')->first();
         $secondBanner = setting::where('meta_key', 'secondBanner')->first();
-        $secondBannerTitle = setting::where('meta_key', 'secondBannerTitle')->first();
+        $secondBannerTitle1 = setting::where('meta_key', 'secondBannerTitle1')->first();
+        $secondBannerTitle2 = setting::where('meta_key', 'secondBannerTitle2')->first();
         $secondBannerSubtitle = setting::where('meta_key', 'secondBannerSubtitle')->first();
         $secondBannerButton = setting::where('meta_key', 'secondBannerButton')->first();
         $secondBannerButtonLink = setting::where('meta_key', 'secondBannerButtonLink')->first();
-        $rightBanner = setting::where('meta_key', 'rightBanner')->first();
-        $rightBannerLink = setting::where('meta_key', 'rightBannerLink')->first();
-        $leftBanner = setting::where('meta_key', 'leftBanner')->first();
-        $leftBannerTitle = setting::where('meta_key', 'leftBannerTitle')->first();
-        $leftBannerSubtitle = setting::where('meta_key', 'leftBannerSubtitle')->first();
-        $leftBannerButton = setting::where('meta_key', 'leftBannerButton')->first();
-        $leftBannerButtonLink = setting::where('meta_key', 'leftBannerButtonLink')->first();
+
+        $packsBanner = setting::where('meta_key', 'packsBanner')->first();
 
         $setting = homeSetting::document();
-        return view('admin.setting.banner', [
+        return view('admin.setting.productShowcase', [
             'setting' => $setting,
             'topBanner' => $topBanner,
             'topBannerLink' => $topBannerLink,
             'secondBanner' => $secondBanner,
-            'secondBannerTitle' => $secondBannerTitle,
+            'secondBannerTitle1' => $secondBannerTitle1,
+            'secondBannerTitle2' => $secondBannerTitle2,
             'secondBannerSubtitle' => $secondBannerSubtitle,
             'secondBannerButton' => $secondBannerButton,
             'secondBannerButtonLink' => $secondBannerButtonLink,
-            'rightBanner' => $rightBanner,
-            'rightBannerLink' => $rightBannerLink,
-            'leftBanner' => $leftBanner,
-            'leftBannerTitle' => $leftBannerTitle,
-            'leftBannerSubtitle' => $leftBannerSubtitle,
-            'leftBannerButton' => $leftBannerButton,
-            'leftBannerButtonLink' => $leftBannerButtonLink,
+            'packsBanner' => $packsBanner,
         ]);
     }
 
+
     public function storeBanners(Request $request)
     {
-        $settings = $request->setting;
-        foreach ($settings as $key => $value) {
-            if ($key == 'topBanner' || $key == 'secondBanner' || $key == 'rightBanner' || $key == 'leftBanner') {
-                $name = $value->getClientOriginalName();
+        $settings = $request->setting ?? [];
+
+        // تصاویر بنرها
+        $bannerImages = [
+            'topBanner',
+            'secondBanner',
+            'packsBanner'
+        ];
+
+        foreach ($bannerImages as $key) {
+
+            // رکورد قبلی تصویر
+            $oldSetting = setting::where('meta_key', $key)->first();
+
+            // اگر فایل جدید ارسال شده باشد
+            if ($request->hasFile("setting.$key")) {
+
+                // حذف تصویر قبلی از Storage
+                if ($oldSetting && $oldSetting->meta_value) {
+                    Storage::disk('public')->delete($oldSetting->meta_value);
+                }
+
+                // ذخیره تصویر جدید
+                $file = $request->file("setting.$key");
+
+                $name = $file->getClientOriginalName();
                 $fullName = time() . '_' . $name;
-                $path = $value->storeAs('settings', $fullName, 'public');
-                $value = $path;
+
+                $path = $file->storeAs('settings', $fullName, 'public');
+
+                setting::updateOrCreate(
+                    ['meta_key' => $key],
+                    ['meta_value' => $path]
+                );
+
+            } else {
+
+                // اگر تصویری ارسال نشده، تصویر قبلی حذف شود
+                if ($oldSetting) {
+
+                    if ($oldSetting->meta_value) {
+                        Storage::disk('public')->delete($oldSetting->meta_value);
+                    }
+
+                    $oldSetting->delete();
+                }
             }
-            $value && setting::upsert(['meta_key' => $key, 'meta_value' => $value], ['meta_key'], ['meta_value']);
         }
-        return redirect()->back()->with('success', 'اطلاعات با موفقیت ثبت شدند');
+
+        // ذخیره سایر تنظیمات
+        foreach ($settings as $key => $value) {
+
+            // فیلدهای تصویر در بالا مدیریت شده‌اند
+            if (in_array($key, $bannerImages)) {
+                continue;
+            }
+
+            if ($value !== null && $value !== '') {
+
+                setting::updateOrCreate(
+                    ['meta_key' => $key],
+                    ['meta_value' => $value]
+                );
+            }
+        }
+
+        return redirect()->back()->with(
+            'success',
+            'اطلاعات با موفقیت ثبت شدند'
+        );
     }
+
+    public function createProductShowcase()
+    {
+        $showCaseBanner = setting::where('meta_key', 'showCaseBanner')->first();
+
+        $showCaseProductState1 = setting::where('meta_key', 'showCaseProductState1')->first();
+        $showCaseProductState2 = setting::where('meta_key', 'showCaseProductState2')->first();
+        $showCaseProductState3 = setting::where('meta_key', 'showCaseProductState3')->first();
+
+        $setting = homeSetting::document();
+        return view('admin.setting.productShowcase', [
+            'setting' => $setting,
+            'showCaseBanner' => $showCaseBanner,
+            'showCaseProductState1' => $showCaseProductState1,
+            'showCaseProductState2' => $showCaseProductState2,
+            'showCaseProductState3' => $showCaseProductState3,
+
+        ]);
+    }
+
+
+
+    public function storeProductShowcase(Request $request)
+    {
+        $settings = $request->setting ?? [];
+
+        // تصاویر بنرها
+        $bannerImages = [
+            'showCaseBanner'
+        ];
+
+        foreach ($bannerImages as $key) {
+
+            $oldSetting = setting::where('meta_key', $key)->first();
+
+            // اگر کاربر درخواست حذف تصویر داده باشد
+            if ($request->input("remove.$key") == 1) {
+
+                if ($oldSetting) {
+
+                    if ($oldSetting->meta_value) {
+                        Storage::disk('public')->delete($oldSetting->meta_value);
+                    }
+
+                    $oldSetting->delete();
+                }
+
+            }
+
+            // اگر تصویر جدید ارسال شده باشد
+            elseif ($request->hasFile("setting.$key")) {
+
+                // حذف تصویر قبلی
+                if ($oldSetting && $oldSetting->meta_value) {
+                    Storage::disk('public')->delete($oldSetting->meta_value);
+                }
+
+                // ذخیره تصویر جدید
+                $file = $request->file("setting.$key");
+
+                $name = time() . '_' . $file->getClientOriginalName();
+
+                $path = $file->storeAs('settings', $name, 'public');
+
+                setting::updateOrCreate(
+                    ['meta_key' => $key],
+                    ['meta_value' => $path]
+                );
+            }
+        }
+
+
+        // تنظیمات ویترین محصولات
+        $productStateKeys = [
+            'showCaseProductState1',
+            'showCaseProductState2',
+            'showCaseProductState3',
+        ];
+
+        // گزینه‌های مجاز
+        $allowedStates = [
+            'new',
+            'cheap',
+            'expensive',
+            'discounted',
+            'special',
+            'best_selling',
+        ];
+
+        foreach ($productStateKeys as $key) {
+
+            $value = $settings[$key] ?? null;
+
+            // بررسی مقدار انتخاب شده
+            if (in_array($value, $allowedStates)) {
+
+                setting::updateOrCreate(
+                    ['meta_key' => $key],
+                    ['meta_value' => $value]
+                );
+            }
+        }
+
+
+        return redirect()->back()->with(
+            'success',
+            'اطلاعات با موفقیت ثبت شدند'
+        );
+    }
+
 
     public function cardSettings()
     {

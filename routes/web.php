@@ -171,6 +171,8 @@ Route::group([
     Route::post('/storeContactUsSetting', 'storeContactUsSetting')->name('storeContactUsSetting')->middleware(checkAccess::class . ':setting');
     Route::get('/createTrendProducts', 'createTrendProducts')->name('createTrendProducts')->middleware(checkAccess::class . ':setting');
     Route::post('/storeTrendProducts', 'storeTrendProducts')->name('storeTrendProducts')->middleware(checkAccess::class . ':setting');
+    Route::get('/createProductShowcase', 'createProductShowcase')->name('createProductShowcase')->middleware(checkAccess::class . ':setting');
+    Route::post('/storeProductShowcase', 'storeProductShowcase')->name('storeProductShowcase')->middleware(checkAccess::class . ':setting');
 });
 
 Route::group([
