@@ -67,7 +67,7 @@
                     <div class="md:col-span-2">
                         <div class="flex items-center gap-4">
                             <div class="w-16 h-16 rounded-lg bg-gray-100 border-2 border-dashed border-gray-300 flex items-center justify-center overflow-hidden">
-                                <img id="logoPreview" src="{{ $logo ? asset('storage/'.($logo->meta_value ?? 'default.png')) : asset('storage/default.png') }}" alt="" class="w-full h-full object-contain hidden">
+                                <img id="logoPreview" src="{{ $logo ? asset('storage/' . ($logo->meta_value ?? 'default.png')) : asset('storage/default.png') }}" alt="لوگو" class="w-full h-full object-contain" >
                                 <svg id="logoPlaceholder" class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                 </svg>
@@ -79,13 +79,13 @@
                                 انتخاب لوگو
                                 <input type="file" class="hidden" name="setting[logo]" accept="image/*" onchange="previewLogo(event)">
                             </label>
+                            <button type="button" onclick="clearImage('logo', 'logoPreview', 'logoPlaceholder')" class="px-3 py-2 bg-red-50 text-red-600 rounded-lg text-sm font-medium hover:bg-red-100 transition">حذف عکس</button>
                         </div>
                         <p class="text-xs text-gray-500 mt-2">فرمت PNG یا SVG - حداکثر ۵۰۰ کیلوبایت</p>
                     </div>
                 </div>
             </div>
         </div>
-        {{--
         <!-- ==================== بخش هیرو ==================== -->
         <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
 
@@ -131,10 +131,30 @@
                                 انتخاب تصویر
                                 <input type="file" class="hidden" name="setting[heroBanner]" accept="image/*" onchange="previewHero(event)">
                             </label>
+                            <button type="button" onclick="clearImage('heroBanner', 'heroPreview')" class="px-3 py-2 bg-red-50 text-red-600 rounded-lg text-sm font-medium hover:bg-red-100 transition">حذف عکس</button>
                             <p class="text-xs text-gray-500 mt-2">JPG, PNG - حداکثر ۲ مگابایت</p>
                         </div>
                     </div>
                 </div>
+                <!-- تصویر داخلی هیرو -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
+                    <label class="text-sm font-medium text-gray-700 md:pt-2.5">تصویر داخلی هیرو</label>
+                    <div class="md:col-span-2">
+                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-indigo-400 transition">
+                            <img id="heroInnerImage" src="{{ $heroInnerImage ? asset('storage/'.($heroInnerImage->meta_value ?? 'default.png')) : asset('storage/default.png') }}" alt="" class="w-full h-40 object-cover rounded-lg mb-3">
+                            <svg class="w-10 h-10 mx-auto text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                            <label class="cursor-pointer inline-block px-4 py-2 bg-indigo-50 text-indigo-700 rounded-lg text-sm font-medium hover:bg-indigo-100 transition">
+                                انتخاب تصویر
+                                <input type="file" class="hidden" name="setting[heroInnerImage]" accept="image/*" onchange="previewHeroInnerImage(event)">
+                            </label>
+                            <button type="button" onclick="clearImage('heroInnerImage', 'heroInnerImage')" class="px-3 py-2 bg-red-50 text-red-600 rounded-lg text-sm font-medium hover:bg-red-100 transition">حذف عکس</button>
+                            <p class="text-xs text-gray-500 mt-2"> حداکثر ۲ مگابایت</p>
+                        </div>
+                    </div>
+                </div>
+
 
                 <!-- متن دکمه -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
@@ -153,26 +173,107 @@
                             class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition" dir="ltr">
                     </div>
                 </div>
-                <!-- متن دکمه -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-                    <label for="heroSecondaryButton" class="text-sm font-medium text-gray-700">متن دکمه فرعی</label>
-                    <div class="md:col-span-2">
-                        <input type="text" id="heroSecondaryButton" value="{{ $heroSecondaryButton ? $heroSecondaryButton->meta_value : '' }}" name="setting[heroSecondaryButton]" placeholder="شروع کنید"
-                            class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition">
-                    </div>
-                </div>
+                <!-- ارزش‌های پیشنهادی -->
+                @for ($i = 1; $i <= 3; $i++)
+                    @php
+                        $titleVariable = 'heroValuePropositionTitle' . $i;
+                        $iconVariable = 'heroValuePropositionIcon' . $i;
 
-                <!-- لینک دکمه -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-                    <label for="heroSecondaryButtonLink" class="text-sm font-medium text-gray-700">لینک دکمه فرعی</label>
-                    <div class="md:col-span-2">
-                        <input type="text" id="heroSecondaryButtonLink" value="{{ $heroSecondaryButtonLink ? $heroSecondaryButtonLink->meta_value : '' }}" name="setting[heroSecondaryButtonLink]" placeholder="https://example.com"
-                            class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition" dir="ltr">
+                        $titleValue = ${$titleVariable} ? ${$titleVariable}->meta_value : '';
+                        $iconValue = ${$iconVariable} ? ${$iconVariable}->meta_value : '';
+                    @endphp
+
+                    <!-- متن ارزش پیشنهادی -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                        <label for="heroValuePropositionTitle{{ $i }}"
+                            class="text-sm font-medium text-gray-700">
+                            متن ارزش پیشنهادی {{ ['اول', 'دوم', 'سوم'][$i - 1] }}
+                        </label>
+
+                        <div class="md:col-span-2">
+                            <input
+                                type="text"
+                                id="heroValuePropositionTitle{{ $i }}"
+                                name="setting[heroValuePropositionTitle{{ $i }}]"
+                                value="{{ $titleValue }}"
+                                placeholder="متن ارزش پیشنهادی {{ ['اول', 'دوم', 'سوم'][$i - 1] }}"
+                                class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition">
+                        </div>
                     </div>
-                </div>
+
+                    <!-- آیکن ارزش پیشنهادی -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                        <label for="heroValuePropositionIcon{{ $i }}"
+                            class="text-sm font-medium text-gray-700">
+                            آیکن ارزش پیشنهادی {{ ['اول', 'دوم', 'سوم'][$i - 1] }}
+                        </label>
+
+                        <div class="md:col-span-2">
+                            <div class="flex items-center gap-4">
+
+                                <!-- پیش‌نمایش تصویر قبلی یا جدید -->
+                                <div class="w-16 h-16 shrink-0 rounded-lg bg-gray-100 border-2 border-dashed border-gray-300 flex items-center justify-center overflow-hidden">
+
+                                    @if ($iconValue)
+                                        <img
+                                            id="valuePropositionPreview{{ $i }}"
+                                            src="{{ asset('storage/' . $iconValue) }}"
+                                            alt=""
+                                            class="w-full h-full object-contain p-1">
+                                    @else
+                                        <img
+                                            id="valuePropositionPreview{{ $i }}"
+                                            src=""
+                                            alt=""
+                                            class="w-full h-full object-contain p-1 hidden">
+
+                                        <svg id="valuePropositionPlaceholder{{ $i }}"
+                                            class="w-6 h-6 text-gray-400"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                stroke-width="2"
+                                                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                        </svg>
+                                    @endif
+
+                                </div>
+
+                                <!-- انتخاب تصویر -->
+                                <label class="cursor-pointer inline-flex items-center px-4 py-2 bg-indigo-50 text-indigo-700 rounded-lg text-sm font-medium hover:bg-indigo-100 transition">
+
+                                    <svg class="w-4 h-4 ml-2"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            stroke-width="2"
+                                            d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                                    </svg>
+
+                                    انتخاب آیکن
+
+                                    <input
+                                        type="file"
+                                        id="heroValuePropositionIcon{{ $i }}"
+                                        name="setting[heroValuePropositionIcon{{ $i }}]"
+                                        accept="image/*"
+                                        class="hidden"
+                                        onchange="previewValuePropositionImage(event, {{ $i }})">
+                                </label>
+                                <button type="button" onclick="clearImage('heroValuePropositionIcon{{ $i }}', 'valuePropositionPreview{{ $i }}', 'valuePropositionPlaceholder{{ $i }}')" class="px-3 py-2 bg-red-50 text-red-600 rounded-lg text-sm font-medium hover:bg-red-100 transition">حذف عکس</button>
+
+                            </div>
+                        </div>
+                    </div>
+                @endfor
+
             </div>
         </div>
-        --}}
+
 
         <!-- ==================== دکمه‌های عملیات ==================== -->
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 bg-white rounded-xl shadow-sm border border-gray-200 p-4">
@@ -221,6 +322,18 @@
             reader.readAsDataURL(file)
         }
     }
+    function previewHeroInnerImage(event) {
+        const file = event.target.files[0]
+        if (file) {
+            const reader = new FileReader()
+            reader.onload = e => {
+                const img = document.getElementById('heroInnerImage')
+                img.src = e.target.result
+                img.classList.remove('hidden')
+            }
+            reader.readAsDataURL(file)
+        }
+    }
 
     // همگام‌سازی رنگ هدر
     const headerColor = document.getElementById('headerColor')
@@ -235,6 +348,51 @@
         setTimeout(() => {
             successMessage.classList.add('invisible', 'opacity-0', '-translate-y-4')
         }, 3000)
+    }
+
+    // حذف پیش‌نمایش و خالی‌کردن ورودی فایل، بدون تغییر نام‌ها و شناسه‌های موجود
+    function clearImage(inputName, previewId, placeholderId = null) {
+        const input = document.querySelector(`input[name="setting[${inputName}]"]`);
+        const preview = document.getElementById(previewId);
+        const placeholder = placeholderId ? document.getElementById(placeholderId) : null;
+
+        if (input) input.value = '';
+        if (preview) {
+            preview.src = '';
+            preview.classList.add('hidden');
+        }
+        if (placeholder) placeholder.classList.remove('hidden');
+    }
+
+    function previewValuePropositionImage(event, index) {
+        const input = event.target;
+        const file = input.files && input.files[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith('image/')) {
+            alert('لطفاً یک فایل تصویری انتخاب کنید.');
+            input.value = '';
+            return;
+        }
+
+        const preview = document.getElementById('valuePropositionPreview' + index);
+        const placeholder = document.getElementById('valuePropositionPlaceholder' + index);
+
+        if (!preview) return;
+
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+            preview.src = e.target.result;
+            preview.classList.remove('hidden');
+
+            if (placeholder) {
+                placeholder.classList.add('hidden');
+            }
+        };
+
+        reader.readAsDataURL(file);
     }
 </script>
 

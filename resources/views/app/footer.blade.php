@@ -223,8 +223,8 @@
         </div> -->
 
         <div class="w-full pt-4 border-t border-gray-400 flex flex-col gap-1 items-center justify-center">
-            <p class="xl:text-[15px] lg:text-[12px] text-[13px] text-gray-300"> طراحی و توسعه توسط مهندس محمد منتظمی </p>
-            <span class="text-[17px] font-bold text-white">09916822748</span>
+            <p class="xl:text-[15px] lg:text-[12px] text-[13px] text-gray-300"> طراحی و توسعه شرکت اندیشه گران طراحان دیجیتال (فائوس)</p>
+            <span class="text-[17px] font-bold text-white">09147794595</span>
         </div>
     </section>
 </footer>
